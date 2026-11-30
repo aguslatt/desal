@@ -34,7 +34,7 @@ if(t==='completo'){
  ['romance','rappi'].forEach((th,r)=>{[1,2,3].forEach((n,c)=>{h+=`<div class="card" style="left:${x0+c*(w+g)}px;top:${y0+r*(hh+g)}px;width:${w}px;height:${hh}px"><img src="pieza-${n}-${th}.png"></div>`});
   h+=`<div class="lab" style="left:${x0-34}px;top:${y0+r*(hh+g)+hh}px;width:${hh}px;text-align:center">${th==='romance'?'Rojo Romance':'Naranja Rappi'}</div>`});
 }else{
- h+=`<div class="hd"><div><div class="k">Rappi × Yerba Mate Romance</div><h1>Notificaciones push</h1></div><div class="r">Variante ${t==='romance'?'rojo Romance':'naranja Rappi'}<br>Yerba Mate Romance 500 g</div></div>`;
+ h+=`<div class="hd"><div><div class="k">Rappi × Yerba Mate Romance</div><h1>Notificaciones push</h1></div><div class="r">${t==='kvd'?'El mate que te debo':'Variante '+(t==='romance'?'rojo Romance':'naranja Rappi')}<br>Yerba Mate Romance 500 g</div></div>`;
  const w=576,hh=720,g=16;
  C.forEach((c,i)=>{const x=80+i*(w+g);
   h+=`<div class="card" style="left:${x}px;top:196px;width:${w}px;height:${hh}px"><img src="pieza-${i+1}-${t}.png"></div>

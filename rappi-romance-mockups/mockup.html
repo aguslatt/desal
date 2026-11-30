@@ -94,6 +94,14 @@ body.kv{color:#1c1c1e;background:radial-gradient(70% 55% at 50% 42%,#f3ece3 0%,#
 .kv .title{color:#151516}.kv .body{color:#2c2c2e;opacity:1}.kv .when{color:#3c3c43;opacity:.6}
 .kv .foot{position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:center;align-items:center;gap:12px;z-index:20;font-family:"Montserrat",sans-serif;font-size:15px;font-weight:700;letter-spacing:.16em;color:#fff;text-transform:uppercase}
 .kv .foot .icon{width:34px;height:34px;border-radius:9px}
+
+/* ===== versión oscura + toques del key visual ===== */
+body.kvd{color:#f3eade;background:radial-gradient(78% 62% at 58% 40%,#cf1f24 0%,#a91515 32%,#5c0609 66%,#190102 100%)}
+.kvd .tl{font-family:"Montserrat",sans-serif;font-weight:700;font-size:25px;letter-spacing:0}
+.kvd .tl img{height:60px;margin:0 0 0 -2px}
+.kvd .tr{font-family:"Montserrat",sans-serif;font-weight:500;font-size:16px;letter-spacing:.08em;top:72px;opacity:.85}
+.kvd .bc{font-family:"Montserrat",sans-serif;font-weight:800;font-size:22px;letter-spacing:.02em;opacity:1;bottom:56px}
+.kvd .halo{background:radial-gradient(closest-side,rgba(235,70,65,.5),transparent)}
 </style></head><body>
 <div class="beam"></div><div class="vig"></div>
 <div class="tl"><span class="icon"><svg viewBox="0 0 100 60"><use href="#m"/></svg></span>Rappi<span class="x">×</span><img src="romance-logo-blanco.png" alt="Romance"></div>
@@ -117,7 +125,7 @@ body.kv{color:#1c1c1e;background:radial-gradient(70% 55% at 50% 42%,#f3ece3 0%,#
   <div class="home"></div>
  </div></div>
 <div id="slot"></div>
-<div class="bc">YERBA MATE ROMANCE</div>
+<div class="bc" id="bc">YERBA MATE ROMANCE</div>
 <div class="grain"></div>
 <svg width="0" height="0" style="position:absolute"><symbol id="m" viewBox="0 0 100 60"><path fill="#fff" d="M50 24c-5-9-15-12-23-8-7 3-9 12-15 15-4 2-8 1-10-3 0 12 9 22 22 22 11 0 20-6 26-15 6 9 15 15 26 15 13 0 22-10 22-22-2 4-6 5-10 3-6-3-8-12-15-15-8-4-18-1-23 8z"/></symbol></svg>
 <script>
@@ -130,6 +138,7 @@ const P={
  3:{top:712,ghost:1,items:[['Un mate arregla más que un mensaje','ahora','Yerba Mate Romance 500 g · Llega en minutos']]}
 }[p];
 const kv=document.body.classList.contains('kv');
+if(document.body.classList.contains('kvd')){document.querySelector('.tl img').src='romance-logo-crema.png';document.getElementById('bc').textContent='EL MATE QUE TE DEBO';}
 document.querySelectorAll('.kvonly').forEach(e=>e.style.display=kv?'':'none');
 if(kv){document.getElementById('kvh').innerHTML=['¿Le debés<br>un mate?','Ese mate que<br>venís debiendo','Un mate arregla más<br>que un mensaje'][p-1];P.top+=({1:14,2:22,3:14})[p];}
 const slot=document.getElementById('slot');
