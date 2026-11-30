@@ -2,85 +2,129 @@
 <html lang="es"><head><meta charset="utf-8">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#e5222e;--red-hi:#fb535b;--red-lo:#c4000e;--deep:#5e0007;--cream:#fff3e6;--green:#006058}
 html,body{width:1080px;height:1350px;overflow:hidden}
-body{font-family:"Inter",sans-serif;color:#fff;position:relative;background:var(--bg)}
-body.romance{
-  --bg:radial-gradient(120% 90% at 85% 0%,#e8324a 0%,#b3121f 28%,#6d0913 60%,#2a0307 100%);
-  --wall:linear-gradient(180deg,#ff8a7a 0%,#e02a3c 26%,#7c0a16 52%,#1b0205 70%,#3a060c 82%,#f6d9c4 100%);
-  --ring:rgba(255,214,190,.75);--glass:rgba(120,20,30,.34);--glow:rgba(255,90,90,.55)}
-body.rappi{
-  --bg:radial-gradient(120% 90% at 85% 0%,#ff8a4a 0%,#ff441f 30%,#b82408 62%,#3a0a02 100%);
-  --wall:linear-gradient(180deg,#ffc08a 0%,#ff5a2a 26%,#a82206 52%,#200601 70%,#431004 82%,#ffe6d2 100%);
-  --ring:rgba(255,226,200,.8);--glass:rgba(150,50,20,.32);--glow:rgba(255,140,80,.55)}
-.beam{position:absolute;inset:0;background:linear-gradient(118deg,transparent 55%,rgba(255,255,255,.16) 78%,transparent 92%);filter:blur(30px)}
-.grain{position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.tl,.tr,.bc{position:absolute;letter-spacing:.02em}
-.tl{left:60px;top:58px;font-size:30px;font-weight:700;display:flex;align-items:center;gap:14px}
-.tl .x{font-weight:300;opacity:.7}
-.tr{right:60px;top:64px;font-size:21px;font-weight:400;opacity:.9;letter-spacing:.04em}
-.bc{left:0;right:0;bottom:52px;text-align:center;font-size:21px;font-weight:500;letter-spacing:.14em;opacity:.92}
-.phone{position:absolute;left:50%;top:176px;width:500px;height:1040px;margin-left:-250px;border-radius:84px;background:#0b0b0d;
-  box-shadow:0 0 0 2px #3b3b40,0 0 0 5px #121214,0 60px 120px rgba(0,0,0,.55),0 0 160px var(--glow)}
-.screen{position:absolute;inset:14px;border-radius:70px;overflow:hidden;background:var(--wall)}
-.arc{position:absolute;left:50%;border-radius:50%;transform:translateX(-50%)}
-.arc.a{width:760px;height:760px;top:-250px;background:radial-gradient(circle at 50% 75%,rgba(0,0,0,.0) 40%,rgba(0,0,0,.35) 100%);box-shadow:0 6px 0 -1px var(--ring)}
-.arc.b{width:760px;height:760px;top:520px;background:radial-gradient(circle at 50% 20%,rgba(0,0,0,.55),rgba(0,0,0,.05) 60%);box-shadow:0 -5px 0 -1px var(--ring)}
-.island{position:absolute;top:22px;left:50%;width:128px;height:40px;margin-left:-64px;border-radius:30px;background:#000;z-index:3}
-
-.clock{position:absolute;top:30px;left:52px;font-size:21px;font-weight:600;z-index:3}
-.status{position:absolute;top:33px;right:38px;display:flex;gap:6px;transform:scale(.8);transform-origin:right center;align-items:center;z-index:3}
-.date{position:absolute;top:104px;left:0;right:0;text-align:center;font-size:25px;font-weight:500;z-index:2}
-.time{position:absolute;top:128px;left:0;right:0;text-align:center;font-size:124px;font-weight:600;letter-spacing:-.03em;z-index:2;font-family:"Inter Display","Inter",sans-serif}
-.btn{position:absolute;bottom:58px;width:62px;height:62px;border-radius:50%;background:rgba(60,60,60,.45);backdrop-filter:blur(20px);display:grid;place-items:center;z-index:2}
-.btn.l{left:52px}.btn.r{right:52px}
-.home{position:absolute;bottom:14px;left:50%;width:170px;height:6px;margin-left:-85px;border-radius:4px;background:#fff;z-index:2}
-.stack{position:absolute;left:50%;transform:translateX(-50%);width:660px;z-index:5;display:flex;flex-direction:column;gap:14px}
+body{font-family:"Inter",sans-serif;color:#fff;position:relative;
+  background:radial-gradient(90% 70% at 22% 12%,var(--red-hi) 0%,var(--red) 42%,var(--red-lo) 100%)}
+.grain{position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay;pointer-events:none;z-index:50;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* franjas del paquete */
+.stripes{position:absolute;inset:0;z-index:0}
+/* marco editorial */
+.hd,.ft{position:absolute;left:64px;right:64px;display:flex;justify-content:space-between;align-items:center;z-index:40}
+.hd{top:56px}.ft{bottom:54px;font-size:19px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:700;letter-spacing:-.01em}
+.brand .x{font-weight:300;opacity:.75;font-size:26px}
+.brand img{height:62px;margin:0 0 -8px -6px}
+.tag{font-size:19px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 5px rgba(255,255,255,.22)}
+.num{font-variant-numeric:tabular-nums}
+.icon{flex:none;width:84px;height:84px;border-radius:21px;background:linear-gradient(160deg,#ff7a3d 0%,#ff441f 45%,#f0145a 100%);display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.icon svg{width:68%}
+.brand .icon{width:48px;height:48px;border-radius:13px}
+/* notificación */
 .notif{position:relative;display:flex;gap:20px;align-items:center;padding:24px 26px;border-radius:36px;
-  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.14)),var(--glass);
-  backdrop-filter:blur(34px) saturate(160%);-webkit-backdrop-filter:blur(34px) saturate(160%);
-  border:1.5px solid rgba(255,255,255,.42);box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5)}
-.ghost{position:absolute;left:50%;transform:translateX(-50%);height:60px;border-radius:36px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.28);backdrop-filter:blur(20px);z-index:4}
-.icon{flex:none;width:84px;height:84px;border-radius:21px;background:linear-gradient(160deg,#ff7a3d 0%,#ff441f 45%,#f0145a 100%);display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.25)}
-.icon svg{width:58px}
-.tl .icon{width:46px;height:46px;border-radius:12px;box-shadow:none}.tl .icon svg{width:32px}
+  background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.16)),rgba(110,8,16,.38);
+  backdrop-filter:blur(34px) saturate(170%);
+  border:1.5px solid rgba(255,255,255,.5);box-shadow:0 34px 70px rgba(60,0,6,.5),inset 0 1px 0 rgba(255,255,255,.6)}
 .txt{flex:1;min-width:0}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .title{font-size:28px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
-.when{flex:none;font-size:22px;font-weight:400;opacity:.78}
-.body{font-size:25px;font-weight:400;line-height:1.28;margin-top:4px;opacity:.96}
+.when{flex:none;font-size:22px;opacity:.8}
+.body{font-size:25px;line-height:1.28;margin-top:4px;opacity:.97}
+/* teléfono */
+.phone{position:absolute;width:500px;height:1040px;border-radius:84px;background:#0b0b0d;
+  box-shadow:0 0 0 2px #46464b,0 0 0 5px #121214,0 70px 130px rgba(50,0,5,.6)}
+.screen{position:absolute;inset:14px;border-radius:70px;overflow:hidden;
+  background:linear-gradient(180deg,#ff7b80 0%,#e5222e 24%,#8d0009 50%,#2b0003 72%,#12322f 100%)}
+.screen .sw{position:absolute;inset:0}
+.island{position:absolute;top:22px;left:50%;width:128px;height:40px;margin-left:-64px;border-radius:30px;background:#000}
+.status{position:absolute;top:33px;right:38px;display:flex;gap:6px;transform:scale(.8);transform-origin:right center}
+.date{position:absolute;top:104px;left:0;right:0;text-align:center;font-size:25px;font-weight:500}
+.time{position:absolute;top:128px;left:0;right:0;text-align:center;font-size:124px;font-weight:600;letter-spacing:-.03em;font-family:"Inter Display","Inter",sans-serif}
+.btn{position:absolute;bottom:58px;width:62px;height:62px;border-radius:50%;background:rgba(40,40,40,.5);display:grid;place-items:center}
+.btn.l{left:52px}.btn.r{right:52px}
+.home{position:absolute;bottom:14px;left:50%;width:170px;height:6px;margin-left:-85px;border-radius:4px;background:#fff}
+.giant{position:absolute;font-family:"Inter Display","Inter",sans-serif;font-weight:900;letter-spacing:-.06em;line-height:.8;color:transparent;
+  -webkit-text-stroke:2.5px rgba(255,255,255,.3);z-index:1;white-space:nowrap}
+.giant.fill{color:rgba(120,0,8,.34);-webkit-text-stroke:0}
+
+/* P1: teléfono inclinado */
+.p1 .rig{position:absolute;left:50%;top:250px;width:500px;height:1040px;margin-left:-230px;transform:rotate(-9deg);z-index:10}
+.p1 .phone{left:0;top:0}
+.p1 .notif{position:absolute;left:-150px;top:500px;width:690px;z-index:12;transform:scale(1.06)}
+.p1 .g1{left:-34px;top:196px;font-size:470px}
+.p1 .g2{left:250px;top:880px;font-size:470px}
+/* P2: isométrico */
+.p2 .stage{position:absolute;left:50%;top:50%;width:0;height:0;perspective:2600px;z-index:10}
+.p2 .tilt{position:absolute;left:-250px;top:-470px;width:500px;height:1040px;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-34deg) scale(1.18)}
+.p2 .phone{left:0;top:0;transform-style:preserve-3d;box-shadow:0 0 0 2px #46464b,0 0 0 5px #121214,-70px 90px 90px rgba(50,0,5,.55)}
+.p2 .edge{position:absolute;inset:-5px;border-radius:89px;background:#1a1a1d;transform:translateZ(-22px);box-shadow:0 0 0 1px #000}
+.p2 .lay{position:absolute;left:-90px;width:720px;transform-style:preserve-3d}
+.p2 .lay .notif{backdrop-filter:none;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.24)),rgba(150,10,20,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.p2 .sh{position:absolute;left:-30px;width:600px;height:130px;border-radius:40px;background:rgba(20,0,2,.55);filter:blur(26px)}
+.p2 .g1{left:-20px;top:170px;font-size:300px}
+.p2 .g2{right:-20px;bottom:150px;font-size:300px}
+/* P3: burbujas */
+.p3 .bub{position:absolute;border-radius:44px;display:flex;gap:14px;align-items:center;justify-content:center;z-index:2}
+.p3 .bub i{width:20px;height:20px;border-radius:50%;background:currentColor;opacity:.75}
+.p3 .bub i:nth-child(2){opacity:.5}.p3 .bub i:nth-child(3){opacity:.3}
+.p3 .in{background:rgba(255,255,255,.2);color:#fff;border-bottom-left-radius:10px}
+.p3 .out{background:rgba(110,0,8,.34);color:#ffd9d6;border-bottom-right-radius:10px}
+.p3 .hero{position:absolute;left:90px;top:520px;width:900px;transform:rotate(-4deg);z-index:12}
+.p3 .hero .notif{padding:36px 38px;border-radius:50px;gap:28px;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.2)),rgba(120,6,14,.42)}
+.p3 .hero .icon{width:120px;height:120px;border-radius:30px}
+.p3 .hero .title{font-size:42px}.p3 .hero .when{font-size:28px}.p3 .hero .body{font-size:33px;margin-top:8px}
+.p3 .ghost{position:absolute;left:50%;height:80px;border-radius:50px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.3);transform:translateX(-50%)}
 </style></head><body>
-<div class="beam"></div><div class="grain"></div>
-<div class="tl"><span class="icon"><svg viewBox="0 0 100 60"><use href="#m"/></svg></span>Rappi <span class="x">×</span> Romance</div>
-<div class="tr">(NOTIFICACIÓN PUSH)</div>
-<div class="phone"><div class="screen">
-  <div class="arc a"></div><div class="arc b"></div>
-  <div class="island"></div>
-  <div class="status">
-    <svg width="30" height="20" viewBox="0 0 30 20" fill="#fff"><rect x="0" y="13" width="5" height="7" rx="1.5"/><rect x="8" y="9" width="5" height="11" rx="1.5"/><rect x="16" y="5" width="5" height="15" rx="1.5"/><rect x="24" y="0" width="5" height="20" rx="1.5"/></svg>
-    <svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M2 7.5c7-6.5 17-6.5 24 0"/><path d="M6.5 12c4.5-4 10.500-4 15 0"/><circle cx="14" cy="17" r="1.6" fill="#fff" stroke="none"/></svg>
-    <svg width="44" height="20" viewBox="0 0 44 20"><rect x="1" y="1" width="37" height="18" rx="6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/><rect x="3.5" y="3.5" width="32" height="13" rx="3.8" fill="#fff"/><rect x="40" y="6.5" width="3" height="7" rx="1.5" fill="#fff" fill-opacity=".6"/></svg>
-  </div>
-  <div class="date">lunes, 30 de noviembre</div>
-  <div class="time">9:41</div>
-  <div class="btn l"><svg width="26" height="30" viewBox="0 0 26 30" fill="#fff"><path d="M7 2h12v5l-3 4v15a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V11L7 7z"/></svg></div>
-  <div class="btn r"><svg width="32" height="26" viewBox="0 0 32 26" fill="none" stroke="#fff" stroke-width="2.4"><path d="M3 8h6l2.500-4h9L23 8h6v15H3z" stroke-linejoin="round"/><circle cx="16" cy="15" r="5"/></svg></div>
-  <div class="home"></div>
-</div></div>
+<svg class="stripes" viewBox="0 0 1080 1350" fill="none" stroke-linecap="round">
+  <path d="M-80 1010 C 300 760, 720 700, 1180 560" stroke="rgba(255,255,255,.2)" stroke-width="64"/>
+  <path d="M-80 1094 C 300 850, 720 786, 1180 650" stroke="rgba(255,255,255,.15)" stroke-width="30"/>
+  <path d="M-80 1146 C 300 906, 720 842, 1180 706" stroke="rgba(255,255,255,.11)" stroke-width="12"/>
+</svg>
+<div class="hd">
+  <div class="brand"><span class="icon"><svg viewBox="0 0 100 60"><use href="#m"/></svg></span>Rappi<span class="x">×</span><img src="romance-logo-blanco.png" alt="Romance"></div>
+  <div class="tag"><i></i>Notificación push</div>
+</div>
 <div id="slot"></div>
-<div class="bc">YERBA MATE ROMANCE</div>
+<div class="ft"><span>Yerba Mate Romance</span><span class="num" id="n"></span></div>
+<div class="grain"></div>
 <svg width="0" height="0" style="position:absolute"><symbol id="m" viewBox="0 0 100 60"><path fill="#fff" d="M50 24c-5-9-15-12-23-8-7 3-9 12-15 15-4 2-8 1-10-3 0 12 9 22 22 22 11 0 20-6 26-15 6 9 15 15 26 15 13 0 22-10 22-22-2 4-6 5-10 3-6-3-8-12-15-15-8-4-18-1-23 8z"/></symbol></svg>
 <script>
-const q=new URLSearchParams(location.search);document.body.className=q.get('t')||'romance';
+const p=+(new URLSearchParams(location.search).get('p')||1);document.body.className='p'+p;
+document.getElementById('n').textContent='0'+p+' / 03';
 const ic='<span class="icon"><svg viewBox="0 0 100 60"><use href="#m"/></svg></span>';
 const n=(t,w,b)=>`<div class="notif">${ic}<div class="txt"><div class="row"><div class="title">${t}</div><div class="when">${w}</div></div><div class="body">${b}</div></div></div>`;
-const P={
- 1:{top:700,ghost:true,items:[['¿Le debés un mate?','ahora','Romance 500 g · Llega en minutos']]},
- 2:{top:640,items:[['¿Le debés un mate?','ahora','Romance 500 g · Llega en minutos'],['Ese mate que venís debiendo','hace 2 h','Yerba Mate Romance 500 g, en tu casa en minutos']]},
- 3:{top:690,ghost:true,items:[['Un mate arregla más que un mensaje','ahora','Yerba Mate Romance 500 g · Llega en minutos']]}
-}[q.get('p')||1];
-let h=`<div class="stack" id="st" style="top:${P.top}px">${P.items.map(i=>n(...i)).join('')}</div>`;
-document.getElementById('slot').innerHTML=h;
-if(P.ghost){const b=document.getElementById('st').getBoundingClientRect();
- document.getElementById('slot').insertAdjacentHTML('afterbegin',
- `<div class="ghost" style="top:${b.bottom-32}px;width:560px;opacity:.6;clip-path:inset(46px 0 0 0)"></div><div class="ghost" style="top:${b.bottom-46}px;width:610px;clip-path:inset(46px 0 0 0)"></div>`);}
+const phone=`<div class="phone"><div class="screen">
+ <svg class="sw" viewBox="0 0 472 1012" fill="none" stroke-linecap="round"><path d="M-40 640 C 120 560, 330 540, 520 470" stroke="rgba(255,255,255,.22)" stroke-width="30"/><path d="M-40 684 C 120 604, 330 584, 520 514" stroke="rgba(255,255,255,.16)" stroke-width="14"/><path d="M-40 712 C 120 632, 330 612, 520 542" stroke="rgba(255,255,255,.12)" stroke-width="6"/></svg>
+ <div class="island"></div>
+ <div class="status">
+  <svg width="30" height="20" viewBox="0 0 30 20" fill="#fff"><rect x="0" y="13" width="5" height="7" rx="1.5"/><rect x="8" y="9" width="5" height="11" rx="1.5"/><rect x="16" y="5" width="5" height="15" rx="1.5"/><rect x="24" y="0" width="5" height="20" rx="1.5"/></svg>
+  <svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M2 7.5c7-6.5 17-6.5 24 0"/><path d="M6.5 12c4.5-4 10.500-4 15 0"/><circle cx="14" cy="17" r="1.6" fill="#fff" stroke="none"/></svg>
+  <svg width="44" height="20" viewBox="0 0 44 20"><rect x="1" y="1" width="37" height="18" rx="6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/><rect x="3.5" y="3.5" width="32" height="13" rx="3.8" fill="#fff"/><rect x="40" y="6.5" width="3" height="7" rx="1.5" fill="#fff" fill-opacity=".6"/></svg>
+ </div>
+ <div class="date">lunes, 30 de noviembre</div><div class="time">9:41</div>
+ <div class="btn l"><svg width="26" height="30" viewBox="0 0 26 30" fill="#fff"><path d="M7 2h12v5l-3 4v15a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V11L7 7z"/></svg></div>
+ <div class="btn r"><svg width="32" height="26" viewBox="0 0 32 26" fill="none" stroke="#fff" stroke-width="2.4"><path d="M3 8h6l2.500-4h9L23 8h6v15H3z" stroke-linejoin="round"/><circle cx="16" cy="15" r="5"/></svg></div>
+ <div class="home"></div></div></div>`;
+const N1=['¿Le debés un mate?','ahora','Romance 500 g · Llega en minutos'],
+ N2=['Ese mate que venís debiendo','hace 2 h','Yerba Mate Romance 500 g, en tu casa en minutos'],
+ N3=['Un mate arregla más que un mensaje','ahora','Yerba Mate Romance 500 g · Llega en minutos'];
+const dots='<i></i><i></i><i></i>';
+const H={
+1:`
+   <div class="rig">${phone}${n(...N1)}</div>`,
+2:`<div class="giant g1">ahora</div>
+   <div class="stage"><div class="tilt"><div class="edge"></div>${phone}
+     <div class="sh" style="top:470px;transform:translateZ(2px)"></div><div class="sh" style="top:640px;height:160px;transform:translateZ(2px)"></div>
+     <div class="lay" style="top:440px;transform:translateZ(150px)">${n(...N1)}</div>
+     <div class="lay" style="top:620px;transform:translateZ(80px)">${n(...N2)}</div>
+   </div></div>`,
+3:`<div class="bub in"  style="left:70px;top:230px;width:330px;height:104px;filter:blur(2px)">${dots}</div>
+   <div class="bub out" style="right:70px;top:372px;width:250px;height:92px;filter:blur(5px)">${dots}</div>
+   <div class="bub in"  style="left:70px;top:900px;width:210px;height:92px;filter:blur(6px)">${dots}</div>
+   <div class="bub out" style="right:70px;top:1010px;width:420px;height:104px;filter:blur(2px)">${dots}</div>
+   <div class="bub out" style="right:70px;top:1140px;width:190px;height:84px;filter:blur(9px);opacity:.7">${dots}</div>
+   <div class="hero">${n(...N3)}</div>`
+}[p];
+document.getElementById('slot').innerHTML=H;
 </script></body></html>
