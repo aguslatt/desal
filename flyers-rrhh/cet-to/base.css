@@ -1,0 +1,21 @@
+@font-face{font-family:M;font-weight:300;src:url(../../adip-reel/public/fonts/montserrat-latin-300-normal.woff2)}
+@font-face{font-family:M;font-weight:400;src:url(../../adip-reel/public/fonts/montserrat-latin-400-normal.woff2)}
+@font-face{font-family:M;font-weight:500;src:url(../../adip-reel/public/fonts/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:M;font-weight:600;src:url(../../adip-reel/public/fonts/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:M;font-weight:700;src:url(../../adip-reel/public/fonts/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(../../adip-reel/public/fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:M;font-weight:900;src:url(../../adip-reel/public/fonts/montserrat-latin-900-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px}
+body{font-family:M;background:#FE801C;color:#000;position:relative;overflow:hidden}
+.abs{position:absolute}
+.logo{left:80px;top:64px;background:#EFEFEF;border-radius:28px;padding:18px 26px;display:flex}
+.logo img{width:176px;display:block}
+.code{right:80px;top:84px;background:#000;color:#fff;font-weight:600;font-size:32px;padding:14px 30px;border-radius:99px;letter-spacing:.02em}
+.tag{background:#fff;font-weight:800;font-size:28px;letter-spacing:.06em;text-transform:uppercase;padding:14px 28px;border-radius:99px;display:inline-block}
+.btn{left:80px;right:80px;background:#000;color:#fff;font-weight:700;font-size:38px;text-align:center;padding:30px 0;border-radius:99px}
+.row{display:flex;align-items:center;gap:26px;font-size:34px;font-weight:600;line-height:1.2}
+.row small{display:block;font-size:32px;font-weight:400}
+.ic{flex:none;width:76px;height:76px;border-radius:50%;background:#EFEFEF;display:flex;align-items:center;justify-content:center}
+.ic svg{width:46px;height:46px;fill:none;stroke:#000;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ic .f{fill:#FE801C}
