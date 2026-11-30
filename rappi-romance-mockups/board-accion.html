@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=block" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{font-family:"Montserrat",sans-serif;color:#a91515;position:relative;background:linear-gradient(115deg,#f4f1ea 0%,#e6e2d8 55%,#cfcbc0 100%)}
+.hd{position:absolute;left:70px;right:70px;top:46px;display:flex;justify-content:space-between;align-items:flex-end}
+.k{font-size:20px;font-weight:500;letter-spacing:.01em}
+h1{font-size:50px;font-weight:900;letter-spacing:-.01em;line-height:1;margin-top:4px}
+.r{text-align:right;font-size:20px;font-weight:500;line-height:1.15}
+.r b{display:block;font-weight:900;font-size:22px}
+.sec{position:absolute;display:flex;flex-direction:column;justify-content:center}
+.n{font-size:17px;font-weight:800;letter-spacing:.14em;display:flex;align-items:center;gap:12px}
+.n:after{content:"";flex:1;height:2px;background:#a91515;opacity:.35}
+h2{font-size:33px;font-weight:900;line-height:1.02;margin-top:16px;letter-spacing:-.005em}
+p{font-size:18.500px;font-weight:500;line-height:1.42;color:#3a2f2b;margin-top:16px}
+ul{list-style:none;margin-top:16px}
+li{font-size:15.500px;font-weight:600;color:#3a2f2b;padding:9px 0;border-top:1.5px solid rgba(169,21,21,.22);line-height:1.3}
+li b{color:#a91515;font-weight:800;margin-right:8px}
+.card{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 22px 44px rgba(60,35,20,.24)}
+.card img{width:100%;height:100%;display:block;object-fit:cover}
+</style></head><body>
+<div class="hd"><div><div class="k">RAPPI x YERBA MATE ROMANCE</div><h1>PUSH NOTIFICATIONS + SAMPLING</h1></div>
+<div class="r">CAMPAÑA<b>“EL MATE QUE TE DEBO”</b></div></div>
+
+<div class="sec" style="left:70px;top:172px;width:560px;height:414px">
+ <div class="n">01</div><h2>PUSH NOTIFICATIONS</h2>
+ <p>Tres notificaciones en la app de Rappi invitan a saldar ese mate pendiente: Yerba Mate Romance 500&nbsp;g, en casa en minutos.</p>
+ <ul><li><b>A</b>¿Le debés un mate?</li><li><b>B</b>Ese mate que venís debiendo</li><li><b>C</b>Un mate arregla más que un mensaje</li></ul>
+</div>
+<div class="sec" style="left:1500px;top:616px;width:350px;height:392px">
+ <div class="n">02</div><h2>SAMPLING Y BOLSAS CON LOS PEDIDOS</h2>
+ <p>Cada pedido de Rappi llega con una muestra de Yerba Mate Romance 100&nbsp;g y una tarjeta con sobre para escribirle a quien le debés un mate.</p>
+</div>
+<script>
+const add=h=>document.body.insertAdjacentHTML('beforeend',h);
+const w=331,h=414,g=22,x0=1850-(3*w+2*g);
+[1,2,3].forEach((n,i)=>add(`<div class="card" style="left:${x0+i*(w+g)}px;top:172px;width:${w}px;height:${h}px"><img src="pieza-${n}-rappi.png"></div>`));
+const pw=697,ph=392;
+[2,1].forEach((n,i)=>add(`<div class="card" style="left:${70+i*(pw+g)}px;top:616px;width:${pw}px;height:${ph}px"><img src="sampling-${n}.jpg"></div>`));
+</script></body></html>
