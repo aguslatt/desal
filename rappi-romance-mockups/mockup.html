@@ -102,6 +102,25 @@ body.kvd{color:#f3eade;background:radial-gradient(78% 62% at 58% 40%,#cf1f24 0%,
 .kvd .tr{font-family:"Montserrat",sans-serif;font-weight:500;font-size:16px;letter-spacing:.08em;top:72px;opacity:.85}
 .kvd .bc{font-family:"Montserrat",sans-serif;font-weight:800;font-size:22px;letter-spacing:.02em;opacity:1;bottom:56px}
 .kvd .halo{background:radial-gradient(closest-side,rgba(235,70,65,.5),transparent)}
+
+/* ===== versión con la foto del key visual ===== */
+body.kvf{color:#f3eade;background:radial-gradient(78% 62% at 58% 40%,#cf1f24 0%,#a91515 32%,#5c0609 66%,#190102 100%)}
+.kvf .tl{font-family:"Montserrat",sans-serif;font-weight:700;font-size:25px;letter-spacing:0}
+.kvf .tl img{height:60px;margin:0 0 0 -2px}
+.kvf .tr{font-family:"Montserrat",sans-serif;font-weight:500;font-size:16px;letter-spacing:.08em;top:72px;opacity:.85}
+.kvf .bc{font-family:"Montserrat",sans-serif;font-weight:800;font-size:22px;letter-spacing:.02em;opacity:1;bottom:56px}
+.kvf .halo{background:radial-gradient(closest-side,rgba(235,70,65,.5),transparent)}
+.kvf .screen{background:url(kv-wallpaper.jpg) center/cover}
+.kvf .screen:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 78%,rgba(40,22,8,.45) 100%)}
+.kvf .orb,.kvf .shine{display:none}
+.kvf .date{font-family:"Montserrat",sans-serif;font-weight:600;color:#248a80;font-size:19px;text-transform:uppercase;letter-spacing:.02em;top:92px}
+.kvf .time{font-family:"Montserrat",sans-serif;font-weight:900;color:#a91515;font-size:106px;letter-spacing:-.02em;top:112px}
+.kvf .status svg *{fill:#2b2b2b;stroke:#2b2b2b}
+.kvf .status svg [fill="none"]{fill:none}
+.kvf .btn,.kvf .home{z-index:2}
+.kvf .notif,.kvf .ghost{color:#fff;background:linear-gradient(180deg,rgba(150,22,24,.62),rgba(110,12,14,.70));backdrop-filter:blur(26px) saturate(150%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1.5px 0 rgba(255,255,255,.4),0 26px 50px rgba(20,0,3,.45)}
+.kvf .ghost{background:rgba(120,14,16,.5)}
 </style></head><body>
 <div class="beam"></div><div class="vig"></div>
 <div class="tl"><span class="icon"><svg viewBox="0 0 100 60"><use href="#m"/></svg></span>Rappi<span class="x">×</span><img src="romance-logo-blanco.png" alt="Romance"></div>
@@ -138,7 +157,8 @@ const P={
  3:{top:712,ghost:1,items:[['Un mate arregla más que un mensaje','ahora','Yerba Mate Romance 500 g · Llega en minutos']]}
 }[p];
 const kv=document.body.classList.contains('kv');
-if(document.body.classList.contains('kvd')){document.querySelector('.tl img').src='romance-logo-crema.png';document.getElementById('bc').textContent='EL MATE QUE TE DEBO';}
+if(document.body.classList.contains('kvf'))P.top=({1:780,2:752,3:780})[p];
+if(document.body.classList.contains('kvd')||document.body.classList.contains('kvf')){document.querySelector('.tl img').src='romance-logo-crema.png';document.getElementById('bc').textContent='EL MATE QUE TE DEBO';}
 document.querySelectorAll('.kvonly').forEach(e=>e.style.display=kv?'':'none');
 if(kv){document.getElementById('kvh').innerHTML=['¿Le debés<br>un mate?','Ese mate que<br>venís debiendo','Un mate arregla más<br>que un mensaje'][p-1];P.top+=({1:14,2:22,3:14})[p];}
 const slot=document.getElementById('slot');
