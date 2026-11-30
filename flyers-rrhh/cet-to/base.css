@@ -30,3 +30,8 @@ body{font-family:M;background:#FE801C;color:#000;position:relative;overflow:hidd
 .card .row{gap:24px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
 .grid .row{font-size:32px;gap:18px;align-items:center}
+.fill{position:absolute;font-weight:900;line-height:1;letter-spacing:-.04em;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 20px 24px rgba(60,20,0,.42))}
+.list{position:absolute;display:flex;flex-direction:column}
+.list .row{padding:14px 0;border-top:3px solid rgba(0,0,0,.85);font-size:34px;gap:22px}
+.list .row:last-child{border-bottom:3px solid rgba(0,0,0,.85)}
+.list .ic{background:#fff;width:64px;height:64px;box-shadow:0 8px 16px rgba(60,20,0,.25)}.list .ic svg{width:38px;height:38px}
