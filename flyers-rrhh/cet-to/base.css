@@ -25,3 +25,8 @@ body{font-family:M;background:#FE801C;color:#000;position:relative;overflow:hidd
 .ph{background-size:cover;background-position:center}
 .logo{box-shadow:0 10px 24px rgba(60,20,0,.22)}
 .btn{box-shadow:0 16px 32px rgba(0,0,0,.35)}
+.card{position:absolute;left:80px;right:80px;background:#fff;border-radius:32px;padding:30px 40px;display:flex;flex-direction:column;gap:14px}
+.card .ic{width:68px;height:68px}.card .ic svg{width:40px;height:40px}
+.card .row{gap:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+.grid .row{font-size:32px;gap:18px;align-items:center}
