@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=block" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{font-family:"Montserrat",sans-serif;background:radial-gradient(70% 70% at 50% 40%,#f5efe7 0%,#e8dfd4 60%,#d6cabd 100%);position:relative;color:#248a80}
+.l{position:absolute;left:80px;top:70px;width:520px;bottom:70px;display:flex;flex-direction:column}
+.l img{height:104px;align-self:flex-start;margin-left:-6px}
+h1{font-size:50px;font-weight:900;color:#a91515;text-transform:uppercase;line-height:.96;letter-spacing:-.01em;margin-top:44px}
+.sub{font-size:24px;font-weight:800;text-transform:uppercase;line-height:1.05;margin-top:22px}
+p{font-size:18px;font-weight:500;text-transform:uppercase;line-height:1.35;margin-top:18px;max-width:440px}
+ol{list-style:none;margin-top:auto}
+li{border-top:1.5px solid rgba(36,138,128,.3);padding:16px 0 14px;display:flex;gap:16px}
+li span{font-weight:800;font-size:17px;padding-top:2px}
+li b{display:block;color:#a91515;font-weight:800;font-size:19px;text-transform:uppercase;line-height:1.15}
+li i{display:block;font-style:normal;font-weight:500;font-size:16px;margin-top:4px;color:#3b3b3b}
+.card{position:absolute;top:120px;width:400px;height:500px;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(60,35,15,.28),0 0 0 1px rgba(255,255,255,.6)}
+.card img{width:100%;height:100%;display:block}
+</style></head><body>
+<div class="l"><img src="romance-logo-verde.png" alt="Yerba Mate Romance">
+<h1>Notificaciones push en Rappi</h1><div class="sub">El mate que te debo</div>
+<p>Tres piezas para Yerba Mate Romance 500 g</p>
+<ol>
+<li><span>01</span><div><b>¿Le debés un mate?</b><i>Romance 500 g · Llega en minutos</i></div></li>
+<li><span>02</span><div><b>Ese mate que venís debiendo</b><i>Yerba Mate Romance 500 g, en tu casa en minutos</i></div></li>
+<li><span>03</span><div><b>Un mate arregla más que un mensaje</b><i>Yerba Mate Romance 500 g · Llega en minutos</i></div></li>
+</ol></div>
+<script>
+const w=400,h=500,g=20,x0=640;
+[1,2,3].forEach((n,i)=>{document.body.insertAdjacentHTML('beforeend',`<div class="card" style="left:${x0+i*(w+g)}px;top:${(1080-h)/2+[30,-30,30][i]*0}px;width:${w}px;height:${h}px"><img src="pieza-${n}-kv.png"></div>`)});
+</script></body></html>

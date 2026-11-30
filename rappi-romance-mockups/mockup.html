@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=block" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1350px;overflow:hidden}
@@ -67,10 +68,40 @@ body.rappi{background:radial-gradient(78% 62% at 58% 40%,#ff5a26 0%,#ee3d12 32%,
 .rappi .orb.b{background:linear-gradient(180deg,#060100 0%,#0c0200 22%,#64260c 44%,#dcb08e 60%,#fff3e4 72%);
   box-shadow:inset 0 3px 4px rgba(255,238,222,.9),inset 0 14px 30px rgba(255,160,100,.25)}
 .rappi .notif,.rappi .ghost{background:linear-gradient(180deg,rgba(255,226,204,.36) 0%,rgba(255,255,255,.14) 100%),rgba(160,50,10,.16)}
+
+/* ===== key visual Romance ===== */
+body.kv{color:#1c1c1e;background:radial-gradient(70% 55% at 50% 42%,#f3ece3 0%,#e8dfd4 55%,#d6cabd 100%)}
+.kv .beam,.kv .vig,.kv .halo,.kv .tl,.kv .tr,.kv .bc{display:none}
+.kv .grain{opacity:.10;mix-blend-mode:multiply}
+.kv .rug{position:absolute;left:0;right:0;top:1108px;bottom:0;background:linear-gradient(180deg,#8f7558 0%,#a68b6e 45%,#b29879 100%);clip-path:polygon(17% 0,83% 0,104% 100%,-4% 100%)}
+.kv .rug:after{content:"";position:absolute;inset:0;opacity:.55;mix-blend-mode:multiply;background:repeating-linear-gradient(90deg,rgba(70,45,20,.22) 0 2px,transparent 2px 5px),repeating-linear-gradient(0deg,rgba(70,45,20,.18) 0 2px,transparent 2px 6px)}
+.kv .floor{position:absolute;left:50%;top:1128px;width:560px;height:70px;margin-left:-280px;border-radius:50%;background:rgba(40,22,8,.6);filter:blur(22px)}
+.kv .top{position:absolute;left:0;right:0;top:50px;text-align:center;z-index:20;font-family:"Montserrat",sans-serif}
+.kv .top img{height:92px;display:block;margin:0 auto}
+.kv .top h2{font-size:38px;font-weight:900;color:#a91515;letter-spacing:-.01em;line-height:.98;margin-top:14px;text-transform:uppercase}
+.kv .cols{position:absolute;left:150px;right:150px;top:244px;display:flex;justify-content:space-between;align-items:center;z-index:20;font-family:"Montserrat",sans-serif;color:#248a80;text-transform:uppercase}
+.kv .cols span{font-size:15px;font-weight:500;line-height:1.2;width:200px}
+.kv .cols span:last-child{text-align:right}
+.kv .cols b{font-size:20px;font-weight:800;line-height:1.05;text-align:center}
+.kv .phone{top:318px;transform:scale(.87);transform-origin:top center;box-shadow:0 0 0 1px #000,0 40px 70px rgba(60,35,15,.35)}
+.kv .screen{background:linear-gradient(180deg,#f3a59a 0%,#d9453f 10%,#a91515 34%,#0a0101 52%,#0a0101 64%,#7a3a34 82%,#f6e9dc 100%)}
+.kv .orb.a{background:linear-gradient(180deg,#ee8c82 18%,#c9262a 42%,#8a0e12 62%,#280304 80%,#070101 96%);box-shadow:inset 0 -3px 5px rgba(255,205,190,.95),inset 0 -14px 30px rgba(230,70,60,.4),0 6px 28px rgba(220,60,55,.4)}
+.kv .orb.b{background:linear-gradient(180deg,#060101 0%,#0c0202 22%,#5e1a1a 44%,#d8ab9c 60%,#f8ece0 72%)}
+.kv .date,.kv .time{color:#fff}
+.kv .notif,.kv .ghost{background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(250,246,240,.66));backdrop-filter:blur(30px) saturate(160%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 24px 46px rgba(60,35,15,.28),0 2px 6px rgba(60,35,15,.10)}
+.kv .ghost{background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 16px 30px rgba(60,35,15,.18)}
+.kv .title{color:#151516}.kv .body{color:#2c2c2e;opacity:1}.kv .when{color:#3c3c43;opacity:.6}
+.kv .foot{position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:center;align-items:center;gap:12px;z-index:20;font-family:"Montserrat",sans-serif;font-size:15px;font-weight:700;letter-spacing:.16em;color:#fff;text-transform:uppercase}
+.kv .foot .icon{width:34px;height:34px;border-radius:9px}
 </style></head><body>
 <div class="beam"></div><div class="vig"></div>
 <div class="tl"><span class="icon"><svg viewBox="0 0 100 60"><use href="#m"/></svg></span>Rappi<span class="x">×</span><img src="romance-logo-blanco.png" alt="Romance"></div>
 <div class="tr">(NOTIFICACIÓN PUSH)</div>
+<div class="kvonly rug"></div><div class="kvonly floor"></div>
+<div class="kvonly top"><img src="romance-logo-verde.png" alt="Yerba Mate Romance"><h2 id="kvh"></h2></div>
+<div class="kvonly cols"><span>Notificación<br>push</span><b>El mate que<br>te debo</b><span>Romance 500 g<br>en Rappi</span></div>
+<div class="kvonly foot"><span class="icon"><svg viewBox="0 0 100 60"><use href="#m"/></svg></span>Rappi × Romance</div>
 <div class="halo"></div>
 <div class="phone"><i class="sb a"></i><i class="sb b"></i><i class="sb c"></i><i class="sb d"></i>
  <div class="screen"><div class="orb a"></div><div class="orb b"></div><div class="shine"></div>
@@ -98,6 +129,9 @@ const P={
  2:{top:686,items:[['¿Le debés un mate?','ahora','Romance 500 g · Llega en minutos'],['Ese mate que venís debiendo','hace 2 h','Yerba Mate Romance 500 g, en tu casa en minutos']]},
  3:{top:712,ghost:1,items:[['Un mate arregla más que un mensaje','ahora','Yerba Mate Romance 500 g · Llega en minutos']]}
 }[p];
+const kv=document.body.classList.contains('kv');
+document.querySelectorAll('.kvonly').forEach(e=>e.style.display=kv?'':'none');
+if(kv){document.getElementById('kvh').innerHTML=['¿Le debés<br>un mate?','Ese mate que<br>venís debiendo','Un mate arregla más<br>que un mensaje'][p-1];P.top+=({1:14,2:22,3:14})[p];}
 const slot=document.getElementById('slot');
 slot.innerHTML=`<div class="stack" id="st" style="top:${P.top}px">${P.items.map(i=>n(...i)).join('')}</div>`;
 if(P.ghost){const b=document.getElementById('st').getBoundingClientRect();
