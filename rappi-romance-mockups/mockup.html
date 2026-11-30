@@ -110,16 +110,20 @@ body.kvf{color:#f3eade;background:radial-gradient(78% 62% at 58% 40%,#cf1f24 0%,
 .kvf .tr{font-family:"Montserrat",sans-serif;font-weight:500;font-size:16px;letter-spacing:.08em;top:72px;opacity:.85}
 .kvf .bc{font-family:"Montserrat",sans-serif;font-weight:800;font-size:22px;letter-spacing:.02em;opacity:1;bottom:56px}
 .kvf .halo{background:radial-gradient(closest-side,rgba(235,70,65,.5),transparent)}
-.kvf .screen{background:url(kv-wallpaper.jpg) center/cover}
-.kvf .screen:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 78%,rgba(40,22,8,.45) 100%)}
-.kvf .orb,.kvf .shine{display:none}
+.kvf .screen{background:linear-gradient(180deg,#f4eee6 0%,#ebe2d7 45%,#e2d6c8 100%)}
+.kvf .orb.a{display:block;background:linear-gradient(180deg,#f6f0e8 30%,#ece3d8 70%,#e0d3c4 100%);box-shadow:inset 0 -2px 3px rgba(255,255,255,.9),0 14px 40px rgba(120,80,50,.22)}
+.kvf .orb.b{display:block;background:linear-gradient(180deg,#e9dfd3 0%,#efe7dd 40%,#f6f1ea 72%);box-shadow:inset 0 2px 3px rgba(255,255,255,.95),0 -10px 34px rgba(120,80,50,.14)}
+.kvf .shine{display:none}
+.kvf .btn{background:rgba(90,60,40,.32)}
+.kvf .home{background:#3a2a22}
 .kvf .date{font-family:"Montserrat",sans-serif;font-weight:600;color:#248a80;font-size:19px;text-transform:uppercase;letter-spacing:.02em;top:92px}
 .kvf .time{font-family:"Montserrat",sans-serif;font-weight:900;color:#a91515;font-size:106px;letter-spacing:-.02em;top:112px}
 .kvf .status svg *{fill:#2b2b2b;stroke:#2b2b2b}
 .kvf .status svg [fill="none"]{fill:none}
 .kvf .btn,.kvf .home{z-index:2}
 .kvf .notif,.kvf .ghost{color:#fff;background:linear-gradient(180deg,rgba(150,22,24,.62),rgba(110,12,14,.70));backdrop-filter:blur(26px) saturate(150%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1.5px 0 rgba(255,255,255,.4),0 26px 50px rgba(20,0,3,.45)}
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1.5px 0 rgba(255,255,255,.4),0 18px 34px rgba(70,10,10,.24)}
+.kvf .ghost{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 10px 20px rgba(70,10,10,.14)}
 .kvf .ghost{background:rgba(120,14,16,.5)}
 </style></head><body>
 <div class="beam"></div><div class="vig"></div>
@@ -157,7 +161,6 @@ const P={
  3:{top:712,ghost:1,items:[['Un mate arregla más que un mensaje','ahora','Yerba Mate Romance 500 g · Llega en minutos']]}
 }[p];
 const kv=document.body.classList.contains('kv');
-if(document.body.classList.contains('kvf'))P.top=({1:780,2:752,3:780})[p];
 if(document.body.classList.contains('kvd')||document.body.classList.contains('kvf')){document.querySelector('.tl img').src='romance-logo-crema.png';document.getElementById('bc').textContent='EL MATE QUE TE DEBO';}
 document.querySelectorAll('.kvonly').forEach(e=>e.style.display=kv?'':'none');
 if(kv){document.getElementById('kvh').innerHTML=['¿Le debés<br>un mate?','Ese mate que<br>venís debiendo','Un mate arregla más<br>que un mensaje'][p-1];P.top+=({1:14,2:22,3:14})[p];}
