@@ -19,3 +19,9 @@ body{font-family:M;background:#FE801C;color:#000;position:relative;overflow:hidd
 .ic{flex:none;width:76px;height:76px;border-radius:50%;background:#EFEFEF;display:flex;align-items:center;justify-content:center}
 .ic svg{width:46px;height:46px;fill:none;stroke:#000;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .ic .f{fill:#FE801C}
+.sh{box-shadow:0 26px 60px rgba(60,20,0,.32),0 6px 14px rgba(60,20,0,.18)}
+.sh2{box-shadow:0 12px 26px rgba(60,20,0,.28)}
+.stk{position:absolute;font-weight:800;font-size:34px;padding:16px 30px;border-radius:99px;white-space:nowrap;box-shadow:0 12px 24px rgba(60,20,0,.3)}
+.ph{background-size:cover;background-position:center}
+.logo{box-shadow:0 10px 24px rgba(60,20,0,.22)}
+.btn{box-shadow:0 16px 32px rgba(0,0,0,.35)}
