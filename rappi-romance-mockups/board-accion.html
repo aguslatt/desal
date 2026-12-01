@@ -20,8 +20,8 @@ h1{position:absolute;left:60px;top:142px;font-size:83px;font-weight:900;letter-s
 .sec{position:absolute;top:344px;font-size:13px;font-weight:800;letter-spacing:.2em;color:var(--red)}
 .sec span{color:var(--teal);font-weight:600;letter-spacing:.08em;margin-left:14px}
 /* foto fundida con el fondo */
-.photo{position:absolute;left:-20px;top:352px;width:1230px;height:692px;z-index:2;background:url(sampling-2.jpg) center/cover;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.photo{position:absolute;left:640px;top:336px;width:1300px;height:731px;z-index:2;background:url(sampling-2.jpg) center/cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .note{position:absolute;font-size:11.500px;font-weight:800;letter-spacing:.14em;color:var(--teal);display:flex;align-items:center;gap:8px;white-space:nowrap}
 .note:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
 .note u{text-decoration:none;display:block;height:1.5px;background:var(--teal);opacity:.7}
@@ -30,6 +30,11 @@ h1{position:absolute;left:60px;top:142px;font-size:83px;font-weight:900;letter-s
 .strip img{position:absolute;display:block}
 .l{position:absolute;left:1128px;font-size:12px;font-weight:900;color:var(--red)}
 .top,h1,.lead,.flow,.sec{z-index:3}
+.step{position:absolute;z-index:3;display:flex;gap:12px;align-items:flex-start}
+.step b{font-size:34px;font-weight:900;line-height:.9;color:var(--red);letter-spacing:-.02em}
+.step u{text-decoration:none;display:block;font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--teal);padding-top:2px}
+.step span{display:block;font-size:14px;font-weight:500;line-height:1.35;margin-top:5px;color:var(--ink)}
+.step.c{flex-direction:column;align-items:center;text-align:center;gap:6px}
 </style></head><body>
 <div class="top">
  <div class="brands"><img src="romance-logo-rojo.png" alt="Yerba Mate Romance"><span class="x">×</span><span class="icon"><svg viewBox="0 0 100 60"><path fill="#fff" d="M50 24c-5-9-15-12-23-8-7 3-9 12-15 15-4 2-8 1-10-3 0 12 9 22 22 22 11 0 20-6 26-15 6 9 15 15 26 15 13 0 22-10 22-22-2 4-6 5-10 3-6-3-8-12-15-15-8-4-18-1-23 8z"/></svg></span>Rappi</div>
@@ -37,15 +42,19 @@ h1{position:absolute;left:60px;top:142px;font-size:83px;font-weight:900;letter-s
 </div>
 <h1>PUSH NOTIFICATIONS + SAMPLING</h1>
 <p class="lead">Una acción en Rappi en dos momentos: la notificación que invita a pedir y la bolsa que llega con algo más que el pedido.</p>
-<div class="flow"><span><i>01</i>LLEGA LA NOTIFICACIÓN</span><s></s><span><i>02</i>SE HACE EL PEDIDO</span><s></s><span><i>03</i>LLEGA LA BOLSA</span></div>
-<div class="sec" style="left:64px">SAMPLING Y BOLSAS CON LOS PEDIDOS<span>Muestra de 100&nbsp;g + tarjeta con sobre</span></div>
-<div class="sec" style="left:1352px">PUSH NOTIFICATIONS<span>En la app de Rappi</span></div>
+<svg style="position:absolute;inset:0;z-index:3" width="1920" height="1080" fill="none" stroke="#1f7d74" stroke-width="2.500" stroke-linecap="round">
+ <path d="M530 612 C 560 490, 700 468, 770 566" stroke-dasharray="2 11"/>
+ <path d="M753 541 L771 568 L740 573" stroke-linejoin="round"/>
+</svg>
+<div class="step" style="left:64px;top:340px"><b>01</b><div><u>LLEGA LA NOTIFICACIÓN</u><span>Un push de Rappi recuerda<br>ese mate pendiente.</span></div></div>
+<div class="step c" style="left:540px;top:404px;width:240px"><b>02</b><div><u>SE HACE EL PEDIDO</u><span>Romance 500&nbsp;g,<br>en casa en minutos.</span></div></div>
+<div class="step" style="left:1330px;top:340px"><b>03</b><div><u>LLEGA LA BOLSA</u><span>Con una muestra de 100&nbsp;g<br>y una tarjeta para dedicar.</span></div></div>
 <div class="photo"></div>
-<div class="note" style="left:500px;top:1026px;z-index:3">MUESTRA 100&nbsp;G</div>
-<div class="note" style="left:1108px;top:1004px;z-index:3">TARJETA PARA DEDICAR</div>
-<div class="note" style="left:830px;top:426px;z-index:3">SOBRE</div>
+<div class="note" style="left:1150px;top:1004px;z-index:3">MUESTRA 100&nbsp;G</div>
+<div class="note" style="left:1652px;top:742px;z-index:3">TARJETA</div>
+<div class="note" style="left:1560px;top:440px;z-index:3">SOBRE</div>
 <script>
 const add=h=>document.body.insertAdjacentHTML('beforeend',h);
-const k=.70,cx=1596,py=352;
-add(`<img src="telefono-board.png" style="position:absolute;z-index:1;width:${1080*k}px;left:${cx-540*k}px;top:${py-196*k+22}px">`);
+const k=.66,cx=292,py=398;
+add(`<img src="telefono-board.png" style="position:absolute;z-index:1;transform:rotate(-4deg);width:${1080*k}px;left:${cx-540*k}px;top:${py-196*k+22}px">`);
 </script></body></html>
