@@ -72,7 +72,7 @@ h1{position:absolute;left:60px;top:142px;font-family:"Montserrat";font-size:83px
 .step span{display:block;font-size:14px;font-weight:500;line-height:1.35;margin-top:5px;color:#2b211e}
 .board .post{box-shadow:0 22px 46px rgba(90,45,15,.24)}
 .board .phone{box-shadow:0 30px 56px rgba(90,45,15,.30),0 70px 70px -40px rgba(90,45,15,.35);transform-origin:0 0}
-.board .cap{font-size:12px;line-height:1.36}
+
 </style></head><body><script>
 const q=new URLSearchParams(location.search),mode=q.get('m')||'posts',prev=q.get('preview')==='1';
 const board=q.get('board')==='1';document.body.className=mode+(prev?' preview':'')+(board?' board':'');
@@ -87,7 +87,7 @@ if(mode==='posts'){
  const P=[[['Hay charlas que quedan pendientes, encuentros que vamos postergando y mates que siempre encontramos una excusa para compartir.','Porque nunca es tarde para volver a encontrarse.',C],'2.431','58','hace 2 horas'],
   [['Hay historias que se construyen de a poquito, entre generaciones, recuerdos y momentos compartidos.','Y aunque pase el tiempo, siempre hay un mate más para compartir.',C],'3.108','94','hace 1 día'],
   [['A veces, entre la rutina y el paso del tiempo, quedan momentos que nos debemos.','Pero siempre hay una oportunidad para volver a sentarse juntos y ponerse al día.',C],'2.876','71','hace 3 días']];
- const w=board?380:432,ih=board?475:540,g=board?40:96,x0=board?1856-(3*w+2*g):(1920-(3*w+2*g))/2,y=board?262:170;window.GEO={w,ih,g,x0,y};
+ const w=432,ih=540,g=board?110:96,x0=(1920-(3*w+2*g))/2,y=board?158:170;window.GEO={w,ih,g,x0,y};
  P.forEach((p,i)=>{const x=x0+i*(w+g);
   if(prev)add(`<img class="art" src="prev-post${i+1}.png" style="left:${x}px;top:${y+62}px;width:${w}px;height:${ih}px">`);
   add(`<div class="post" style="left:${x}px;top:${y}px;width:${w}px">
@@ -96,7 +96,7 @@ if(mode==='posts'){
    <div class="pf"><div class="act">${heart}<span>${p[1]}</span>${comm}<span>${p[2]}</span>${send}<div class="bk">${book}</div></div>
    <div class="cap"><b>yerbamateromance</b> ${p[0].join('<br><br>')}</div><div class="tm">${p[3]}</div></div></div>`)});
 }else{
- const k=board?.86:1,w=410*k,h=884*k,g=board?40:64,x0=board?1856-(4*w+3*g):(1920-(4*w+3*g))/2,y=board?262:158;window.GEO={w,h,g,x0,y,k};
+ const k=1,w=410*k,h=884*k,g=64,x0=(1920-(4*w+3*g))/2,y=board?152:158;window.GEO={w,h,g,x0,y,k};
  const sig='<svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.500" width="3" height="6.500" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>';
  const wifi='<svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M1.500 4.300c4-3.700 10-3.700 14 0"/><path d="M4.300 7.200c2.500-2.300 5.900-2.300 8.400 0"/><circle cx="8.500" cy="10.300" r="1" fill="#fff" stroke="none"/></svg>';
  const bat='<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="22" height="12" rx="3.800" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="19" height="9" rx="2.400" fill="#fff"/><rect x="24" y="4" width="2" height="5" rx="1" fill="#fff" fill-opacity=".5"/></svg>';
@@ -113,12 +113,6 @@ if(mode==='posts'){
 
 if(board){
  const ig='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2b211e" stroke-width="1.900"><rect x="2.500" y="2.500" width="19" height="19" rx="5.500"/><circle cx="12" cy="12" r="4.400"/><circle cx="17.400" cy="6.600" r="1.100" fill="#2b211e" stroke="none"/></svg>';
- add(`<div class="top"><div class="brands"><img src="romance-logo-rojo.png" alt="Yerba Mate Romance"><span class="x">×</span>${ig}Instagram</div><div class="camp">CAMPAÑA “EL MATE QUE TE DEBO”</div></div>`);
- const posts=mode==='posts';
- add(`<h1>${posts?'POSTEOS EN INSTAGRAM':'HISTORIAS EN INSTAGRAM'}</h1>`);
- add(`<p class="lead">${posts?'Tres publicaciones para el feed de @yerbamateromance, una por cada vínculo de la campaña.':'Cuatro historias que llevan la campaña al formato vertical de @yerbamateromance.'}</p>`);
- const L=posts?[['AMIGAS','Siempre hay tiempo<br>para un mate.'],['ABUELA Y NIETA','Te debía mucho<br>más que un mate.'],['PADRE E HIJO','Te debía mucho<br>más que un mate.']]
-  :[['AMIGAS','Siempre hay tiempo<br>para un mate.'],['ABUELA Y NIETA','Te debía mucho<br>más que un mate.'],['PADRE E HIJO','Te debía mucho<br>más que un mate.'],['EL SILLÓN VACÍO','Hay alguien a quien<br>le debés un poco<br>de tu tiempo.']];
- add(`<div class="list" style="width:${posts?470:222}px">${L.map((l,i)=>`<div class="step"><b>0${i+1}</b><div><u>${l[0]}</u><span>${l[1]}</span></div></div>`).join('')}</div>`);
+ add(`<div class="top"><div class="brands"><img src="romance-logo-rojo.png" alt="Yerba Mate Romance"><span class="x">×</span>${ig}Instagram</div></div>`);
 }
 </script></body></html>
