@@ -1,0 +1,52 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=block" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#a91515;--teal:#1f7d74;--ink:#2b211e}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{font-family:"Montserrat",sans-serif;color:var(--ink);background:#efdcc9;position:relative}
+.top{position:absolute;left:64px;right:64px;top:54px;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid rgba(169,21,21,.35);padding-bottom:14px}
+.brands{display:flex;align-items:center;gap:14px;font-weight:700;font-size:19px}
+.brands img{height:50px}.brands .x{font-weight:400;opacity:.5}
+.camp{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--teal)}
+h1{position:absolute;left:60px;top:142px;font-size:83px;font-weight:900;letter-spacing:-.022em;line-height:1;color:var(--red);white-space:nowrap}
+.lead{position:absolute;left:64px;top:252px;width:700px;font-size:18px;font-weight:500;line-height:1.45}
+.step{position:absolute;top:340px;display:flex;gap:12px;align-items:flex-start}
+.step b{font-size:34px;font-weight:900;line-height:.9;color:var(--red);letter-spacing:-.02em}
+.step u{text-decoration:none;display:block;font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--teal);padding-top:2px}
+.step span{display:block;font-size:14px;font-weight:500;line-height:1.35;margin-top:5px}
+/* YouTube */
+.yt{position:absolute;top:428px;width:872px;font-family:"Inter",sans-serif;color:#0f0f0f}
+.yt .v{width:872px;height:490px;border-radius:16px;overflow:hidden;box-shadow:0 24px 48px rgba(90,45,15,.26);position:relative}
+.yt .v img{width:100%;height:100%;object-fit:cover;display:block}
+.yt h3{font-size:19.500px;font-weight:600;letter-spacing:-.01em;margin-top:16px;line-height:1.3}
+.row{display:flex;align-items:center;gap:12px;margin-top:11px}
+.row .av{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.ch{font-size:15px;font-weight:600;line-height:1.2}
+.ch small{display:block;font-size:12px;font-weight:400;color:#606060;margin-top:2px}
+.sub{margin-left:10px;height:36px;padding:0 16px;border-radius:18px;background:#0f0f0f;color:#fff;font-size:14px;font-weight:500;display:grid;place-items:center}
+.acts{margin-left:auto;display:flex;gap:8px}
+.chip{height:36px;border-radius:18px;background:rgba(0,0,0,.07);display:flex;align-items:center;gap:7px;padding:0 13px;font-size:14px;font-weight:500}
+.chip svg{width:20px;height:20px}
+.chip i{width:1px;height:20px;background:rgba(0,0,0,.2);margin:0 4px}
+.chip.c{padding:0;width:36px;justify-content:center}
+</style></head><body>
+<div class="top"><div class="brands"><img src="romance-logo-rojo.png" alt="Yerba Mate Romance"><span class="x">×</span>
+ <svg width="40" height="28" viewBox="0 0 40 28"><rect width="40" height="28" rx="8" fill="#f00"/><path d="M16 8v12l10.500-6z" fill="#fff"/></svg>YouTube</div>
+ <div class="camp">CAMPAÑA “EL MATE QUE TE DEBO”</div></div>
+<h1>AGUSTÍN CREEVY</h1>
+<p class="lead">Romance se suma al canal de YouTube de Agustín Creevy: el mate presente en sus charlas y la marca en pantalla.</p>
+<script>
+const add=h=>document.body.insertAdjacentHTML('beforeend',h);
+const like='<svg viewBox="0 0 24 24" fill="none" stroke="#0f0f0f" stroke-width="1.700" stroke-linejoin="round"><path d="M7 10v10H3.500V10zM7 10l4.200-6.500c1.600 0 2.600 1.300 2.300 2.800L13 9.500h5.600c1.300 0 2.200 1.200 1.900 2.400l-1.500 6.300c-.3 1.100-1.200 1.800-2.300 1.800H7"/></svg>';
+const dis='<svg viewBox="0 0 24 24" fill="none" stroke="#0f0f0f" stroke-width="1.700" stroke-linejoin="round" style="transform:rotate(180deg)"><path d="M7 10v10H3.500V10zM7 10l4.200-6.500c1.600 0 2.600 1.300 2.300 2.800L13 9.500h5.600c1.300 0 2.200 1.200 1.900 2.400l-1.500 6.300c-.3 1.100-1.200 1.800-2.300 1.800H7"/></svg>';
+const share='<svg viewBox="0 0 24 24" fill="none" stroke="#0f0f0f" stroke-width="1.700" stroke-linejoin="round"><path d="M14 5l7 6.500-7 6.500v-4c-5 0-8 1.500-10.500 5 .5-6 4-10 10.500-10z"/></svg>';
+const save='<svg viewBox="0 0 24 24" fill="none" stroke="#0f0f0f" stroke-width="1.700" stroke-linejoin="round"><path d="M18 20.500 12 16l-6 4.500V4h12z"/></svg>';
+const more='<svg viewBox="0 0 24 24" fill="#0f0f0f"><circle cx="6" cy="12" r="1.600"/><circle cx="12" cy="12" r="1.600"/><circle cx="18" cy="12" r="1.600"/></svg>';
+const V=[{t:'Probamos la COMIDA LATINOAMERICANA de LONDRES con JORGE',c:'Agustín Creevy',s:'364 k suscriptores',l:'5 K',n:'PRODUCTO EN ESCENA',d:'El mate y el paquete de Romance, presentes en la charla.'},
+ {t:'TOMÁS ETCHEVERRY: SECRETOS del TENIS y TOUR GASTRONÓMICO en VIENA',c:'Agustín Creevy y Tomás Martín Etcheverry',s:'',l:'2 K',n:'MARCA EN PANTALLA',d:'Romance aparece en la gráfica del video.'}];
+V.forEach((v,i)=>{const x=64+i*(872+48);
+ add(`<div class="step" style="left:${x}px"><b>0${i+1}</b><div><u>${v.n}</u><span>${v.d}</span></div></div>`);
+ add(`<div class="yt" style="left:${x}px"><div class="v"><img src="video${i+1}.jpg"></div><h3>${v.t}</h3>
+  <div class="row"><img class="av" src="av${i+1}.png"><div class="ch">${v.c}${v.s?`<small>${v.s}</small>`:''}</div><div class="sub">Suscribirse</div>
+  <div class="acts"><div class="chip">${like}${v.l}<i></i>${dis}</div><div class="chip c">${share}</div><div class="chip c">${save}</div><div class="chip c">${more}</div></div></div></div>`)});
+</script></body></html>
