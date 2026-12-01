@@ -1,59 +1,51 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=block" rel="stylesheet"><style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--red:#a91515;--ink:#2b211e;--mute:#7a6c64;--line:rgba(169,21,21,.28)}
+:root{--red:#a91515;--teal:#1f7d74;--ink:#2b211e}
 html,body{width:1920px;height:1080px;overflow:hidden}
-body{font-family:"Montserrat",sans-serif;color:var(--ink);background:#f2ede4;position:relative}
-/* columna editorial */
-.col{position:absolute;left:72px;top:72px;width:470px;height:936px;display:flex;flex-direction:column}
-.brands{display:flex;align-items:center;gap:16px;font-weight:700;font-size:21px;color:var(--ink)}
-.brands img{height:54px}
-.brands .x{font-weight:400;color:var(--mute)}
-.icon{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(165deg,#ff8a3d,#ff441f 48%,#f2165a)}
+body{font-family:"Montserrat",sans-serif;color:var(--ink);background:#efdcc9;position:relative}
+.top{position:absolute;left:64px;right:64px;top:54px;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid rgba(169,21,21,.35);padding-bottom:14px}
+.brands{display:flex;align-items:center;gap:14px;font-weight:700;font-size:19px}
+.brands img{height:50px}
+.brands .x{font-weight:400;opacity:.5}
+.icon{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(165deg,#ff8a3d,#ff441f 48%,#f2165a)}
 .icon svg{width:68%}
-.kick{margin-top:92px;font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--red)}
-h1{font-size:46px;font-weight:900;line-height:.98;letter-spacing:-.015em;margin-top:16px;color:var(--red)}
-.lead{font-size:18px;font-weight:500;line-height:1.5;margin-top:26px;max-width:430px}
-.steps{margin-top:auto}
-.st{display:grid;grid-template-columns:54px 1fr;align-items:baseline;padding:16px 0;border-top:1.5px solid var(--line)}
-.st:last-child{border-bottom:1.5px solid var(--line)}
-.st i{font-style:normal;font-weight:900;font-size:15px;letter-spacing:.08em;color:var(--red)}
-.st b{font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
-.st span{display:block;font-size:15px;font-weight:500;line-height:1.4;margin-top:3px;color:var(--ink)}
-/* secciones */
-.lab{position:absolute;left:620px;width:1228px;display:flex;align-items:baseline;gap:18px;padding-bottom:12px;border-bottom:1.5px solid var(--line)}
-.lab i{font-style:normal;font-size:13px;font-weight:900;letter-spacing:.2em;color:var(--red)}
-.lab b{font-size:19px;font-weight:900;letter-spacing:.01em;color:var(--red)}
-.lab span{margin-left:auto;font-size:14.500px;font-weight:500;color:var(--mute);text-align:right}
-.im{position:absolute;border-radius:18px;overflow:hidden;background:#ddd}
-.im img{position:absolute;display:block}
-.cap{position:absolute;font-size:15px;line-height:1.35;display:grid;grid-template-columns:28px 1fr}
-.cap i{font-style:normal;font-weight:900;color:var(--red);font-size:13px;letter-spacing:.08em;padding-top:2px}
-.cap b{font-weight:800;display:block}
-.cap span{color:var(--mute);font-weight:500}
+.camp{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--teal)}
+h1{position:absolute;left:60px;top:142px;font-size:83px;font-weight:900;letter-spacing:-.022em;line-height:1;color:var(--red);white-space:nowrap}
+.lead{position:absolute;left:64px;top:252px;width:640px;font-size:18px;font-weight:500;line-height:1.45}
+.flow{position:absolute;right:64px;top:258px;display:flex;align-items:center;gap:16px;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--teal)}
+.flow i{font-style:normal;font-weight:900;color:var(--red);margin-right:8px}
+.flow s{text-decoration:none;width:34px;height:1.5px;background:var(--teal);position:relative;opacity:.8}
+.flow s:after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1.5px solid var(--teal);border-right:1.5px solid var(--teal);transform:rotate(45deg)}
+.sec{position:absolute;top:344px;font-size:13px;font-weight:800;letter-spacing:.2em;color:var(--red)}
+.sec span{color:var(--teal);font-weight:600;letter-spacing:.08em;margin-left:14px}
+/* foto fundida con el fondo */
+.photo{position:absolute;left:-10px;top:366px;width:1150px;height:647px;background:url(sampling-2.jpg) center/cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.note{position:absolute;font-size:11.500px;font-weight:800;letter-spacing:.14em;color:var(--teal);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.note:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.note u{text-decoration:none;display:block;height:1.5px;background:var(--teal);opacity:.7}
+/* notificaciones en primer plano */
+.strip{position:absolute;left:1156px;width:700px;height:200px;overflow:hidden;box-shadow:0 18px 34px rgba(90,40,15,.22)}
+.strip img{position:absolute;display:block}
+.l{position:absolute;left:1128px;font-size:12px;font-weight:900;color:var(--red)}
 </style></head><body>
-<div class="col">
+<div class="top">
  <div class="brands"><img src="romance-logo-rojo.png" alt="Yerba Mate Romance"><span class="x">×</span><span class="icon"><svg viewBox="0 0 100 60"><path fill="#fff" d="M50 24c-5-9-15-12-23-8-7 3-9 12-15 15-4 2-8 1-10-3 0 12 9 22 22 22 11 0 20-6 26-15 6 9 15 15 26 15 13 0 22-10 22-22-2 4-6 5-10 3-6-3-8-12-15-15-8-4-18-1-23 8z"/></svg></span>Rappi</div>
- <div class="kick">CAMPAÑA “EL MATE QUE TE DEBO”</div>
- <h1>PUSH<br>NOTIFICATIONS<br>+ SAMPLING</h1>
- <p class="lead">Una acción en Rappi en dos momentos: la notificación que invita a pedir y la bolsa que llega con algo más que el pedido.</p>
- <div class="steps">
-  <div class="st"><i>01</i><div><b>Llega la notificación</b><span>Un push de Rappi recuerda ese mate pendiente.</span></div></div>
-  <div class="st"><i>02</i><div><b>Se hace el pedido</b><span>Yerba Mate Romance 500&nbsp;g, en casa en minutos.</span></div></div>
-  <div class="st"><i>03</i><div><b>Llega la bolsa</b><span>Con una muestra de 100&nbsp;g y una tarjeta para dedicar.</span></div></div>
- </div>
+ <div class="camp">CAMPAÑA “EL MATE QUE TE DEBO”</div>
 </div>
-<div class="lab" style="top:72px"><b>PUSH NOTIFICATIONS</b><span>Tres notificaciones en la app de Rappi</span></div>
-<div class="lab" style="top:590px"><b>SAMPLING Y BOLSAS CON LOS PEDIDOS</b><span>Muestra de 100&nbsp;g + tarjeta con sobre en cada bolsa</span></div>
+<h1>PUSH NOTIFICATIONS + SAMPLING</h1>
+<p class="lead">Una acción en Rappi en dos momentos: la notificación que invita a pedir y la bolsa que llega con algo más que el pedido.</p>
+<div class="flow"><span><i>01</i>LLEGA LA NOTIFICACIÓN</span><s></s><span><i>02</i>SE HACE EL PEDIDO</span><s></s><span><i>03</i>LLEGA LA BOLSA</span></div>
+<div class="sec" style="left:64px">SAMPLING Y BOLSAS CON LOS PEDIDOS<span>Muestra de 100&nbsp;g + tarjeta con sobre</span></div>
+<div class="sec" style="left:1156px">PUSH NOTIFICATIONS<span>En la app de Rappi</span></div>
+<div class="photo"></div>
+<div class="note" style="left:478px;top:986px">MUESTRA 100&nbsp;G</div>
+<div class="note" style="left:842px;top:1010px">TARJETA PARA DEDICAR</div>
+<div class="note" style="left:770px;top:430px">SOBRE</div>
 <script>
 const add=h=>document.body.insertAdjacentHTML('beforeend',h);
-const X=620,W=1228,g=20;
-const C=[['¿Le debés un mate?','Romance 500 g · Llega en minutos'],['Ese mate que venís debiendo','Yerba Mate Romance 500 g, en tu casa en minutos'],['Un mate arregla más que un mensaje','Yerba Mate Romance 500 g · Llega en minutos']];
-const cw=(W-2*g)/3,ch=372,s=cw/700,y1=124;
-C.forEach((c,i)=>{const x=X+i*(cw+g);
- add(`<div class="im" style="left:${x}px;top:${y1}px;width:${cw}px;height:${ch}px"><img src="pieza-${i+1}-rappi.png" style="width:${1080*s}px;left:${-190*s}px;top:${-274*s}px"></div>
- <div class="cap" style="left:${x+2}px;top:${y1+ch+14}px;width:${cw-4}px"><i>${'ABC'[i]}</i><div><b>${c[0]}</b><span>${c[1]}</span></div></div>`)});
-const y2=642,h2=1008-y2,hw=Math.round(h2*16/9),dw=W-hw-g,z=dw/650;
-add(`<div class="im" style="left:${X}px;top:${y2}px;width:${hw}px;height:${h2}px"><img src="sampling-2.jpg" style="width:100%;height:100%;object-fit:cover"></div>`);
-add(`<div class="im" style="left:${X+hw+g}px;top:${y2}px;width:${dw}px;height:${h2}px"><img src="sampling-1.jpg" style="width:${1672*z}px;left:${-858*z}px;top:${-941*z+h2+52}px"></div>`);
+const s=.86,g=22,hs=[170,230,170],cs=[783,793,770];let y=372+15;
+[1,2,3].forEach((n,i)=>{const h=hs[i];
+ add(`<div class="strip" style="top:${y}px;height:${h}px"><img src="pieza-${n}-rappi.png" style="width:${1080*s}px;left:${-(540-350/s)*s}px;top:${-(cs[i]-h/(2*s))*s}px"></div><div class="l" style="top:${y+4}px">${'ABC'[i]}</div>`);y+=h+g});
 </script></body></html>
