@@ -20,7 +20,7 @@ h1{position:absolute;left:60px;top:142px;font-size:83px;font-weight:900;letter-s
 .sec{position:absolute;top:344px;font-size:13px;font-weight:800;letter-spacing:.2em;color:var(--red)}
 .sec span{color:var(--teal);font-weight:600;letter-spacing:.08em;margin-left:14px}
 /* foto fundida con el fondo */
-.photo{position:absolute;left:-10px;top:366px;width:1150px;height:647px;background:url(sampling-2.jpg) center/cover;
+.photo{position:absolute;left:-20px;top:352px;width:1230px;height:692px;z-index:2;background:url(sampling-2.jpg) center/cover;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .note{position:absolute;font-size:11.500px;font-weight:800;letter-spacing:.14em;color:var(--teal);display:flex;align-items:center;gap:8px;white-space:nowrap}
 .note:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
@@ -29,6 +29,7 @@ h1{position:absolute;left:60px;top:142px;font-size:83px;font-weight:900;letter-s
 .strip{position:absolute;left:1156px;width:700px;height:200px;overflow:hidden;box-shadow:0 18px 34px rgba(90,40,15,.22)}
 .strip img{position:absolute;display:block}
 .l{position:absolute;left:1128px;font-size:12px;font-weight:900;color:var(--red)}
+.top,h1,.lead,.flow,.sec{z-index:3}
 </style></head><body>
 <div class="top">
  <div class="brands"><img src="romance-logo-rojo.png" alt="Yerba Mate Romance"><span class="x">×</span><span class="icon"><svg viewBox="0 0 100 60"><path fill="#fff" d="M50 24c-5-9-15-12-23-8-7 3-9 12-15 15-4 2-8 1-10-3 0 12 9 22 22 22 11 0 20-6 26-15 6 9 15 15 26 15 13 0 22-10 22-22-2 4-6 5-10 3-6-3-8-12-15-15-8-4-18-1-23 8z"/></svg></span>Rappi</div>
@@ -38,14 +39,13 @@ h1{position:absolute;left:60px;top:142px;font-size:83px;font-weight:900;letter-s
 <p class="lead">Una acción en Rappi en dos momentos: la notificación que invita a pedir y la bolsa que llega con algo más que el pedido.</p>
 <div class="flow"><span><i>01</i>LLEGA LA NOTIFICACIÓN</span><s></s><span><i>02</i>SE HACE EL PEDIDO</span><s></s><span><i>03</i>LLEGA LA BOLSA</span></div>
 <div class="sec" style="left:64px">SAMPLING Y BOLSAS CON LOS PEDIDOS<span>Muestra de 100&nbsp;g + tarjeta con sobre</span></div>
-<div class="sec" style="left:1156px">PUSH NOTIFICATIONS<span>En la app de Rappi</span></div>
+<div class="sec" style="left:1352px">PUSH NOTIFICATIONS<span>En la app de Rappi</span></div>
 <div class="photo"></div>
-<div class="note" style="left:478px;top:986px">MUESTRA 100&nbsp;G</div>
-<div class="note" style="left:842px;top:1010px">TARJETA PARA DEDICAR</div>
-<div class="note" style="left:770px;top:430px">SOBRE</div>
+<div class="note" style="left:500px;top:1026px;z-index:3">MUESTRA 100&nbsp;G</div>
+<div class="note" style="left:1108px;top:1004px;z-index:3">TARJETA PARA DEDICAR</div>
+<div class="note" style="left:830px;top:426px;z-index:3">SOBRE</div>
 <script>
 const add=h=>document.body.insertAdjacentHTML('beforeend',h);
-const s=.86,g=22,hs=[170,230,170],cs=[783,793,770];let y=372+15;
-[1,2,3].forEach((n,i)=>{const h=hs[i];
- add(`<div class="strip" style="top:${y}px;height:${h}px"><img src="pieza-${n}-rappi.png" style="width:${1080*s}px;left:${-(540-350/s)*s}px;top:${-(cs[i]-h/(2*s))*s}px"></div><div class="l" style="top:${y+4}px">${'ABC'[i]}</div>`);y+=h+g});
+const k=.70,cx=1596,py=352;
+add(`<img src="telefono-board.png" style="position:absolute;z-index:1;width:${1080*k}px;left:${cx-540*k}px;top:${py-196*k+22}px">`);
 </script></body></html>

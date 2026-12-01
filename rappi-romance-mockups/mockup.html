@@ -125,6 +125,14 @@ body.kvf{color:#f3eade;background:radial-gradient(78% 62% at 58% 40%,#cf1f24 0%,
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1.5px 0 rgba(255,255,255,.4),0 18px 34px rgba(70,10,10,.24)}
 .kvf .ghost{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 10px 20px rgba(70,10,10,.14)}
 .kvf .ghost{background:rgba(120,14,16,.5)}
+
+/* ===== recorte para el board: teléfono sobre el fondo del board ===== */
+body.cut{background:#efdcc9}
+.cut .beam,.cut .vig,.cut .halo,.cut .tl,.cut .tr,.cut .bc,.cut .grain{display:none}
+.cut .phone{box-shadow:0 0 0 1px #000,0 46px 70px rgba(90,45,15,.30),0 120px 90px -50px rgba(90,45,15,.35)}
+.cut .notif{background:linear-gradient(180deg,rgba(255,118,62,.80),rgba(226,62,22,.84));backdrop-filter:blur(26px) saturate(150%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 1.5px 0 rgba(255,255,255,.5),0 20px 38px rgba(110,40,10,.28)}
+.cut .notif:before{content:attr(data-l);position:absolute;left:-40px;top:50%;transform:translateY(-50%);font-family:"Montserrat",sans-serif;font-weight:900;font-size:19px;color:#a91515}
 </style></head><body>
 <div class="beam"></div><div class="vig"></div>
 <div class="tl"><span class="icon"><svg viewBox="0 0 100 60"><use href="#m"/></svg></span>Rappi<span class="x">×</span><img src="romance-logo-blanco.png" alt="Romance"></div>
@@ -158,8 +166,10 @@ const n=(t,w,b)=>`<div class="notif">${ic}<div class="txt"><div class="row"><div
 const P={
  1:{top:726,ghost:1,items:[['¿Le debés un mate?','ahora','Romance 500 g · Llega en minutos']]},
  2:{top:686,items:[['¿Le debés un mate?','ahora','Romance 500 g · Llega en minutos'],['Ese mate que venís debiendo','hace 2 h','Yerba Mate Romance 500 g, en tu casa en minutos']]},
- 3:{top:712,ghost:1,items:[['Un mate arregla más que un mensaje','ahora','Yerba Mate Romance 500 g · Llega en minutos']]}
+ 3:{top:712,ghost:1,items:[['Un mate arregla más que un mensaje','ahora','Yerba Mate Romance 500 g · Llega en minutos']]},
+ 4:{top:556,items:[['¿Le debés un mate?','ahora','Romance 500 g · Llega en minutos'],['Un mate arregla más que un mensaje','ahora','Yerba Mate Romance 500 g · Llega en minutos'],['Ese mate que venís debiendo','hace 2 h','Yerba Mate Romance 500 g, en tu casa en minutos']]}
 }[p];
+document.querySelectorAll('.notif').forEach((e,i)=>e.dataset.l='ABC'[i]);
 const kv=document.body.classList.contains('kv');
 if(document.body.classList.contains('kvd')||document.body.classList.contains('kvf')){document.querySelector('.tl img').src='romance-logo-crema.png';document.getElementById('bc').textContent='EL MATE QUE TE DEBO';}
 document.querySelectorAll('.kvonly').forEach(e=>e.style.display=kv?'':'none');
