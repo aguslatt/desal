@@ -73,6 +73,7 @@ h1{left:60px;right:auto;top:156px;text-align:left;font-size:98px;letter-spacing:
 .base{box-shadow:0 30px 34px -6px rgba(60,28,8,.55),0 70px 70px -20px rgba(60,28,8,.35)}
 .phone{left:1476px;top:356px;transform:scale(.78);box-shadow:-34px 40px 70px rgba(60,28,8,.36),0 90px 70px -40px rgba(60,28,8,.5)}
 .pack{position:absolute;left:92px;top:520px;height:520px;z-index:4;filter:drop-shadow(-22px 26px 26px rgba(60,28,8,.38)) drop-shadow(0 6px 6px rgba(60,28,8,.25))}
+.ig div{aspect-ratio:3/4}.ig img{width:100%;height:100%;object-fit:cover;display:block}
 </style></head><body>
 <div class="top"><img src="romance-logo-rojo.png" alt="Yerba Mate Romance"><span class="x">×</span>
  <svg width="40" height="28" viewBox="0 0 40 28"><rect width="40" height="28" rx="8" fill="#f00"/><path d="M16 8v12l10.500-6z" fill="#fff"/></svg>
@@ -106,6 +107,5 @@ h1{left:60px;right:auto;top:156px;text-align:left;font-size:98px;letter-spacing:
 <div class="floor"></div><div class="sh" style="left:250px;top:1010px;width:1300px"></div><div class="sh" style="left:1440px;top:1030px;width:380px;height:50px"></div>
 <img class="pack" src="romance-pack.png" alt="">
 <script>
-const C=[['video1.jpg','18% 60%',230],['video2.jpg','40% 40%',250],['video1.jpg','74% 45%',240],['video2.jpg','78% 50%',260],['video1.jpg','45% 80%',300],['video2.jpg','10% 80%',280],['video2.jpg','60% 20%',210],['video1.jpg','5% 30%',260],['video2.jpg','95% 70%',300],['video1.jpg','90% 20%',220],['video2.jpg','30% 60%',330],['video1.jpg','60% 55%',340]];
-document.getElementById('ig').innerHTML=C.map(c=>`<div style="background-image:url(${c[0]});background-position:${c[1]};background-size:auto ${c[2]}px"></div>`).join('');
+document.getElementById('ig').innerHTML=[1,2,3,4,5,6,7,8,9].map(i=>`<div><img src="ig${i}.jpg"></div>`).join('');
 </script></body></html>
