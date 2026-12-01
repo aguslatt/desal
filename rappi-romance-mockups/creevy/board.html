@@ -56,6 +56,23 @@ h1{position:absolute;left:0;right:0;top:132px;text-align:center;font-family:"Mon
 .m b small{font-size:.6em;margin-left:.08em;letter-spacing:-.02em}
 .m p{font-size:13px;font-weight:600;color:#6b5d55;margin-top:8px}
 .m p i{font-style:normal;font-weight:900;color:#2b211e}
+
+/* ---------- v6: referencia board Rappi ---------- */
+body{background:radial-gradient(60% 55% at 46% 62%,#f7e8d8 0%,#efdcc9 55%,#e6d0ba 100%)}
+h1{left:60px;right:auto;top:156px;text-align:left;font-size:98px;letter-spacing:-.028em}
+.mx{position:absolute;left:1080px;right:64px;top:158px;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;font-family:"Montserrat";z-index:5}
+.mx b{display:block;font-size:50px;font-weight:900;letter-spacing:-.035em;line-height:.9;color:#a91515}
+.mx b small{font-size:.62em;margin-left:.06em}
+.mx p{margin-top:9px}
+.mx u{text-decoration:none;display:block;font-size:11.500px;font-weight:800;letter-spacing:.17em;color:#1f7d74}
+.mx span{display:block;font-size:12.500px;font-weight:500;color:#2b211e;margin-top:3px}
+.floor{position:absolute;left:0;right:0;top:900px;bottom:0;background:linear-gradient(180deg,rgba(150,105,70,0) 0%,rgba(150,105,70,.16) 100%)}
+.sh{position:absolute;height:70px;border-radius:50%;background:rgba(60,28,8,.5);filter:blur(30px);z-index:1}
+.lap{left:392px;top:322px;width:980px}
+.lid{box-shadow:0 0 0 2px #2a2a2e,0 0 0 3px #8d8d92,-40px 30px 70px rgba(70,30,8,.22)}
+.base{box-shadow:0 30px 34px -6px rgba(60,28,8,.55),0 70px 70px -20px rgba(60,28,8,.35)}
+.phone{left:1476px;top:356px;transform:scale(.78);box-shadow:-34px 40px 70px rgba(60,28,8,.36),0 90px 70px -40px rgba(60,28,8,.5)}
+.pack{position:absolute;left:92px;top:520px;height:520px;z-index:4;filter:drop-shadow(-22px 26px 26px rgba(60,28,8,.38)) drop-shadow(0 6px 6px rgba(60,28,8,.25))}
 </style></head><body>
 <div class="top"><img src="romance-logo-rojo.png" alt="Yerba Mate Romance"><span class="x">×</span>
  <svg width="40" height="28" viewBox="0 0 40 28"><rect width="40" height="28" rx="8" fill="#f00"/><path d="M16 8v12l10.500-6z" fill="#fff"/></svg>
@@ -80,9 +97,14 @@ h1{position:absolute;left:0;right:0;top:132px;text-align:center;font-family:"Mon
  <div class="it"><div class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f0f0f" stroke-width="1.800"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div><div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8e8e8e" stroke-width="1.800"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.500v7l6-3.500z"/></svg></div><div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8e8e8e" stroke-width="1.800"><rect x="3" y="5" width="18" height="16" rx="3"/><circle cx="12" cy="11" r="2.600"/><path d="M7 18c1-2.500 9-2.500 10 0"/></svg></div></div>
  <div class="ig" id="ig"></div><div class="hm"></div></div></div>
 
-<div class="m" style="top:372px"><div class="k"><svg width="26" height="18" viewBox="0 0 40 28"><rect width="40" height="28" rx="8" fill="#f00"/><path d="M16 8v12l10.500-6z" fill="#fff"/></svg>YOUTUBE</div><b>366<small>K</small></b><p>suscriptores</p></div>
-<div class="m" style="top:588px"><div class="k"><svg width="26" height="18" viewBox="0 0 40 28"><rect width="40" height="28" rx="8" fill="#f00"/><path d="M16 8v12l10.500-6z" fill="#fff"/></svg>YOUTUBE</div><b>75,3<small>M</small></b><p>vistas en <i>670</i> videos</p></div>
-<div class="m" style="top:804px"><div class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2b211e" stroke-width="2.200"><rect x="2.500" y="2.500" width="19" height="19" rx="5.500"/><circle cx="12" cy="12" r="4.400"/></svg>INSTAGRAM</div><b>461<small>K</small></b><p>seguidores · <i>1.235</i> publicaciones</p></div>
+<div class="mx">
+ <div><b>366<small>K</small></b><p><u>SUSCRIPTORES</u><span>en YouTube</span></p></div>
+ <div><b>75,3<small>M</small></b><p><u>VISTAS</u><span>en YouTube</span></p></div>
+ <div><b>670</b><p><u>VIDEOS</u><span>en su canal</span></p></div>
+ <div><b>461<small>K</small></b><p><u>SEGUIDORES</u><span>en Instagram</span></p></div>
+</div>
+<div class="floor"></div><div class="sh" style="left:250px;top:1010px;width:1300px"></div><div class="sh" style="left:1440px;top:1030px;width:380px;height:50px"></div>
+<img class="pack" src="romance-pack.png" alt="">
 <script>
 const C=[['video1.jpg','18% 60%',230],['video2.jpg','40% 40%',250],['video1.jpg','74% 45%',240],['video2.jpg','78% 50%',260],['video1.jpg','45% 80%',300],['video2.jpg','10% 80%',280],['video2.jpg','60% 20%',210],['video1.jpg','5% 30%',260],['video2.jpg','95% 70%',300],['video1.jpg','90% 20%',220],['video2.jpg','30% 60%',330],['video1.jpg','60% 55%',340]];
 document.getElementById('ig').innerHTML=C.map(c=>`<div style="background-image:url(${c[0]});background-position:${c[1]};background-size:auto ${c[2]}px"></div>`).join('');
