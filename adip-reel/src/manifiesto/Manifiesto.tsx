@@ -1,10 +1,13 @@
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
-import {easeIO, easeOut, lerp, prog} from '../ui';
+import {easeOut, lerp, prog} from '../ui';
 import {FONT, K, Label, Marker, PaletteBar, Rise, Trazo, abs} from '../charla/kit';
 
 // 3 de diciembre · Día Internacional de las Personas con Discapacidad
 export const FPS = 30;
+// Factor de velocidad global: el guion está escrito en "segundos de guion" y se reproduce más rápido.
+const SPEED = 1.14;
+const fr = (sec: number) => Math.round((sec / SPEED) * FPS);
 
 // Lugares con imagen real de fondo (pantalla completa)
 type Place = {word: string; color: string; text?: string; clip?: string; img?: string};
@@ -70,9 +73,9 @@ const FL: number[] = [];
 }
 const S3E = FL[FL.length - 1]; // "todos lados."
 const S4 = S3E + 1.8; // "Son personas."
-const S5 = S4 + 4.4; // "No falta capacidad. Sobran barreras."
+const S5 = S4 + 3.6; // "No falta capacidad. Sobran barreras."
 const S6 = S5 + 4.2; // cierre
-export const TOTAL = S6 + 5;
+export const TOTAL = (S6 + 5.4) / SPEED;
 
 const fontCss = [300, 400, 500, 600, 700, 800, 900]
   .map(
@@ -94,7 +97,7 @@ const center = (top: number, extra: React.CSSProperties = {}): React.CSSProperti
 
 export const Manifiesto: React.FC = () => {
   const f = useCurrentFrame();
-  const t = f / FPS;
+  const t = (f / FPS) * SPEED;
   const dark = t >= S5 && t < S6;
   const person = t >= S4 && t < S5;
   const placeIdx = t >= S3 && t < S3F ? Math.min(PLACES.length - 1, Math.floor((t - S3) / PLACE)) : -1;
@@ -162,8 +165,8 @@ export const Manifiesto: React.FC = () => {
             return (
               <AbsoluteFill key={pl.word} style={{transform: `scale(${lerp(1.1, 1.02, prog(t, a, PLACE, (x) => x))})`}}>
                 {pl.clip ? (
-                  <Sequence from={Math.round(a * FPS)} layout="none">
-                    <OffthreadVideo src={clip(pl.clip)} muted style={{width: 1080, height: 1920, objectFit: 'cover'}} />
+                  <Sequence from={fr(a)} layout="none">
+                    <OffthreadVideo src={clip(pl.clip)} muted playbackRate={SPEED} style={{width: 1080, height: 1920, objectFit: 'cover'}} />
                   </Sequence>
                 ) : (
                   <Img src={staticFile(`manifiesto/${pl.img}.jpg`)} style={{width: 1080, height: 1920, objectFit: 'cover'}} />
@@ -216,26 +219,36 @@ export const Manifiesto: React.FC = () => {
         </>
       )}
 
-      {/* ---------- 4 · Son personas ---------- */}
+      {/* ---------- 4 · Son personas (tres fotos, una por línea) ---------- */}
       {person && (
         <>
-          <AbsoluteFill style={{opacity: prog(t, S4, 0.3, easeIO), transform: `scale(${lerp(1.08, 1, prog(t, S4, S5 - S4, (x) => x))})`}}>
-            <Sequence from={Math.round(S4 * FPS)} layout="none">
-              <OffthreadVideo src={clip('matias')} muted style={{width: 1080, height: 1920, objectFit: 'cover'}} />
-            </Sequence>
-          </AbsoluteFill>
-          <div style={abs(LEFT - 20, 1180, {...head, fontSize: 118})}>
-            <Marker t={t} t0={S4 + 0.35} t1={S5 - 0.2} color={K.white}>
+          {['p1', 'p2', 'p3'].map((n, i) => {
+            const a = S4 + i * ((S5 - S4) / 3);
+            if (t < a) return null;
+            return (
+              <AbsoluteFill key={n} style={{transform: `translateY(${[0, 0, -170][i]}px) scale(${lerp(1.1, 1.02, prog(t, a, (S5 - S4) / 3 + 0.3, (x) => x)) + [0, 0, 0.2][i]})`}}>
+                <Img src={staticFile(`manifiesto/${n}.jpg`)} style={{width: 1080, height: 1920, objectFit: 'cover'}} />
+              </AbsoluteFill>
+            );
+          })}
+          <AbsoluteFill style={{background: 'rgba(0,0,0,0.18)'}} />
+          <div style={center(1270, {...head, fontSize: 118})}>
+            <Marker t={t} t0={S4 + 0.12} t1={S5 - 0.15} color={K.white}>
               Son personas.
             </Marker>
           </div>
-          {['Con planes.', 'Con humor.', 'Con ganas.'].map((w, i) => (
-            <div key={w} style={abs(LEFT - 20, 1340 + i * 96, {fontSize: 62, fontWeight: 800, letterSpacing: '-0.02em'})}>
-              <Marker t={t} t0={S4 + 1.3 + i * 0.55} t1={S5 - 0.18 + i * 0.03} color={K.ink} textColor={K.white} pad={[20, 8]}>
-                {w}
-              </Marker>
-            </div>
-          ))}
+          {['Con planes.', 'Con humor.', 'Con ganas.'].map((w, i) => {
+            const a = S4 + i * ((S5 - S4) / 3);
+            const b = i === 2 ? S5 : a + (S5 - S4) / 3;
+            if (t < a + 0.25 || t >= b) return null;
+            const k = prog(t, a + 0.25, 0.2, easeOut);
+            const [bg, fg] = CYCLE[[2, 3, 0][i]];
+            return (
+              <div key={w} style={center(1420, {...head, fontSize: 96})}>
+                <span style={{display: 'inline-block', background: bg, color: fg, padding: '4px 22px', transform: `translateY(${(1 - k) * 22}px)`}}>{w}</span>
+              </div>
+            );
+          })}
         </>
       )}
 
@@ -304,7 +317,7 @@ export const Manifiesto: React.FC = () => {
       )}
 
       {/* logo fijo durante el desarrollo */}
-      {t > 0.4 && t < S6 && !person && (
+      {t > 0.4 && t < S6 && (
         <Img
           src={staticFile(dark || onVideo ? 'brand/logo-white.png' : 'brand/logo-color.png')}
           style={{position: 'absolute', left: (1080 - 180) / 2, top: 110, width: 180, opacity: prog(t, 0.4, 0.4)}}
