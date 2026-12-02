@@ -4,12 +4,13 @@ import {easeOut, lerp, prog} from '../ui';
 import {FONT, K, Label, Marker, PaletteBar, Rise, Trazo, abs} from '../charla/kit';
 
 // 3 de diciembre · Día Internacional de las Personas con Discapacidad
+// Tono: declaración. Fondo negro, tipografía blanca, el color solo en la palabra.
 export const FPS = 30;
 // Factor de velocidad global: el guion está escrito en "segundos de guion" y se reproduce más rápido.
 const SPEED = 1.14;
 const fr = (sec: number) => Math.round((sec / SPEED) * FPS);
 
-// Lugares con imagen real de fondo (pantalla completa)
+// Lugares con imagen real de fondo (la imagen muestra lo que dice la palabra)
 type Place = {word: string; color: string; text?: string; clip?: string; img?: string};
 const PLACES: Place[] = [
   {word: 'el aula.', color: K.green, clip: 'aula'},
@@ -55,13 +56,24 @@ const CYCLE: [string, string][] = [
   [K.pink, K.white],
   [K.violet, K.white],
 ];
+// La vuelta: la misma mecánica, pero ahora con las barreras
+const BARRIERS = [
+  'escalones.',
+  'veredas rotas.',
+  'miradas.',
+  'prejuicios.',
+  'el “pobrecito”.',
+  'el “no va a poder”.',
+  'puertas cerradas.',
+  'leyes sin cumplir.',
+  'silencio.',
+];
 
-// ---- timeline (seconds) ----
-const S2 = 3.1; // "No solo en un centro."
-const S3 = 5.7; // "Están en ..." con imagen
-const PLACE = 1.0;
-const S3F = S3 + PLACES.length * PLACE; // ráfaga
-// la ráfaga acelera: de 0.42 s a 0.2 s por palabra
+// ---- timeline (segundos de guion) ----
+const S2 = 2.9; // "No solo en un centro."
+const S3 = 5.1; // "Están en ..." con imagen
+const PLACE = 0.95;
+const S3F = S3 + PLACES.length * PLACE; // ráfaga, acelera
 const FL: number[] = [];
 {
   let a = S3F;
@@ -72,10 +84,13 @@ const FL: number[] = [];
   FL.push(a);
 }
 const S3E = FL[FL.length - 1]; // "todos lados."
-const S4 = S3E + 1.8; // "Son personas."
-const S5 = S4 + 3.6; // "No falta capacidad. Sobran barreras."
-const S6 = S5 + 4.2; // cierre
-export const TOTAL = (S6 + 5.4) / SPEED;
+const S4 = S3E + 1.5; // "Entonces, ¿por qué no las ves?"
+const S5 = S4 + 3.0; // "No es que no estén."
+const S5B = S5 + 1.9; // "Hay" + barreras (más lento, pesa)
+const BAR = 0.52;
+const S6 = S5B + BARRIERS.length * BAR; // "No falta capacidad. Sobran barreras."
+const S7 = S6 + 4.2; // cierre
+export const TOTAL = (S7 + 5.2) / SPEED;
 
 const fontCss = [300, 400, 500, 600, 700, 800, 900]
   .map(
@@ -88,48 +103,47 @@ const fontCss = [300, 400, 500, 600, 700, 800, 900]
 
 const clip = (name: string) => staticFile(`manifiesto/${name}.mp4`);
 const LEFT = 80;
-const head: React.CSSProperties = {fontSize: 112, fontWeight: 900, letterSpacing: '-0.035em', lineHeight: 1.02, color: K.ink};
+const head: React.CSSProperties = {fontSize: 112, fontWeight: 900, letterSpacing: '-0.035em', lineHeight: 1.02, color: K.white};
 const center = (top: number, extra: React.CSSProperties = {}): React.CSSProperties => ({
   ...abs(0, top, extra),
   width: 1080,
   textAlign: 'center',
 });
+// tamaño que entra en el ancho seguro según el largo de la frase
+const fit = (w: string, max = 112) => Math.min(max, Math.floor(1500 / w.length));
 
 export const Manifiesto: React.FC = () => {
   const f = useCurrentFrame();
   const t = (f / FPS) * SPEED;
-  const dark = t >= S5 && t < S6;
-  const person = t >= S4 && t < S5;
+  const closing = t >= S7;
   const placeIdx = t >= S3 && t < S3F ? Math.min(PLACES.length - 1, Math.floor((t - S3) / PLACE)) : -1;
-  const onVideo = placeIdx >= 0 || person;
 
   return (
-    <AbsoluteFill style={{background: dark ? K.ink : K.white, fontFamily: FONT, overflow: 'hidden'}}>
+    <AbsoluteFill style={{background: closing ? K.white : K.ink, fontFamily: FONT, overflow: 'hidden'}}>
       <style>{fontCss}</style>
 
       {/* ---------- 1 · ¿Dónde están las personas con discapacidad? ---------- */}
-      {t < S2 + 0.4 && (
+      {t < S2 + 0.3 && (
         <>
-          <PaletteBar t={t} t0={0.05} t1={S2 - 0.1} left={0} top={0} width={1080} height={36} />
-          <Label t={t} t0={0.15} t1={S2 - 0.25} left={LEFT} top={600} text="3 DE DICIEMBRE" rule={K.pink} size={32} />
+          <Label t={t} t0={0.1} t1={S2 - 0.25} left={LEFT} top={600} text="3 DE DICIEMBRE" color={K.white} rule={K.yellow} size={32} />
           <div style={abs(LEFT, 710, head)}>
             <div>
-              <Rise t={t} t0={0.25} t1={S2 - 0.2}>
+              <Rise t={t} t0={0.15} t1={S2 - 0.2} dur={0.45}>
                 ¿Dónde están
               </Rise>
             </div>
             <div>
-              <Rise t={t} t0={0.5} t1={S2 - 0.17}>
+              <Rise t={t} t0={0.35} t1={S2 - 0.17} dur={0.45}>
                 las personas
               </Rise>
             </div>
             <div>
-              <Rise t={t} t0={0.75} t1={S2 - 0.14}>
+              <Rise t={t} t0={0.55} t1={S2 - 0.14} dur={0.45}>
                 con
               </Rise>
             </div>
             <div style={{marginLeft: -20, marginTop: 6}}>
-              <Marker t={t} t0={1.0} t1={S2 - 0.1} color={K.yellow}>
+              <Marker t={t} t0={0.75} t1={S2 - 0.1} color={K.yellow}>
                 discapacidad?
               </Marker>
             </div>
@@ -138,25 +152,22 @@ export const Manifiesto: React.FC = () => {
       )}
 
       {/* ---------- 2 · No solo en un centro ---------- */}
-      {t >= S2 - 0.1 && t < S3 + 0.3 && (
-        <>
-          <div style={abs(LEFT, 760, {...head, fontSize: 128})}>
-            <div>
-              <Rise t={t} t0={S2 + 0.1} t1={S3 - 0.2}>
-                No solo
-              </Rise>
-            </div>
-            <div>
-              <Rise t={t} t0={S2 + 0.3} t1={S3 - 0.15}>
-                en un centro.
-              </Rise>
-            </div>
+      {t >= S2 - 0.1 && t < S3 + 0.2 && (
+        <div style={abs(LEFT, 780, {...head, fontSize: 128})}>
+          <div>
+            <Rise t={t} t0={S2 + 0.05} t1={S3 - 0.18} dur={0.4}>
+              No solo
+            </Rise>
           </div>
-          <Trazo t={t} t0={S2 + 0.8} t1={S3 - 0.25} left={LEFT} top={1050} w={560} gradient id="tz2" dur={0.7} />
-        </>
+          <div>
+            <Rise t={t} t0={S2 + 0.2} t1={S3 - 0.14} dur={0.4}>
+              en un centro.
+            </Rise>
+          </div>
+        </div>
       )}
 
-      {/* ---------- 3 · Están en ... (el texto queda fijo en el centro, solo cambia la palabra) ---------- */}
+      {/* ---------- 3 · Están en ... (texto fijo al centro, solo cambia la palabra) ---------- */}
       {placeIdx >= 0 && (
         <>
           {PLACES.map((pl, i) => {
@@ -174,20 +185,18 @@ export const Manifiesto: React.FC = () => {
               </AbsoluteFill>
             );
           })}
-          <AbsoluteFill style={{background: 'rgba(0,0,0,0.22)'}} />
+          <AbsoluteFill style={{background: 'rgba(0,0,0,0.34)'}} />
         </>
       )}
       {t >= S3 && t < S4 && (
         <>
           <div style={center(790, head)}>
-            <span style={{display: 'inline-block', background: K.white, padding: '4px 22px', transform: `translateY(${(1 - prog(t, S3, 0.3)) * 30}px)`, opacity: prog(t, S3, 0.2)}}>
-              Están en
-            </span>
+            <span style={{display: 'inline-block', background: K.ink, padding: '4px 22px', transform: `translateY(${(1 - prog(t, S3, 0.3)) * 30}px)`, opacity: prog(t, S3, 0.2)}}>Están en</span>
           </div>
           {PLACES.map((pl, i) => {
             const a = S3 + i * PLACE;
             if (t < a || t >= a + PLACE) return null;
-            const k = prog(t, a, 0.22, easeOut);
+            const k = prog(t, a, 0.2, easeOut);
             return (
               <div key={pl.word} style={center(930, head)}>
                 <span style={{display: 'inline-block', background: pl.color, color: pl.text ?? K.ink, padding: '4px 22px', transform: `translateY(${(1 - k) * 28}px)`}}>
@@ -207,108 +216,126 @@ export const Manifiesto: React.FC = () => {
             );
           })}
           {t >= S3E && (
-            <>
-              <div style={center(930, {...head, fontSize: 128})}>
-                <Rise t={t} t0={S3E} t1={S4 - 0.2} dur={0.35}>
-                  todos lados.
-                </Rise>
-              </div>
-              <Trazo t={t} t0={S3E + 0.2} t1={S4 - 0.25} left={230} top={1090} w={620} gradient id="tz3" dur={0.7} />
-            </>
+            <div style={center(930, {...head, fontSize: 128})}>
+              <Rise t={t} t0={S3E} t1={S4 - 0.15} dur={0.3}>
+                todos lados.
+              </Rise>
+            </div>
           )}
         </>
       )}
 
-      {/* ---------- 4 · Son personas (tres fotos, una por línea) ---------- */}
-      {person && (
-        <>
-          {['p1', 'p2', 'p3'].map((n, i) => {
-            const a = S4 + i * ((S5 - S4) / 3);
-            if (t < a) return null;
-            return (
-              <AbsoluteFill key={n} style={{transform: `translateY(${[0, 0, -170][i]}px) scale(${lerp(1.1, 1.02, prog(t, a, (S5 - S4) / 3 + 0.3, (x) => x)) + [0, 0, 0.2][i]})`}}>
-                <Img src={staticFile(`manifiesto/${n}.jpg`)} style={{width: 1080, height: 1920, objectFit: 'cover'}} />
-              </AbsoluteFill>
-            );
-          })}
-          <AbsoluteFill style={{background: 'rgba(0,0,0,0.18)'}} />
-          <div style={center(1270, {...head, fontSize: 118})}>
-            <Marker t={t} t0={S4 + 0.12} t1={S5 - 0.15} color={K.white}>
-              Son personas.
+      {/* ---------- 4 · Entonces, ¿por qué no las ves? ---------- */}
+      {t >= S4 && t < S5 + 0.2 && (
+        <div style={abs(LEFT, 720, {...head, fontSize: 124})}>
+          <div>
+            <Rise t={t} t0={S4 + 0.1} t1={S5 - 0.2} dur={0.4}>
+              Entonces,
+            </Rise>
+          </div>
+          <div style={{marginTop: 30}}>
+            <Rise t={t} t0={S4 + 0.9} t1={S5 - 0.16} dur={0.4}>
+              ¿por qué
+            </Rise>
+          </div>
+          <div style={{marginLeft: -20, marginTop: 6}}>
+            <Marker t={t} t0={S4 + 1.15} t1={S5 - 0.1} color={K.yellow}>
+              no las ves?
             </Marker>
           </div>
-          {['Con planes.', 'Con humor.', 'Con ganas.'].map((w, i) => {
-            const a = S4 + i * ((S5 - S4) / 3);
-            const b = i === 2 ? S5 : a + (S5 - S4) / 3;
-            if (t < a + 0.25 || t >= b) return null;
-            const k = prog(t, a + 0.25, 0.2, easeOut);
-            const [bg, fg] = CYCLE[[2, 3, 0][i]];
+        </div>
+      )}
+
+      {/* ---------- 5 · No es que no estén. Hay ... (barreras) ---------- */}
+      {t >= S5 && t < S5B + 0.15 && (
+        <div style={abs(LEFT, 780, {...head, fontSize: 128})}>
+          <div>
+            <Rise t={t} t0={S5 + 0.05} t1={S5B - 0.16} dur={0.4}>
+              No es que
+            </Rise>
+          </div>
+          <div>
+            <Rise t={t} t0={S5 + 0.2} t1={S5B - 0.12} dur={0.4}>
+              no estén.
+            </Rise>
+          </div>
+        </div>
+      )}
+      {t >= S5B && t < S6 && (
+        <>
+          <div style={center(790, head)}>
+            <span style={{display: 'inline-block', opacity: prog(t, S5B, 0.2)}}>Hay</span>
+          </div>
+          {BARRIERS.map((w, i) => {
+            const a = S5B + i * BAR;
+            if (t < a || t >= a + BAR) return null;
+            const k = prog(t, a, 0.12, easeOut);
             return (
-              <div key={w} style={center(1420, {...head, fontSize: 96})}>
-                <span style={{display: 'inline-block', background: bg, color: fg, padding: '4px 22px', transform: `translateY(${(1 - k) * 22}px)`}}>{w}</span>
+              <div key={w} style={center(930, {...head, fontSize: fit(w)})}>
+                <span style={{display: 'inline-block', background: K.white, color: K.ink, padding: '6px 24px', transform: `scale(${lerp(1.08, 1, k)})`}}>{w}</span>
               </div>
             );
           })}
         </>
       )}
 
-      {/* ---------- 5 · No falta capacidad. Sobran barreras ---------- */}
-      {dark && (
-        <div style={abs(LEFT, 680, {...head, color: K.white, fontSize: 128})}>
+      {/* ---------- 6 · No falta capacidad. Sobran barreras ---------- */}
+      {t >= S6 && t < S7 && (
+        <div style={abs(LEFT, 680, {...head, fontSize: 128})}>
           <div>
-            <Rise t={t} t0={S5 + 0.2} t1={S6 - 0.25}>
+            <Rise t={t} t0={S6 + 0.1} t1={S7 - 0.25} dur={0.4}>
               No falta
             </Rise>
           </div>
           <div>
-            <Rise t={t} t0={S5 + 0.4} t1={S6 - 0.2}>
+            <Rise t={t} t0={S6 + 0.25} t1={S7 - 0.2} dur={0.4}>
               capacidad.
             </Rise>
           </div>
           <div style={{marginTop: 56}}>
-            <Rise t={t} t0={S5 + 1.6} t1={S6 - 0.15}>
+            <Rise t={t} t0={S6 + 1.4} t1={S7 - 0.15} dur={0.4}>
               Sobran
             </Rise>
           </div>
           <div style={{marginLeft: -20, marginTop: 6}}>
-            <Marker t={t} t0={S5 + 1.85} t1={S6 - 0.1} color={K.yellow}>
+            <Marker t={t} t0={S6 + 1.6} t1={S7 - 0.1} color={K.yellow}>
               barreras.
             </Marker>
           </div>
         </div>
       )}
 
-      {/* ---------- 6 · Cierre ---------- */}
-      {t >= S6 && (
+      {/* ---------- 7 · Cierre ---------- */}
+      {closing && (
         <>
-          <PaletteBar t={t} t0={S6 + 0.05} left={0} top={0} width={1080} height={36} />
+          <PaletteBar t={t} t0={S7 + 0.05} left={0} top={0} width={1080} height={36} />
           <Img
             src={staticFile('brand/logo-color.png')}
-            style={{position: 'absolute', left: (1080 - 300) / 2, top: 300, width: 300, opacity: prog(t, S6 + 0.15, 0.5), transform: `translateY(${(1 - prog(t, S6 + 0.15, 0.6)) * 30}px)`}}
+            style={{position: 'absolute', left: (1080 - 300) / 2, top: 300, width: 300, opacity: prog(t, S7 + 0.15, 0.5), transform: `translateY(${(1 - prog(t, S7 + 0.15, 0.6)) * 30}px)`}}
           />
-          <div style={abs(LEFT, 640, {...head, fontSize: 108})}>
-            {['Acompañar', 'con amor hace', 'la diferencia.'].map((w, i) => (
+          <div style={abs(LEFT, 640, {...head, color: K.ink, fontSize: 108})}>
+            {['Todo lo bueno', 'empieza', 'sin barreras.'].map((w, i) => (
               <div key={w}>
-                <Rise t={t} t0={S6 + 0.5 + i * 0.18}>
+                <Rise t={t} t0={S7 + 0.45 + i * 0.16}>
                   {w}
                 </Rise>
               </div>
             ))}
           </div>
-          <Trazo t={t} t0={S6 + 1.3} left={LEFT} top={1000} w={600} gradient id="tz6" />
+          <Trazo t={t} t0={S7 + 1.2} left={LEFT} top={1000} w={600} gradient id="tz7" />
           <div style={abs(LEFT, 1260, {fontSize: 46, fontWeight: 700, color: K.ink})}>
-            <Rise t={t} t0={S6 + 1.7}>
+            <Rise t={t} t0={S7 + 1.5}>
               3 de diciembre
             </Rise>
           </div>
           <div style={abs(LEFT, 1326, {fontSize: 40, fontWeight: 500, color: K.ink, lineHeight: 1.3})}>
             <div>
-              <Rise t={t} t0={S6 + 1.85}>
+              <Rise t={t} t0={S7 + 1.65}>
                 Día Internacional de las
               </Rise>
             </div>
             <div>
-              <Rise t={t} t0={S6 + 1.95}>
+              <Rise t={t} t0={S7 + 1.75}>
                 Personas con Discapacidad
               </Rise>
             </div>
@@ -317,11 +344,8 @@ export const Manifiesto: React.FC = () => {
       )}
 
       {/* logo fijo durante el desarrollo */}
-      {t > 0.4 && t < S6 && (
-        <Img
-          src={staticFile(dark || onVideo ? 'brand/logo-white.png' : 'brand/logo-color.png')}
-          style={{position: 'absolute', left: (1080 - 180) / 2, top: 110, width: 180, opacity: prog(t, 0.4, 0.4)}}
-        />
+      {t > 0.3 && !closing && (
+        <Img src={staticFile('brand/logo-white.png')} style={{position: 'absolute', left: (1080 - 180) / 2, top: 110, width: 180, opacity: prog(t, 0.3, 0.4)}} />
       )}
     </AbsoluteFill>
   );
