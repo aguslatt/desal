@@ -316,11 +316,11 @@ export const Manifiesto: React.FC = () => {
             if (t < a || t >= a + PT) return null;
             const flood = prog(t, a + 1.7, 0.45, easeOut);
             const on = flood > 0;
-            const tag: React.CSSProperties = {fontSize: 40, fontWeight: 800, letterSpacing: '0.14em'};
+            const tag: React.CSSProperties = {fontSize: 40, fontWeight: 800, letterSpacing: '0.14em', padding: '10px 22px 10px 26px'};
             return (
               <React.Fragment key={i}>
-                <div style={abs(LEFT, 730, {...tag, color: K.ink, opacity: prog(t, a + 0.15, 0.25)})}>EN VEZ DE</div>
-                <div style={abs(LEFT, 800, {...head, fontSize: 90})}>
+                <div style={abs(LEFT, 880, {...tag, background: K.ink, color: K.white, opacity: prog(t, a + 0.15, 0.25)})}>EN VEZ DE</div>
+                <div style={abs(LEFT, 990, {...head, fontSize: 90})}>
                   {p.myth.map((w, j) => (
                     <div key={w}>
                       <Rise t={t} t0={a + 0.25 + j * 0.1} dur={0.3}>
@@ -330,11 +330,11 @@ export const Manifiesto: React.FC = () => {
                   ))}
                 </div>
                 {/* inundación de color desde el número */}
-                <div style={abs(LEFT + 105 - 2400, 575 - 2400, {width: 4800, height: 4800, borderRadius: 2400, background: p.color, transform: `scale(${flood})`})} />
+                <div style={abs(LEFT + 150 - 2400, 600 - 2400, {width: 4800, height: 4800, borderRadius: 2400, background: p.color, transform: `scale(${flood})`})} />
                 {on && (
                   <>
-                    <div style={abs(LEFT, 730, {...tag, color: p.text, opacity: prog(t, a + 1.85, 0.25)})}>{p.fix}</div>
-                    <div style={abs(LEFT, 800, {...head, fontSize: 112, color: p.text})}>
+                    <div style={abs(LEFT, 880, {...tag, background: K.white, color: K.ink, opacity: prog(t, a + 1.85, 0.25)})}>{p.fix}</div>
+                    <div style={abs(LEFT, 990, {...head, fontSize: 112, color: p.text})}>
                       {p.lines.map((w, j) => (
                         <div key={w}>
                           <Rise t={t} t0={a + 1.9 + j * 0.1} dur={0.3}>
@@ -353,16 +353,15 @@ export const Manifiesto: React.FC = () => {
                   </>
                 )}
                 <div
-                  style={abs(LEFT, 470, {
-                    width: 210,
-                    height: 210,
-                    background: on ? K.white : p.color,
-                    color: on ? K.ink : p.text,
-                    fontSize: 170,
+                  style={abs(LEFT - 14, 330, {
+                    fontSize: 540,
                     fontWeight: 900,
-                    lineHeight: '210px',
-                    textAlign: 'center',
-                    transform: `scale(${lerp(0.4, 1, prog(t, a + 0.05, 0.25, easeOut)) * (1 + 0.12 * Math.sin(flood * Math.PI))})`,
+                    lineHeight: 1,
+                    letterSpacing: '-0.05em',
+                    color: on ? K.white : p.color,
+                    transformOrigin: '20% 60%',
+                    transform: `scale(${lerp(1.8, 1, prog(t, a + 0.05, 0.3, easeOut)) * (1 + 0.1 * Math.sin(flood * Math.PI))})`,
+                    opacity: prog(t, a + 0.05, 0.12),
                   })}
                 >
                   {i + 1}
