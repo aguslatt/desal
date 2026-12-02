@@ -4,8 +4,11 @@ import {K, FONT} from '../charla/kit';
 import {easeOut, prog} from '../ui';
 import {cameraAt, layoutAt} from './camera';
 import {CHUNKS, OUTRO_AT} from './data';
-import {LogoFijo, Carpetas, Cierre, Edades, Estimulos, Fotos, Outro, Sala, Scribble, Talleres, TINT, Zocalo} from './scenes';
+import {LogoFijo, Carpetas, Cierre, Edades, Estimulos, Fotos, Outro, Sala, ROUND, Scribble, Talleres, TINT, Zocalo} from './scenes';
 
+const roundCss = [400, 500, 600, 700]
+  .map((w) => `@font-face{font-family:'Fredoka';font-weight:${w};font-style:normal;src:url('${staticFile(`fonts/fredoka-latin-${w}-normal.woff2`)}') format('woff2');}`)
+  .join('\n');
 const fontCss = [300, 400, 500, 600, 700, 800, 900]
   .map(
     (w) =>
@@ -32,18 +35,18 @@ const Captions: React.FC<{t: number}> = ({t}) => {
         alignItems: 'flex-end',
         justifyContent: 'center',
         textAlign: 'center',
-        fontFamily: FONT,
+        fontFamily: ROUND,
         opacity: inP,
         transform: `translateY(${(1 - inP) * 16}px)`,
       }}
     >
-      <div style={{fontSize: 50, lineHeight: 1.5, fontWeight: 700, letterSpacing: '-0.012em'}}>
-        <span style={{background: K.white, padding: '7px 20px 8px', borderRadius: 16, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>
+      <div style={{fontSize: 54, lineHeight: 1.48, fontWeight: 500, letterSpacing: '0'}}>
+        <span style={{background: K.white, padding: '6px 26px 9px', borderRadius: 40, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>
           {chunk.words.map((w, i) => {
             const said = t >= w.s - 0.03;
             return (
               <React.Fragment key={i}>
-                <span style={{color: w.k ? K.violet : K.ink, opacity: said ? 1 : 0.34, fontWeight: w.k ? 800 : 700}}>{w.w}</span>
+                <span style={{color: w.k ? K.violet : K.ink, opacity: said ? 1 : 0.34, fontWeight: w.k ? 700 : 500}}>{w.w}</span>
                 {i < chunk.words.length - 1 ? ' ' : ''}
               </React.Fragment>
             );
@@ -72,18 +75,7 @@ export const Cet: React.FC = () => {
 
   return (
     <AbsoluteFill style={{background: TINT, fontFamily: FONT}}>
-      <style>{fontCss}</style>
-      {/* bordes irregulares, como pintados a mano (fijos: no se mueven) */}
-      <svg width={0} height={0} style={{position: 'absolute'}}>
-        <filter id="boil" x="-8%" y="-20%" width="116%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves={2} seed={3} />
-          <feDisplacementMap in="SourceGraphic" scale={11} xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-        <filter id="boilS" x="-12%" y="-12%" width="124%" height="124%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves={2} seed={5} />
-          <feDisplacementMap in="SourceGraphic" scale={6} xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
+      <style>{fontCss + roundCss}</style>
       {live && (
         <>
           <div
@@ -138,8 +130,8 @@ export const Cet: React.FC = () => {
       )}
 
       {/* transiciones: la pantalla se pinta y se despinta con fibra */}
-      <Scribble t={t} t0={0} dur={0.75} mode="reveal" color={K.orange} />
-      <Scribble t={t} t0={OUTRO_AT - 0.3} dur={0.7} mode="cover" color={K.orange} flip />
+      <Scribble t={t} t0={0} dur={0.75} mode="reveal" color={K.pink} />
+      <Scribble t={t} t0={OUTRO_AT - 0.3} dur={0.7} mode="cover" color={K.yellow} flip />
       <Outro t={t} t0={OUTRO_AT + 0.42} />
     </AbsoluteFill>
   );
