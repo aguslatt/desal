@@ -15,40 +15,13 @@ type Place = {word: string; color: string; text?: string; clip?: string; img?: s
 const PLACES: Place[] = [
   {word: 'el aula.', color: K.green, clip: 'aula'},
   {word: 'la cancha.', color: K.orange, img: 'cancha'},
-  {word: 'el trabajo.', color: K.yellow, clip: 'trabajo', dy: -330},
   {word: 'la música.', color: K.pink, text: K.white, img: 'musica'},
-  {word: 'su proyecto.', color: K.violet, text: K.white, clip: 'collares'},
-  {word: 'el baile.', color: K.green, img: 'baile'},
-  {word: 'los amigos.', color: K.orange, img: 'amigos'},
-  {word: 'el juego.', color: K.yellow, clip: 'juego'},
-  {word: 'el estudio.', color: K.pink, text: K.white, clip: 'cuaderno'},
+  {word: 'el baile.', color: K.yellow, img: 'baile'},
+  {word: 'los amigos.', color: K.violet, text: K.white, img: 'amigos'},
+  {word: 'el juego.', color: K.green, clip: 'juego'},
 ];
 // Ráfaga: solo cambia la palabra
-const WORDS = [
-  'la calle.',
-  'el colectivo.',
-  'el subte.',
-  'la escuela.',
-  'la facultad.',
-  'la oficina.',
-  'el súper.',
-  'la plaza.',
-  'el club.',
-  'el gimnasio.',
-  'la pileta.',
-  'el recital.',
-  'el cine.',
-  'el teatro.',
-  'el bar.',
-  'el boliche.',
-  'la playa.',
-  'las redes.',
-  'el cumple.',
-  'el asado.',
-  'tu barrio.',
-  'tu trabajo.',
-  'tu familia.',
-];
+const WORDS = ['la calle.', 'el colectivo.', 'la escuela.', 'la facultad.', 'el trabajo.', 'la plaza.', 'el club.', 'la pileta.', 'el recital.', 'el cine.', 'el bar.', 'la playa.', 'las redes.', 'el cumple.', 'el asado.', 'tu barrio.', 'tu familia.'];
 const CYCLE: [string, string][] = [
   [K.green, K.ink],
   [K.orange, K.ink],
@@ -56,23 +29,22 @@ const CYCLE: [string, string][] = [
   [K.pink, K.white],
   [K.violet, K.white],
 ];
-// La vuelta: la misma mecánica, pero ahora con las barreras
-const BARRIERS = [
-  'escalones.',
-  'veredas rotas.',
-  'miradas.',
-  'prejuicios.',
-  'el “pobrecito”.',
-  'el “no va a poder”.',
-  'puertas cerradas.',
-  'leyes sin cumplir.',
-  'silencio.',
+// Lo que hay que saber
+type Point = {lines: string[]; sub: string[]; color: string; text?: string};
+const POINTS: Point[] = [
+  {lines: ['Primero,', 'la persona.'], sub: ['La discapacidad no la define.'], color: K.violet, text: K.white},
+  {lines: ['Las barreras', 'están afuera.'], sub: ['En el entorno, no en la persona.'], color: K.orange},
+  {lines: ['Incluir no es', 'un favor.'], sub: ['Es un derecho.'], color: K.pink, text: K.white},
+  {lines: ['Se dice', '“persona con', 'discapacidad”.'], sub: ['Ni “discapacitado” ni', '“capacidades diferentes”.'], color: K.green},
+  {lines: ['Antes de ayudar,', 'preguntá.'], sub: ['Cada persona sabe', 'lo que necesita.'], color: K.yellow},
 ];
 
 // ---- timeline (segundos de guion) ----
-const S2 = 2.9; // "No solo en un centro."
-const S3 = 5.1; // "Están en ..." con imagen
-const PLACE = 0.95;
+const S2 = 2.9; // "¿Por qué hoy?"
+const SB = S2 + 1.7; // 1992 · ONU
+const SC = SB + 3.3; // 1 de cada 6
+const S3 = SC + 3.6; // "Están en ..." con imagen
+const PLACE = 0.9;
 const S3F = S3 + PLACES.length * PLACE; // ráfaga, acelera
 const FL: number[] = [];
 {
@@ -84,13 +56,11 @@ const FL: number[] = [];
   FL.push(a);
 }
 const S3E = FL[FL.length - 1]; // "todos lados."
-const S4 = S3E + 1.5; // "Entonces, ¿por qué no las ves?"
-const S5 = S4 + 3.0; // "No es que no estén."
-const S5B = S5 + 1.9; // "Hay" + barreras (más lento, pesa)
-const BAR = 0.52;
-const S6 = S5B + BARRIERS.length * BAR; // "No falta capacidad. Sobran barreras."
-const S7 = S6 + 4.2; // cierre
-export const TOTAL = (S7 + 5.2) / SPEED;
+const S4 = S3E + 1.5; // "5 cosas para saber"
+const S5 = S4 + 1.8; // puntos
+const PT = 2.5;
+const S7 = S5 + POINTS.length * PT; // cierre
+export const TOTAL = (S7 + 5.4) / SPEED;
 
 const fontCss = [300, 400, 500, 600, 700, 800, 900]
   .map(
@@ -122,49 +92,104 @@ export const Manifiesto: React.FC = () => {
     <AbsoluteFill style={{background: K.white, fontFamily: FONT, overflow: 'hidden'}}>
       <style>{fontCss}</style>
 
-      {/* ---------- 1 · ¿Dónde están las personas con discapacidad? ---------- */}
-      {t < S2 + 0.3 && (
+      {/* ---------- 1 · 3 de diciembre ---------- */}
+      {t < S2 + 0.2 && (
         <>
-          <Label t={t} t0={0.1} t1={S2 - 0.25} left={LEFT} top={600} text="3 DE DICIEMBRE" color={K.ink} rule={K.yellow} size={32} />
-          <div style={abs(LEFT, 710, head)}>
-            <div>
-              <Rise t={t} t0={0.15} t1={S2 - 0.2} dur={0.45}>
-                ¿Dónde están
-              </Rise>
-            </div>
-            <div>
-              <Rise t={t} t0={0.35} t1={S2 - 0.17} dur={0.45}>
-                las personas
-              </Rise>
-            </div>
-            <div>
-              <Rise t={t} t0={0.55} t1={S2 - 0.14} dur={0.45}>
-                con
-              </Rise>
-            </div>
+          <Label t={t} t0={0.1} t1={S2 - 0.25} left={LEFT} top={560} text="3 DE DICIEMBRE" color={K.ink} rule={K.yellow} size={36} />
+          <div style={abs(LEFT, 670, head)}>
+            {['Día Internacional', 'de las Personas', 'con'].map((w, i) => (
+              <div key={w}>
+                <Rise t={t} t0={0.15 + i * 0.18} t1={S2 - 0.2 + i * 0.03} dur={0.45}>
+                  {w}
+                </Rise>
+              </div>
+            ))}
             <div style={{marginLeft: -20, marginTop: 6}}>
               <Marker t={t} t0={0.75} t1={S2 - 0.1} color={K.yellow}>
-                discapacidad?
+                Discapacidad.
               </Marker>
             </div>
           </div>
         </>
       )}
 
-      {/* ---------- 2 · No solo en un centro ---------- */}
-      {t >= S2 - 0.1 && t < S3 + 0.2 && (
-        <div style={abs(LEFT, 780, {...head, fontSize: 128})}>
+      {/* ---------- 2 · ¿Por qué hoy? ---------- */}
+      {t >= S2 - 0.1 && t < SB + 0.2 && (
+        <div style={abs(LEFT, 780, {...head, fontSize: 150})}>
           <div>
-            <Rise t={t} t0={S2 + 0.05} t1={S3 - 0.18} dur={0.4}>
-              No solo
+            <Rise t={t} t0={S2 + 0.05} t1={SB - 0.18} dur={0.4}>
+              ¿Por qué
             </Rise>
           </div>
           <div>
-            <Rise t={t} t0={S2 + 0.2} t1={S3 - 0.14} dur={0.4}>
-              en un centro.
+            <Rise t={t} t0={S2 + 0.2} t1={SB - 0.14} dur={0.4}>
+              hoy?
             </Rise>
           </div>
         </div>
+      )}
+
+      {/* ---------- 2b · 1992, la ONU ---------- */}
+      {t >= SB - 0.1 && t < SC + 0.2 && (
+        <>
+          <div style={abs(LEFT, 500, {fontSize: 230, fontWeight: 900, letterSpacing: '-0.05em', color: K.violet, lineHeight: 1})}>
+            <Rise t={t} t0={SB + 0.05} t1={SC - 0.22} dur={0.4}>
+              1992
+            </Rise>
+          </div>
+          <div style={abs(LEFT, 780, {...head, fontSize: 92})}>
+            {['La ONU eligió', 'este día para', 'hablar de'].map((w, i) => (
+              <div key={w}>
+                <Rise t={t} t0={SB + 0.35 + i * 0.15} t1={SC - 0.18 + i * 0.02} dur={0.4}>
+                  {w}
+                </Rise>
+              </div>
+            ))}
+            <div style={{marginLeft: -18, marginTop: 6}}>
+              <Marker t={t} t0={SB + 0.95} t1={SC - 0.1} color={K.yellow}>
+                derechos.
+              </Marker>
+            </div>
+          </div>
+        </>
+      )}
+
+      {/* ---------- 2c · 1 de cada 6 ---------- */}
+      {t >= SC && t < S3 && (
+        <>
+          {[0, 1, 2, 3, 4, 5].map((i) => {
+            const k = prog(t, SC + 0.1 + i * 0.08, 0.25, easeOut);
+            const on = i === 3 && t > SC + 0.9;
+            return (
+              <div
+                key={i}
+                style={abs(75 + i * 160, 560, {
+                  width: 130,
+                  height: 130,
+                  borderRadius: 65,
+                  background: on ? K.pink : K.ink,
+                  transform: `scale(${k * (on ? lerp(1.3, 1.12, prog(t, SC + 0.9, 0.3, easeOut)) : 1)})`,
+                  opacity: prog(t, S3 - 0.15, 0.15) > 0 ? 1 - prog(t, S3 - 0.15, 0.15) : 1,
+                })}
+              />
+            );
+          })}
+          <div style={abs(LEFT, 790, {...head, fontSize: 98})}>
+            {['1 de cada 6', 'personas tiene'].map((w, i) => (
+              <div key={w}>
+                <Rise t={t} t0={SC + 0.7 + i * 0.15} t1={S3 - 0.18 + i * 0.02} dur={0.4}>
+                  {w}
+                </Rise>
+              </div>
+            ))}
+            <div style={{marginLeft: -20, marginTop: 6}}>
+              <Marker t={t} t0={SC + 1.05} t1={S3 - 0.1} color={K.pink}>
+                <span style={{color: K.white}}>una discapacidad.</span>
+              </Marker>
+            </div>
+          </div>
+          <div style={abs(LEFT, 1250, {fontSize: 34, fontWeight: 600, color: K.ink, opacity: prog(t, SC + 1.4, 0.3) * (1 - prog(t, S3 - 0.2, 0.2))})}>Fuente: Organización Mundial de la Salud</div>
+        </>
       )}
 
       {/* ---------- 3 · Están en ... (texto fijo al centro, solo cambia la palabra) ---------- */}
@@ -225,84 +250,84 @@ export const Manifiesto: React.FC = () => {
         </>
       )}
 
-      {/* ---------- 4 · Entonces, ¿por qué no las ves? ---------- */}
-      {t >= S4 && t < S5 + 0.2 && (
-        <div style={abs(LEFT, 720, {...head, fontSize: 124})}>
+      {/* ---------- 4 · 5 cosas para saber ---------- */}
+      {t >= S4 && t < S5 + 0.15 && (
+        <div style={abs(LEFT, 720, {...head, fontSize: 128})}>
           <div>
-            <Rise t={t} t0={S4 + 0.1} t1={S5 - 0.2} dur={0.4}>
-              Entonces,
-            </Rise>
-          </div>
-          <div style={{marginTop: 30}}>
-            <Rise t={t} t0={S4 + 0.9} t1={S5 - 0.16} dur={0.4}>
-              ¿por qué
+            <Rise t={t} t0={S4 + 0.05} t1={S5 - 0.2} dur={0.4}>
+              Hoy,
             </Rise>
           </div>
           <div style={{marginLeft: -20, marginTop: 6}}>
-            <Marker t={t} t0={S4 + 1.15} t1={S5 - 0.1} color={K.yellow}>
-              no las ves?
+            <Marker t={t} t0={S4 + 0.3} t1={S5 - 0.15} color={K.yellow}>
+              5 cosas
             </Marker>
+          </div>
+          <div style={{marginTop: 6}}>
+            <Rise t={t} t0={S4 + 0.5} t1={S5 - 0.1} dur={0.4}>
+              para saber.
+            </Rise>
           </div>
         </div>
       )}
 
-      {/* ---------- 5 · No es que no estén. Hay ... (barreras) ---------- */}
-      {t >= S5 && t < S5B + 0.15 && (
-        <div style={abs(LEFT, 780, {...head, fontSize: 128})}>
-          <div>
-            <Rise t={t} t0={S5 + 0.05} t1={S5B - 0.16} dur={0.4}>
-              No es que
-            </Rise>
-          </div>
-          <div>
-            <Rise t={t} t0={S5 + 0.2} t1={S5B - 0.12} dur={0.4}>
-              no estén.
-            </Rise>
-          </div>
-        </div>
-      )}
-      {t >= S5B && t < S6 && (
+      {/* ---------- 5 · puntos ---------- */}
+      {t >= S5 && t < S7 && (
         <>
-          <div style={center(790, head)}>
-            <span style={{display: 'inline-block', opacity: prog(t, S5B, 0.2)}}>Hay</span>
-          </div>
-          {BARRIERS.map((w, i) => {
-            const a = S5B + i * BAR;
-            if (t < a || t >= a + BAR) return null;
-            const k = prog(t, a, 0.12, easeOut);
+          {POINTS.map((p, i) => {
+            const a = S5 + i * PT;
+            if (t < a || t >= a + PT) return null;
+            const k = prog(t, a, 0.25, easeOut);
+            const out = a + PT - 0.14;
             return (
-              <div key={w} style={center(930, {...head, fontSize: fit(w)})}>
-                <span style={{display: 'inline-block', background: K.ink, color: K.white, padding: '6px 24px', transform: `scale(${lerp(1.08, 1, k)})`}}>{w}</span>
+              <React.Fragment key={i}>
+                <div
+                  style={abs(LEFT, 470, {
+                    width: 210,
+                    height: 210,
+                    background: p.color,
+                    color: p.text ?? K.ink,
+                    fontSize: 170,
+                    fontWeight: 900,
+                    lineHeight: '210px',
+                    textAlign: 'center',
+                    transform: `translateX(${(1 - k) * -90}px)`,
+                    opacity: k,
+                  })}
+                >
+                  {i + 1}
+                </div>
+                <div style={abs(LEFT, 740, {...head, fontSize: 102})}>
+                  {p.lines.map((w, j) => (
+                    <div key={w}>
+                      <Rise t={t} t0={a + 0.12 + j * 0.1} t1={out + j * 0.02} dur={0.35}>
+                        {w}
+                      </Rise>
+                    </div>
+                  ))}
+                  <div style={{marginTop: 34, fontSize: 56, fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.2}}>
+                    {p.sub.map((w, j) => (
+                      <div key={w}>
+                        <Rise t={t} t0={a + 0.6 + j * 0.1} t1={out + 0.04} dur={0.35}>
+                          {w}
+                        </Rise>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </React.Fragment>
+            );
+          })}
+          {POINTS.map((p, i) => {
+            const a = S5 + i * PT;
+            const k = t < a ? 0 : Math.min(1, (t - a) / PT);
+            return (
+              <div key={i} style={abs(LEFT + i * 188, 1560, {width: 168, height: 14, background: K.gray})}>
+                <div style={{width: `${k * 100}%`, height: 14, background: p.color}} />
               </div>
             );
           })}
         </>
-      )}
-
-      {/* ---------- 6 · No falta capacidad. Sobran barreras ---------- */}
-      {t >= S6 && t < S7 && (
-        <div style={abs(LEFT, 680, {...head, fontSize: 128})}>
-          <div>
-            <Rise t={t} t0={S6 + 0.1} t1={S7 - 0.25} dur={0.4}>
-              No falta
-            </Rise>
-          </div>
-          <div>
-            <Rise t={t} t0={S6 + 0.25} t1={S7 - 0.2} dur={0.4}>
-              capacidad.
-            </Rise>
-          </div>
-          <div style={{marginTop: 56}}>
-            <Rise t={t} t0={S6 + 1.4} t1={S7 - 0.15} dur={0.4}>
-              Sobran
-            </Rise>
-          </div>
-          <div style={{marginLeft: -20, marginTop: 6}}>
-            <Marker t={t} t0={S6 + 1.6} t1={S7 - 0.1} color={K.yellow}>
-              barreras.
-            </Marker>
-          </div>
-        </div>
       )}
 
       {/* ---------- 7 · Cierre ---------- */}
@@ -314,7 +339,7 @@ export const Manifiesto: React.FC = () => {
             style={{position: 'absolute', left: (1080 - 300) / 2, top: 300, width: 300, opacity: prog(t, S7 + 0.15, 0.5), transform: `translateY(${(1 - prog(t, S7 + 0.15, 0.6)) * 30}px)`}}
           />
           <div style={abs(LEFT, 640, {...head, fontSize: 108})}>
-            {['Todo lo bueno', 'empieza', 'sin barreras.'].map((w, i) => (
+            {['Acompañar', 'con amor hace', 'la diferencia.'].map((w, i) => (
               <div key={w}>
                 <Rise t={t} t0={S7 + 0.45 + i * 0.16}>
                   {w}
