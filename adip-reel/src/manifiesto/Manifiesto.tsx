@@ -7,7 +7,7 @@ import {FONT, K, Label, Marker, PaletteBar, Rise, Trazo, abs} from '../charla/ki
 // Tono: declaración. Fondo blanco, tipografía negra, el color solo en la palabra.
 export const FPS = 30;
 // Factor de velocidad global: el guion está escrito en "segundos de guion" y se reproduce más rápido.
-const SPEED = 1.14;
+const SPEED = 1;
 const fr = (sec: number) => Math.round((sec / SPEED) * FPS);
 
 // Lugares con imagen real de fondo (la imagen muestra lo que dice la palabra)
@@ -19,9 +19,11 @@ const PLACES: Place[] = [
   {word: 'el baile.', color: K.yellow, img: 'baile'},
   {word: 'los amigos.', color: K.violet, text: K.white, img: 'amigos'},
   {word: 'el juego.', color: K.green, clip: 'juego'},
+  {word: 'su proyecto.', color: K.orange, clip: 'collares'},
+  {word: 'el estudio.', color: K.pink, text: K.white, clip: 'cuaderno'},
 ];
 // Ráfaga: solo cambia la palabra
-const WORDS = ['la calle.', 'el colectivo.', 'la escuela.', 'la facultad.', 'el trabajo.', 'la plaza.', 'el club.', 'la pileta.', 'el recital.', 'el cine.', 'el bar.', 'la playa.', 'las redes.', 'el cumple.', 'el asado.', 'tu barrio.', 'tu familia.'];
+const WORDS = ['la calle.', 'el colectivo.', 'la escuela.', 'la facultad.', 'el trabajo.', 'la plaza.', 'el club.', 'el recital.', 'el cine.', 'el cumple.', 'tu barrio.', 'tu familia.'];
 const CYCLE: [string, string][] = [
   [K.green, K.ink],
   [K.orange, K.ink],
@@ -29,39 +31,40 @@ const CYCLE: [string, string][] = [
   [K.pink, K.white],
   [K.violet, K.white],
 ];
-// Lo que hay que saber: mito tachado -> lo correcto
-type Point = {myth: string[]; lines: string[]; sub?: string; color: string; text: string};
+// Lo que hay que saber: "en vez de" -> lo correcto (la frase se reemplaza, sin tachar)
+type Point = {myth: string[]; lines: string[]; sub?: string; color: string; text: string; fix: string};
 const POINTS: Point[] = [
-  {myth: ['“El discapacitado.”'], lines: ['Persona con', 'discapacidad.'], sub: 'Primero, la persona.', color: K.violet, text: K.white},
-  {myth: ['“No puede.”'], lines: ['Las barreras', 'están afuera.'], sub: 'En el entorno, no en la persona.', color: K.orange, text: K.ink},
-  {myth: ['“Incluir es', 'un favor.”'], lines: ['Es un', 'derecho.'], color: K.pink, text: K.white},
-  {myth: ['“Le hablo al', 'acompañante.”'], lines: ['Hablale a', 'la persona.'], color: K.green, text: K.ink},
-  {myth: ['“Ayudo sin', 'preguntar.”'], lines: ['Antes de ayudar,', 'preguntá.'], sub: 'Cada persona sabe lo que necesita.', color: K.yellow, text: K.ink},
+  {myth: ['“El discapacitado.”'], lines: ['Persona con', 'discapacidad.'], sub: 'Primero, la persona.', color: K.violet, text: K.white, fix: 'DECÍ'},
+  {myth: ['“No puede.”'], lines: ['Las barreras', 'están afuera.'], sub: 'En el entorno, no en la persona.', color: K.orange, text: K.ink, fix: 'PENSÁ'},
+  {myth: ['“Incluir es', 'un favor.”'], lines: ['Incluir es', 'un derecho.'], color: K.pink, text: K.white, fix: 'PENSÁ'},
 ];
+const MONT = ['a1', 'a2', 'a3', 'a4'];
 const OPTS = ['1 de cada 100', '1 de cada 20', '1 de cada 6'];
 
 // ---- timeline (segundos de guion) ----
-const S2 = 2.7; // "¿Sabés por qué es hoy?"
-const SB = S2 + 1.7; // 1992 · ONU
-const SC = SB + 3.1; // ¿Cuántas personas? (opciones)
-const S3 = SC + 4.7; // "Están en ..." con imagen
-const PLACE = 0.9;
+const S2 = 3.0; // "¿Sabés por qué es hoy?"
+const SB = S2 + 2.0; // 1992 · ONU
+const SC = SB + 3.8; // ¿Cuántas personas? (opciones)
+const S3 = SC + 5.6; // "Están en ..." con imagen
+const PLACE = 0.95;
 const S3F = S3 + PLACES.length * PLACE; // ráfaga, acelera
 const FL: number[] = [];
 {
   let a = S3F;
   WORDS.forEach((_, i) => {
     FL.push(a);
-    a += lerp(0.36, 0.15, i / (WORDS.length - 1));
+    a += lerp(0.38, 0.2, i / (WORDS.length - 1));
   });
   FL.push(a);
 }
 const S3E = FL[FL.length - 1]; // "todos lados."
-const S4 = S3E + 1.4; // "5 cosas para saber"
-const S5 = S4 + 1.7; // puntos
-const PT = 3.0;
-const S7 = S5 + POINTS.length * PT; // cierre
-export const TOTAL = (S7 + 5.4) / SPEED;
+const S4 = S3E + 1.6; // "5 cosas para saber"
+const S5 = S4 + 2.0; // puntos
+const PT = 4.6;
+const SM = S5 + POINTS.length * PT; // montaje: acompañar con amor
+const MT = 1.3;
+const S7 = SM + MONT.length * MT; // cierre
+export const TOTAL = (S7 + 4.4) / SPEED;
 
 // barrido de color entre escenas
 const WIPES: [number, string][] = [
@@ -72,6 +75,7 @@ const WIPES: [number, string][] = [
   [S4, K.orange],
   [S5, K.violet],
   ...POINTS.slice(1).map((_, i): [number, string] => [S5 + (i + 1) * PT, K.white]),
+  [SM, K.pink],
   [S7, K.white],
 ];
 
@@ -99,8 +103,9 @@ export const Manifiesto: React.FC = () => {
   const f = useCurrentFrame();
   const t = (f / FPS) * SPEED;
   const closing = t >= S7;
-  const ptT = t >= S5 && t < S7 ? (t - S5) % PT : -1;
-  const flooded = ptT >= 1.2;
+  const ptT = t >= S5 && t < SM ? (t - S5) % PT : -1;
+  const flooded = ptT >= 1.75;
+  const mont = t >= SM && t < S7;
   const placeIdx = t >= S3 && t < S3F ? Math.min(PLACES.length - 1, Math.floor((t - S3) / PLACE)) : -1;
 
   return (
@@ -192,9 +197,9 @@ export const Manifiesto: React.FC = () => {
             ))}
           </div>
           {OPTS.map((o, i) => {
-            const k = prog(t, SC + 0.6 + i * 0.16, 0.3, easeOut);
+            const k = prog(t, SC + 0.9 + i * 0.2, 0.3, easeOut);
             const win = i === 2;
-            const hit = prog(t, SC + 1.5 + i * 0.45, 0.22, easeOut);
+            const hit = prog(t, SC + 2.3 + i * 0.6, 0.25, easeOut);
             return (
               <div
                 key={o}
@@ -210,23 +215,22 @@ export const Manifiesto: React.FC = () => {
                   letterSpacing: '-0.03em',
                   lineHeight: '118px',
                   paddingLeft: 36,
-                  opacity: k * (!win ? 1 - hit * 0.65 : 1),
+                  opacity: k * (!win ? 1 - hit * 0.78 : 1),
                   transform: `translateX(${(1 - k) * 120}px) scale(${win ? 1 + 0.06 * Math.sin(Math.min(1, hit) * Math.PI) + 0.03 * hit : 1})`,
                 })}
               >
                 <span style={{position: 'relative', display: 'inline-block'}}>
                   {o}
-                  {!win && <span style={{position: 'absolute', left: -8, top: '50%', height: 10, width: `calc(${hit * 100}% + ${hit * 16}px)`, background: K.pink}} />}
                 </span>
               </div>
             );
           })}
           <div style={abs(LEFT, 1310, {fontSize: 60, fontWeight: 800, letterSpacing: '-0.02em', color: K.ink})}>
-            <Rise t={t} t0={SC + 3.0} dur={0.35}>
+            <Rise t={t} t0={SC + 4.0} dur={0.35}>
               1.300 millones en el mundo.
             </Rise>
           </div>
-          <div style={abs(LEFT, 1400, {fontSize: 34, fontWeight: 600, color: K.ink, opacity: prog(t, SC + 3.2, 0.3)})}>Fuente: Organización Mundial de la Salud</div>
+          <div style={abs(LEFT, 1400, {fontSize: 34, fontWeight: 600, color: K.ink, opacity: prog(t, SC + 4.2, 0.3)})}>Fuente: Organización Mundial de la Salud</div>
         </>
       )}
 
@@ -291,9 +295,9 @@ export const Manifiesto: React.FC = () => {
       {/* ---------- 4 · 5 cosas para saber ---------- */}
       {t >= S4 && t < S5 && (
         <>
-          <div style={abs(560, 300, {fontSize: 1000, fontWeight: 900, lineHeight: 1, color: K.yellow, letterSpacing: '-0.05em', transformOrigin: '50% 60%', transform: `scale(${lerp(2, 1, prog(t, S4 + 0.05, 0.35, easeOut))})`})}>5</div>
+          <div style={abs(560, 300, {fontSize: 1000, fontWeight: 900, lineHeight: 1, color: K.yellow, letterSpacing: '-0.05em', transformOrigin: '50% 60%', transform: `scale(${lerp(2, 1, prog(t, S4 + 0.05, 0.35, easeOut))})`})}>3</div>
           <div style={abs(LEFT, 800, {...head, fontSize: 128})}>
-            {['Hoy,', '5 cosas', 'para saber.'].map((w, i) => (
+            {['Hoy,', '3 cosas', 'para saber.'].map((w, i) => (
               <div key={w}>
                 <Rise t={t} t0={S4 + 0.15 + i * 0.12} dur={0.35}>
                   {w}
@@ -304,26 +308,23 @@ export const Manifiesto: React.FC = () => {
         </>
       )}
 
-      {/* ---------- 5 · puntos: mito tachado -> lo correcto ---------- */}
-      {t >= S5 && t < S7 && (
+      {/* ---------- 5 · puntos: en vez de -> lo correcto ---------- */}
+      {t >= S5 && t < SM && (
         <>
           {POINTS.map((p, i) => {
             const a = S5 + i * PT;
             if (t < a || t >= a + PT) return null;
-            const strike = prog(t, a + 0.75, 0.22, easeOut);
-            const flood = prog(t, a + 1.15, 0.4, easeOut);
+            const flood = prog(t, a + 1.7, 0.45, easeOut);
             const on = flood > 0;
+            const tag: React.CSSProperties = {fontSize: 40, fontWeight: 800, letterSpacing: '0.14em'};
             return (
               <React.Fragment key={i}>
-                {/* mito */}
-                <div style={abs(LEFT, 780, {...head, fontSize: 90, opacity: 1 - strike * 0.35})}>
+                <div style={abs(LEFT, 730, {...tag, color: K.ink, opacity: prog(t, a + 0.15, 0.25)})}>EN VEZ DE</div>
+                <div style={abs(LEFT, 800, {...head, fontSize: 90})}>
                   {p.myth.map((w, j) => (
                     <div key={w}>
-                      <Rise t={t} t0={a + 0.18 + j * 0.1} dur={0.3}>
-                        <span style={{position: 'relative', display: 'inline-block'}}>
-                          {w}
-                          <span style={{position: 'absolute', left: -10, top: '52%', height: 14, width: `calc(${strike * 100}% + ${strike * 20}px)`, background: K.pink}} />
-                        </span>
+                      <Rise t={t} t0={a + 0.25 + j * 0.1} dur={0.3}>
+                        {w}
                       </Rise>
                     </div>
                   ))}
@@ -331,24 +332,26 @@ export const Manifiesto: React.FC = () => {
                 {/* inundación de color desde el número */}
                 <div style={abs(LEFT + 105 - 2400, 575 - 2400, {width: 4800, height: 4800, borderRadius: 2400, background: p.color, transform: `scale(${flood})`})} />
                 {on && (
-                  <div style={abs(LEFT, 760, {...head, fontSize: 102, color: p.text})}>
-                    {p.lines.map((w, j) => (
-                      <div key={w}>
-                        <Rise t={t} t0={a + 1.3 + j * 0.1} dur={0.3}>
-                          {w}
-                        </Rise>
-                      </div>
-                    ))}
-                    {p.sub && (
-                      <div style={{marginTop: 36, fontSize: 52, fontWeight: 700, letterSpacing: '-0.01em'}}>
-                        <Rise t={t} t0={a + 1.7} dur={0.3}>
-                          {p.sub}
-                        </Rise>
-                      </div>
-                    )}
-                  </div>
+                  <>
+                    <div style={abs(LEFT, 730, {...tag, color: p.text, opacity: prog(t, a + 1.85, 0.25)})}>{p.fix}</div>
+                    <div style={abs(LEFT, 800, {...head, fontSize: 112, color: p.text})}>
+                      {p.lines.map((w, j) => (
+                        <div key={w}>
+                          <Rise t={t} t0={a + 1.9 + j * 0.1} dur={0.3}>
+                            {w}
+                          </Rise>
+                        </div>
+                      ))}
+                      {p.sub && (
+                        <div style={{marginTop: 36, fontSize: 52, fontWeight: 700, letterSpacing: '-0.01em'}}>
+                          <Rise t={t} t0={a + 2.4} dur={0.3}>
+                            {p.sub}
+                          </Rise>
+                        </div>
+                      )}
+                    </div>
+                  </>
                 )}
-                {/* número */}
                 <div
                   style={abs(LEFT, 470, {
                     width: 210,
@@ -371,8 +374,36 @@ export const Manifiesto: React.FC = () => {
             const a = S5 + i * PT;
             const k = t < a ? 0 : Math.min(1, (t - a) / PT);
             return (
-              <div key={i} style={abs(LEFT + i * 188, 1560, {width: 168, height: 14, background: 'rgba(0,0,0,0.16)'})}>
+              <div key={i} style={abs(LEFT + i * 313, 1560, {width: 294, height: 14, background: 'rgba(0,0,0,0.16)'})}>
                 <div style={{width: `${k * 100}%`, height: 14, background: K.ink}} />
+              </div>
+            );
+          })}
+        </>
+      )}
+
+      {/* ---------- 6 · montaje: acompañar con amor ---------- */}
+      {mont && (
+        <>
+          {MONT.map((m, i) => {
+            const a = SM + i * MT;
+            if (t < a || t >= a + MT) return null;
+            return (
+              <AbsoluteFill key={m} style={{transform: `scale(${lerp(1.12, 1.02, prog(t, a, MT, (x) => x))})`}}>
+                <Img src={staticFile(`manifiesto/${m}.jpg`)} style={{width: 1080, height: 1920, objectFit: 'cover'}} />
+              </AbsoluteFill>
+            );
+          })}
+          <AbsoluteFill style={{background: 'rgba(0,0,0,0.34)'}} />
+          {[
+            ['Acompañar', K.white, K.ink],
+            ['con amor', K.white, K.ink],
+            ['hace la diferencia.', K.pink, K.white],
+          ].map(([w, bg, fg], i) => {
+            const k = prog(t, SM + 0.15 + i * 0.25, 0.3, easeOut);
+            return (
+              <div key={w} style={center(1180 + i * 132, {...head, fontSize: 96})}>
+                <span style={{display: 'inline-block', background: bg, color: fg, padding: '4px 22px', opacity: k, transform: `translateY(${(1 - k) * 28}px)`}}>{w}</span>
               </div>
             );
           })}
@@ -388,7 +419,7 @@ export const Manifiesto: React.FC = () => {
             style={{position: 'absolute', left: (1080 - 300) / 2, top: 300, width: 300, opacity: prog(t, S7 + 0.15, 0.5), transform: `translateY(${(1 - prog(t, S7 + 0.15, 0.6)) * 30}px)`}}
           />
           <div style={abs(LEFT, 640, {...head, fontSize: 108})}>
-            {['Acompañar', 'con amor hace', 'la diferencia.'].map((w, i) => (
+            {['Todo lo bueno', 'empieza', 'sin barreras.'].map((w, i) => (
               <div key={w}>
                 <Rise t={t} t0={S7 + 0.45 + i * 0.16}>
                   {w}
@@ -419,7 +450,7 @@ export const Manifiesto: React.FC = () => {
 
       {/* logo fijo durante el desarrollo */}
       {t > 0.3 && !closing && (
-        <Img src={staticFile(placeIdx >= 0 || flooded ? 'brand/logo-white.png' : 'brand/logo-color.png')} style={{position: 'absolute', left: (1080 - 180) / 2, top: 110, width: 180, opacity: prog(t, 0.3, 0.4)}} />
+        <Img src={staticFile(placeIdx >= 0 || flooded || mont ? 'brand/logo-white.png' : 'brand/logo-color.png')} style={{position: 'absolute', left: (1080 - 180) / 2, top: 110, width: 180, opacity: prog(t, 0.3, 0.4)}} />
       )}
 
       {/* barridos de color entre escenas */}
