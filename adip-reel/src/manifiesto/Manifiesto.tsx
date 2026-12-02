@@ -11,11 +11,11 @@ const SPEED = 1.14;
 const fr = (sec: number) => Math.round((sec / SPEED) * FPS);
 
 // Lugares con imagen real de fondo (la imagen muestra lo que dice la palabra)
-type Place = {word: string; color: string; text?: string; clip?: string; img?: string};
+type Place = {word: string; color: string; text?: string; clip?: string; img?: string; dy?: number};
 const PLACES: Place[] = [
   {word: 'el aula.', color: K.green, clip: 'aula'},
   {word: 'la cancha.', color: K.orange, img: 'cancha'},
-  {word: 'el trabajo.', color: K.yellow, clip: 'trabajo'},
+  {word: 'el trabajo.', color: K.yellow, clip: 'trabajo', dy: -330},
   {word: 'la música.', color: K.pink, text: K.white, img: 'musica'},
   {word: 'su proyecto.', color: K.violet, text: K.white, clip: 'collares'},
   {word: 'el baile.', color: K.green, img: 'baile'},
@@ -174,7 +174,7 @@ export const Manifiesto: React.FC = () => {
             const a = S3 + i * PLACE;
             if (t < a || t >= a + PLACE) return null;
             return (
-              <AbsoluteFill key={pl.word} style={{transform: `scale(${lerp(1.1, 1.02, prog(t, a, PLACE, (x) => x))})`}}>
+              <AbsoluteFill key={pl.word} style={{transform: `translateY(${pl.dy ?? 0}px) scale(${lerp(1.1, 1.02, prog(t, a, PLACE, (x) => x)) + (pl.dy ? 0.36 : 0)})`}}>
                 {pl.clip ? (
                   <Sequence from={fr(a)} layout="none">
                     <OffthreadVideo src={clip(pl.clip)} muted playbackRate={SPEED} style={{width: 1080, height: 1920, objectFit: 'cover'}} />
