@@ -2,9 +2,9 @@ import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {K, FONT} from '../charla/kit';
 import {easeOut, prog} from '../ui';
-import {cameraAt, layoutAt, PANEL2_OUT} from './camera';
+import {cameraAt, layoutAt} from './camera';
 import {CHUNKS, OUTRO_AT} from './data';
-import {BOIL, LogoFijo, Carpetas, Cierre, Edades, Estimulos, Fotos, Outro, PanelBg, Posibilidades, Sala, Scribble, Talleres, TINT, Zocalo} from './scenes';
+import {LogoFijo, Carpetas, Cierre, Edades, Estimulos, Fotos, Outro, Sala, Scribble, Talleres, TINT, Zocalo} from './scenes';
 
 const fontCss = [300, 400, 500, 600, 700, 800, 900]
   .map(
@@ -55,13 +55,11 @@ const Captions: React.FC<{t: number}> = ({t}) => {
 };
 
 // Imágenes del CET sobre la voz de Liliana (material propio de la carpeta compartida)
-const BAND = 372;
-const BROLL: {from: number; to: number; src: string; z0: number; z1: number; photo?: boolean; band?: boolean}[] = [
-  {from: 2.967, to: 5.28, src: 'cet/b_trabajo.mp4', z0: 1.0, z1: 1.05, band: true},
+const BROLL: {from: number; to: number; src: string; z0: number; z1: number; photo?: boolean}[] = [
+  {from: 2.967, to: 4.6, src: 'cet/b_dibujo.mp4', z0: 1.0, z1: 1.05},
   {from: 11.2, to: 12.98, src: 'cet/p_grupo.jpg', z0: 1.16, z1: 1.04, photo: true},
-  {from: 19.22, to: 20.64, src: 'cet/b_manos.mp4', z0: 1.05, z1: 1.0, band: true},
   {from: 35.86, to: 38.88, src: 'cet/b_carpetas.mp4', z0: 1.12, z1: 1.18},
-  {from: 47.133, to: 49.14, src: 'cet/b_mesa.mp4', z0: 1.0, z1: 1.06, band: true},
+  {from: 47.133, to: 49.14, src: 'cet/p_abrazo.jpg', z0: 1.04, z1: 1.14, photo: true},
 ];
 
 export const Cet: React.FC = () => {
@@ -88,9 +86,6 @@ export const Cet: React.FC = () => {
       </svg>
       {live && (
         <>
-          {lay.info > 0.01 && (
-            <div style={{position: 'absolute', left: -190, top: 1610 + (1 - lay.info) * 420, width: 560, height: 560, borderRadius: 560, background: K.orange}} />
-          )}
           <div
             style={{
               position: 'absolute',
@@ -121,28 +116,24 @@ export const Cet: React.FC = () => {
                   <OffthreadVideo
                     src={staticFile(b.src)}
                     muted
-                    style={{position: 'absolute', left: (lay.rect.w - 1080) / 2, top: (lay.rect.h - 1920) / 2 + (b.band ? BAND : 0), width: 1080, height: 1920, transformOrigin: '50% 0%', transform: `scale(${z})`}}
+                    style={{position: 'absolute', left: (lay.rect.w - 1080) / 2, top: (lay.rect.h - 1920) / 2, width: 1080, height: 1920, transformOrigin: '50% 0%', transform: `scale(${z})`}}
                   />
-                  {b.band && <div style={{position: 'absolute', left: -30, top: -30, width: 1140, height: BAND + 30, background: TINT, filter: BOIL}} />}
                 </Sequence>
                 )
               );
             })}
           </div>
 
-          {lay.panel > 0.01 && <PanelBg h={lay.rect.y} color={K.orange} />}
-          {lay.panel2 > 0.01 && <PanelBg h={lay.rect.y} color={TINT} />}
           <Zocalo t={t} />
           <div style={{position: 'absolute', inset: 0, transform: 'translateY(100px)'}}><Sala t={t} /></div>
-          <div style={{position: 'absolute', inset: 0, transform: 'translateY(90px)'}}><Edades t={t} /></div>
+          <div style={{position: 'absolute', inset: 0, transform: 'translateY(100px)'}}><Edades t={t} /></div>
           <div style={{position: 'absolute', inset: 0, transform: 'translateY(100px)'}}><Estimulos t={t} /></div>
           <div style={{position: 'absolute', inset: 0, transform: 'translateY(100px)'}}><Fotos t={t} /></div>
-          <Talleres t={t} />
+          <div style={{position: 'absolute', inset: 0, transform: 'translateY(100px)'}}><Talleres t={t} /></div>
           <div style={{position: 'absolute', inset: 0, transform: 'translateY(100px)'}}><Carpetas t={t} /></div>
-          <div style={{position: 'absolute', inset: 0, transform: 'translateY(90px)'}}><Posibilidades t={t} out={PANEL2_OUT - 0.1} /></div>
           <div style={{position: 'absolute', inset: 0, transform: 'translateY(100px)'}}><Cierre t={t} /></div>
           <Captions t={t} />
-          <LogoFijo t={t} dark={lay.panel} />
+          <LogoFijo t={t} />
         </>
       )}
 

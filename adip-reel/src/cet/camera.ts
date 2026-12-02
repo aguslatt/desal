@@ -19,14 +19,7 @@ export const PANEL2_OUT = 45.5;
 
 type Kind = 'arc' | 'info' | 'panel' | 'panel2' | 'full';
 type Lay = {from: number; rect: Rect; morph: number; kind: Kind};
-const LAYOUTS: Lay[] = [
-  {from: PANEL_IN, rect: PANEL, morph: 0.6, kind: 'panel'},
-  {from: PANEL_OUT, rect: FULL, morph: 0.55, kind: 'full'},
-  {from: INFO_IN, rect: INFO, morph: 0.65, kind: 'info'},
-  {from: INFO_OUT, rect: FULL, morph: 0.6, kind: 'full'},
-  {from: PANEL2_IN, rect: PANEL2, morph: 0.6, kind: 'panel2'},
-  {from: PANEL2_OUT, rect: FULL, morph: 0.65, kind: 'full'},
-];
+const LAYOUTS: Lay[] = [];
 const lr = (a: Rect, b: Rect, k: number): Rect => ({
   x: lerp(a.x, b.x, k),
   y: lerp(a.y, b.y, k),
@@ -69,25 +62,22 @@ type Shot = {from: number; s0: number; s1: number; ax?: number; ay: number; ay1?
 const SHOTS: Shot[] = [
   // presentación: Liliana a pantalla completa, en la sala
   {from: -1, s0: 1.1, s1: 1.2, ay: 900},
-  // la sala (primero se ve la mesa de trabajo)
-  {from: ARC_OUT, s0: 1.0, s1: 1.05, ay: 900},
+  {from: ARC_OUT, s0: 1.0, s1: 1.04, ay: 900},
   {from: 5.3, s0: 1.14, s1: 1.22, ay: 1090},
-  {from: CUTS[1], s0: 1.04, s1: 1.09, ay: 960},
-  {from: CUTS[2], s0: 1.2, s1: 1.25, ay: 1010},
-  // edades: panel de color arriba
-  {from: PANEL_IN, s0: 1.14, s1: 1.22, ay: 400, blend: 0.6},
-  // etapa sensoriomotora
-  {from: CUTS[3], s0: 1.1, s1: 1.16, ay: 1090, blend: 0.45},
+  {from: CUTS[1], s0: 1.06, s1: 1.1, ay: 1040},
+  // edades
+  {from: CUTS[2], s0: 1.2, s1: 1.28, ay: 1090},
+  // etapa sensoriomotora / estímulos
+  {from: CUTS[3], s0: 1.1, s1: 1.16, ay: 1090},
   {from: 19.22, s0: 1.24, s1: 1.32, ay: 1090},
-  // talleres: Liliana arriba, módulos abajo
-  {from: CUTS[4], s0: 1.05, s1: 1.07, ay: 960},
-  {from: INFO_IN, s0: 1.1, s1: 1.18, ay: 520, blend: 0.65},
-  // carpetas: la cámara original se acerca al dibujo; no se interviene
-  {from: INFO_OUT, s0: 1.0, s1: 1.0, ay: 900, blend: 0.6},
-  // posibilidades de cada uno
-  {from: PANEL2_IN, s0: 1.0, s1: 1.1, ay: 520, ay1: 470, blend: 0.6},
+  // talleres
+  {from: CUTS[4], s0: 1.06, s1: 1.1, ay: 1040},
+  {from: 27.5, s0: 1.2, s1: 1.25, ay: 1090},
+  {from: 30.74, s0: 1.1, s1: 1.15, ay: 1070},
+  // carpetas y contenidos: la cámara original se acerca sola; no se interviene
+  {from: INFO_OUT, s0: 1.0, s1: 1.0, ay: 900},
   // cierre: "Siempre mirando el potencial que puedan tener" -> se acerca despacio
-  {from: PANEL2_OUT, s0: 1.08, s1: 1.14, ay: 1010, blend: 0.65},
+  {from: PANEL2_OUT, s0: 1.08, s1: 1.14, ay: 1010, blend: 0.5},
   {from: CUTS[5], s0: 1.2, s1: 1.42, ay: 1040, ay1: 1010},
 ];
 

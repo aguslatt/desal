@@ -3,7 +3,7 @@ import {Img, staticFile} from 'remotion';
 import {Label, PaletteBar, Rise, Trazo, Wipe, abs, K, FONT} from '../charla/kit';
 import {clamp, easeIO, easeIn, easeOut, lerp, prog} from '../ui';
 import {OUTRO_AT, T, TE} from './data';
-import {ARC, ARC_OUT, INFO_IN, INFO_OUT, PANEL_IN, PANEL_OUT, PANEL2_IN, PANEL2_OUT} from './camera';
+import {ARC_OUT, INFO_OUT, PANEL_OUT, PANEL2_OUT} from './camera';
 
 export const TINT = '#FFE6D2'; // tinte naranja del manual (familia CET)
 
@@ -90,22 +90,6 @@ export const LogoFijo: React.FC<{t: number; dark?: number}> = ({t, dark = 0}) =>
   return <Img src={staticFile('brand/logo-color.png')} style={{position: 'absolute', left: 540 - 100, top: 250, width: 200, opacity: p * (1 - q), filter: dark > 0.5 ? 'brightness(0)' : undefined, transform: `translateY(${(1 - p) * -14}px)`}} />;
 };
 
-/** Contorno dibujado a mano alrededor de la ventana en arco. */
-export const ArcOutline: React.FC<{t: number; t0: number; t1: number}> = ({t, t0, t1}) => {
-  const p = prog(t, t0, 1.1, easeIO);
-  const q = prog(t, t1, 0.25, easeIn);
-  if (p <= 0 || q >= 1) return null;
-  const {x, y, w, h} = ARC;
-  const m = 16;
-  const r = w / 2 + m;
-  const d = `M ${x - m} ${y + h + 6} L ${x - m} ${y + r - m} A ${r} ${r} 0 0 1 ${x + w + m} ${y + r - m} L ${x + w + m} ${y + h + 6}`;
-  return (
-    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', inset: 0, filter: BOIL_S, opacity: 1 - q}}>
-      <path d={d} pathLength={1} fill="none" stroke={K.ink} strokeWidth={7} strokeLinecap="round" strokeDasharray={`${p} 2`} />
-    </svg>
-  );
-};
-
 /** Foto real en una tarjeta con borde blanco, apenas torcida, con una cabeza de color detrás. */
 export const FotoCard: React.FC<{t: number; t0: number; t1: number; src: string; left: number; top: number; w: number; h: number; rot?: number; color?: string}> = ({
   t,
@@ -177,19 +161,6 @@ const Dot: React.FC<{t: number; t0: number; t1?: number; x: number; y: number; d
 // =====================================================================
 // 1 · PRESENTACIÓN — arco + zócalo
 // =====================================================================
-export const ArcShapes: React.FC<{t: number; w: number}> = ({t, w}) => {
-  if (w <= 0.01) return null;
-  const k = easeOut(clamp(w, 0, 1));
-  const drift = 0;
-  return (
-    <>
-      <div style={{position: 'absolute', left: 640 + (1 - k) * 420, top: 430 + drift, width: 430, height: 430, borderRadius: 430, background: K.orange, filter: BOIL}} />
-      <div style={{position: 'absolute', left: 128 - (1 - k) * 260, top: 872 - drift, width: 104, height: 104, borderRadius: 104, background: K.pink}} />
-      <div style={{position: 'absolute', left: 78 - (1 - k) * 260, top: 330 + drift * 0.6, width: 56, height: 56, borderRadius: 56, background: K.yellow}} />
-    </>
-  );
-};
-
 export const Zocalo: React.FC<{t: number}> = ({t}) => {
   const t0 = 0.35;
   const out = ARC_OUT - 0.3;
@@ -262,21 +233,6 @@ export const Sala: React.FC<{t: number}> = ({t}) => {
           LOS MÁS
         </Mark>
       </div>
-      {/* tres cabecitas que llegan saltando y se suben al bloque */}
-      {[
-        {x: 560, d: 40, c: K.yellow},
-        {x: 622, d: 54, c: K.pink},
-        {x: 698, d: 70, c: K.white},
-      ].map((o, i) => {
-        const h = hop(i);
-        if (h.s <= 0 || dq >= 1) return null;
-        return (
-          <div
-            key={i}
-            style={{position: 'absolute', left: o.x - o.d / 2, top: 368 - o.d + h.y, width: o.d, height: o.d, borderRadius: o.d, background: o.c, transform: `scale(${h.s * (1 - dq)})`, transformOrigin: '50% 100%'}}
-          />
-        );
-      })}
       <div style={abs(80, 366, {fontSize: 100, fontWeight: 900, color: K.ink, letterSpacing: '-0.045em', lineHeight: 1})}>
         <Mark t={t} t0={tChi - 0.1} t1={out1} color={K.orange} pad={[22, 12]}>
           CHIQUITINES
@@ -338,55 +294,26 @@ export const Sala: React.FC<{t: number}> = ({t}) => {
 // =====================================================================
 // 3 · EDADES — "tienen entre 5 y 9 añitos"  (panel naranja)
 // =====================================================================
-export const PanelBg: React.FC<{h: number; color: string}> = ({h, color}) =>
-  h > 1 ? <div style={{position: 'absolute', left: -30, top: -30, width: 1140, height: h + 44, background: color, filter: BOIL}} /> : null;
 
 export const Edades: React.FC<{t: number}> = ({t}) => {
-  const out = PANEL_OUT - 0.08;
-  if (t < PANEL_IN || t > out + 0.5) return null;
-  const t5 = T('5');
-  const t9 = T('9');
-  // cinco círculos que crecen: 5, 6, 7, 8, 9
-  const ages = [5, 6, 7, 8, 9];
-  const span = t9 - t5;
-  let x = 652;
+  const out = PANEL_OUT - 0.1;
   return (
     <>
-      <div style={abs(84, 282, {fontSize: 40, fontWeight: 700, color: K.ink, letterSpacing: '0.22em', lineHeight: 1})}>
-        <Rise t={t} t0={T('entre') - 0.25} t1={out}>
+      <div style={abs(80, 290, {fontSize: 46, fontWeight: 400, color: K.ink, letterSpacing: '0.05em', lineHeight: 1})}>
+        <Mark t={t} t0={T('entre') - 0.3} t1={out} color={K.white} pad={[18, 9]}>
           TIENEN ENTRE
-        </Rise>
+        </Mark>
       </div>
-      <div style={abs(70, 322, {fontSize: 310, fontWeight: 900, color: K.ink, letterSpacing: '-0.06em', lineHeight: 1})}>
-        <Rise t={t} t0={t5 - 0.1} t1={out} dur={0.7}>
-          5
-        </Rise>
+      <div style={abs(80, 364, {fontSize: 128, fontWeight: 900, color: K.ink, letterSpacing: '-0.04em', lineHeight: 1})}>
+        <Mark t={t} t0={T('5') - 0.1} t1={out} color={K.orange} pad={[24, 12]}>
+          5<span style={{fontWeight: 300, opacity: lerp(0.2, 1, prog(t, T('y') - 0.05, 0.2, easeOut))}}> y </span>
+          <span style={{opacity: lerp(0.2, 1, prog(t, T('9') - 0.05, 0.2, easeOut))}}>9</span>
+        </Mark>
       </div>
-      <div style={abs(282, 444, {fontSize: 120, fontWeight: 300, color: K.ink, lineHeight: 1})}>
-        <Rise t={t} t0={T('y', 0) - 0.05} t1={out}>
-          y
-        </Rise>
-      </div>
-      <div style={abs(382, 322, {fontSize: 310, fontWeight: 900, color: K.white, letterSpacing: '-0.06em', lineHeight: 1})}>
-        <Rise t={t} t0={t9 - 0.1} t1={out} dur={0.7}>
-          9
-        </Rise>
-      </div>
-      {ages.map((a, i) => {
-        const d = 48 + i * 11;
-        const cx = x + d / 2;
-        x += d + 8;
-        return (
-          <Dot key={a} t={t} t0={t5 + (span * i) / 4 - 0.05} t1={out + i * 0.02} x={cx} y={520 - d / 2} d={d} color={i === 4 ? K.white : TINT}>
-            <span style={{fontSize: 24 + i * 5}}>{a}</span>
-          </Dot>
-        );
-      })}
-      <Trazo t={t} t0={t5 + 0.2} t1={out} left={650} top={530} w={380} color={K.ink} dur={span + 0.3} id="tze" />
-      <div style={abs(660, 376, {fontSize: 58, fontWeight: 800, color: K.ink, letterSpacing: '-0.01em', lineHeight: 1})}>
-        <Rise t={t} t0={T('añitos') - 0.08} t1={out}>
+      <div style={abs(80, 532, {fontSize: 54, fontWeight: 800, color: K.ink, letterSpacing: '0.04em', lineHeight: 1})}>
+        <Mark t={t} t0={T('añitos') - 0.08} t1={out} color={K.white} pad={[18, 9]}>
           AÑITOS
-        </Rise>
+        </Mark>
       </div>
     </>
   );
@@ -426,28 +353,6 @@ export const Estimulos: React.FC<{t: number}> = ({t}) => {
       </div>
       {live && (
         <>
-          <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, opacity: 1 - q}}>
-            {/* ondas que se expanden */}
-            {[0, 1, 2].map((i) => {
-              const ph = ((t - tEst) * 0.9 + i / 3) % 1;
-              if (t - tEst < i * 0.12) return null;
-              return <circle key={i} cx={950} cy={520} r={16 + ph * 84} fill="none" stroke={K.orange} strokeWidth={10 * (1 - ph) + 2} opacity={1 - ph} />;
-            })}
-            <circle cx={950} cy={520} r={16 * pop(t, tEst - 0.05, 0.4)} fill={K.orange} />
-            {/* una línea que ondula */}
-            {(() => {
-              const rev = prog(t, tEst + 0.15, 0.6, easeIO);
-              const pts: string[] = [];
-              const N = 60;
-              for (let i = 0; i <= N * rev; i++) {
-                const u = i / N;
-                const xx = 300 + u * 520;
-                const yy = 612 + Math.sin(u * 13 - t * 7) * 15 * Math.sin(u * Math.PI);
-                pts.push(`${i === 0 ? 'M' : 'L'}${xx.toFixed(1)} ${yy.toFixed(1)}`);
-              }
-              return pts.length > 1 ? <path d={pts.join(' ')} fill="none" stroke={K.pink} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" /> : null;
-            })()}
-          </svg>
           <div
             style={{
               position: 'absolute',
@@ -483,8 +388,6 @@ export const Estimulos: React.FC<{t: number}> = ({t}) => {
 
 export const Fotos: React.FC<{t: number}> = ({t}) => (
   <>
-    {/* un abrazo en la mesa de trabajo, cuando nombra a los más chiquitines */}
-    <FotoCard t={t} t0={T('chiquitines') + 0.3} t1={T('cet') - 0.25} src="cet/p_abrazo_card.jpg" left={640} top={520} w={360} h={250} rot={4} color={K.yellow} />
     {/* la pared "Ciempiés sensorial" de la sala */}
     <FotoCard t={t} t0={T('sensoriomotora') + 0.05} t1={T('así') - 0.1} src="cet/p_sensorial_card.jpg" left={640} top={516} w={360} h={236} rot={3} />
   </>
@@ -493,127 +396,72 @@ export const Fotos: React.FC<{t: number}> = ({t}) => (
 // =====================================================================
 // 5 · TALLERES — módulos que se ensamblan
 // =====================================================================
-const ICON = {fill: 'none', stroke: K.ink, strokeWidth: 3.2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
-const TallerIcon: React.FC<{kind: number; color: string}> = ({kind, color}) => (
-  <svg viewBox="0 0 48 48" width={62} height={62}>
-    {kind === 0 && (
-      // terapia ocupacional: una mano
-      <>
-        <path d="M15 27V13.5a2.6 2.6 0 0 1 5.2 0V23M20.2 22V9.6a2.6 2.6 0 0 1 5.2 0V22M25.4 22V11.6a2.6 2.6 0 0 1 5.2 0V24" {...ICON} />
-        <path d="M30.6 24v-7.4a2.6 2.6 0 0 1 5.2 0V29c0 7-4.4 12-11 12-5.4 0-8-2.4-10.4-6.4L10 27.4a2.7 2.7 0 0 1 4.6-2.8L15 27" {...ICON} />
-        <circle cx="24" cy="31" r="4.4" fill={color} stroke={K.ink} strokeWidth={3.2} />
-      </>
-    )}
-    {kind === 1 && (
-      // psicomotricidad: una pelota y su recorrido
-      <>
-        <path d="M6 38c4-17 10-17 14 0 3-11 8-11 11 0" {...ICON} strokeDasharray="0.1 6.2" />
-        <circle cx="35" cy="17" r="8.5" fill={color} stroke={K.ink} strokeWidth={3.2} />
-        <path d="M5 42h38" {...ICON} />
-      </>
-    )}
-    {kind === 2 && (
-      // musicoterapia: una nota
-      <>
-        <path d="M19 34V11l18-4v23" {...ICON} />
-        <path d="M19 18l18-4" {...ICON} />
-        <ellipse cx="14" cy="35" rx="6" ry="4.6" fill={color} stroke={K.ink} strokeWidth={3.2} />
-        <ellipse cx="32" cy="31" rx="6" ry="4.6" fill={color} stroke={K.ink} strokeWidth={3.2} />
-      </>
-    )}
-    {kind === 3 && (
-      // psicopedagogía: un cuaderno abierto
-      <>
-        <path d="M24 13c-4-3-10-3.6-17-2.6v26c7-1 13-.4 17 2.6 4-3 10-3.6 17-2.6v-26c-7-1-13-.4-17 2.6z" fill={color} stroke={K.ink} strokeWidth={3.2} strokeLinejoin="round" />
-        <path d="M24 13v26" {...ICON} />
-        <path d="M12 19c2.6-.3 5-.2 7 .5M12 25c2.6-.3 5-.2 7 .5" {...ICON} strokeWidth={2.6} />
-      </>
-    )}
-  </svg>
-);
+/** Dibujitos de un solo trazo, como hechos con fibra por un chico: se dibujan mientras Liliana nombra cada taller. */
+const DOODLES: {d: string[]; dots?: [number, number, number][]}[] = [
+  // una mano
+  {d: ['M26 90 L26 52 C26 41 37 41 37 52 L37 24 C37 13 48 13 48 24 L48 46 L48 17 C48 6 59 6 59 17 L59 46 L59 24 C59 13 70 13 70 24 L70 54 L75 45 C80 37 90 44 85 53 L75 76 C72 86 63 90 52 90 Z']},
+  // una pelota que rebota
+  {d: ['M8 86 Q22 38 36 86 Q46 58 56 86', 'M70 16 A18 18 0 1 1 69.9 16']},
+  // una nota musical
+  {d: ['M34 74 L34 24 L74 15 L74 64', 'M34 74 A11 9 0 1 1 33.9 73.9', 'M74 64 A11 9 0 1 1 73.9 63.9']},
+  // un lápiz
+  {d: ['M20 82 L27 56 L66 16 L84 34 L45 74 Z', 'M27 56 L45 74', 'M58 24 L76 42']},
+];
+const Doodle: React.FC<{t: number; t0: number; t1: number; kind: number; color: string; left: number; top: number; size?: number}> = ({t, t0, t1, kind, color, left, top, size = 190}) => {
+  const p = prog(t, t0, 0.9, easeIO);
+  const q = prog(t, t1, 0.22, easeIn);
+  if (p <= 0 || q >= 1) return null;
+  const dd = DOODLES[kind];
+  return (
+    <svg viewBox="-8 -8 116 116" width={size} height={size} style={{position: 'absolute', left, top, filter: BOIL_S, opacity: 1 - q, transform: `rotate(${kind % 2 ? 5 : -6}deg)`}}>
+      <circle cx={50} cy={50} r={56 * Math.min(1, pop(t, t0 - 0.1, 0.4))} fill={K.white} />
+      {dd.d.map((d, i) => {
+        const k = clamp(p * dd.d.length - i, 0, 1);
+        return <path key={i} d={d} pathLength={1} fill="none" stroke={color} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${k} 2`} opacity={k > 0 ? 1 : 0} />;
+      })}
+    </svg>
+  );
+};
 
 export const Talleres: React.FC<{t: number}> = ({t}) => {
-  const tIn = INFO_IN + 0.25;
-  const out = INFO_OUT - 0.12;
-  if (t < tIn - 0.1 || t > out + 0.7) return null;
   const tDif = T('diferentes');
   const tTal = T('talleres');
-  const hOut = T('terapia') - 0.42;
-  const tiles = [
-    {name: ['Terapia', 'ocupacional'], color: K.pink, t0: T('terapia') - 0.12},
-    {name: ['Psicomotricidad'], color: K.yellow, t0: T('psicomotricidad') - 0.12},
-    {name: ['Musicoterapia'], color: K.green, t0: T('musicoterapia') - 0.12},
-    {name: ['Psicopedagogía'], color: K.orange, t0: T('psicopedagogía') - 0.12},
+  const items = [
+    {name: 'TERAPIA OCUPACIONAL', t0: T('terapia') - 0.1, size: 62, color: K.pink},
+    {name: 'PSICOMOTRICIDAD', t0: T('psicomotricidad') - 0.1, size: 80, color: K.violet},
+    {name: 'MUSICOTERAPIA', t0: T('musicoterapia') - 0.1, size: 88, color: K.green},
+    {name: 'PSICOPEDAGOGÍA', t0: T('psicopedagogía') - 0.1, size: 84, color: K.pink},
   ];
+  const end = INFO_OUT - 0.25;
+  const hOut = items[0].t0 - 0.15;
   return (
     <>
-      <Label t={t} t0={tIn + 0.25} t1={out} left={80} top={852} text="EN ESTA SALA" size={28} rule={K.orange} />
-      {/* titular: ocupa el espacio y después lo cede a los módulos */}
-      <div style={abs(80, 930, {fontSize: 84, fontWeight: 300, color: K.ink, letterSpacing: '-0.01em', lineHeight: 1})}>
-        <Rise t={t} t0={tDif - 0.1} t1={hOut}>
+      <div style={abs(80, 290, {fontSize: 46, fontWeight: 400, color: K.ink, letterSpacing: '0.05em', lineHeight: 1})}>
+        <Mark t={t} t0={tDif - 0.1} t1={hOut} color={K.white} pad={[18, 9]}>
           DIFERENTES
-        </Rise>
+        </Mark>
       </div>
-      <div style={abs(74, 1024, {fontSize: 172, fontWeight: 900, color: K.ink, letterSpacing: '-0.05em', lineHeight: 1})}>
-        <Rise t={t} t0={tTal - 0.1} t1={hOut + 0.05} dur={0.7}>
+      <div style={abs(80, 364, {fontSize: 124, fontWeight: 900, color: K.ink, letterSpacing: '-0.045em', lineHeight: 1})}>
+        <Mark t={t} t0={tTal - 0.1} t1={hOut} color={K.orange} pad={[24, 12]}>
           TALLERES
-        </Rise>
+        </Mark>
       </div>
-      <Trazo t={t} t0={tTal + 0.3} t1={hOut} left={80} top={1206} w={420} color={K.orange} dur={0.9} id="tzt" />
-
-      {tiles.map((tile, i) => {
-        const col = i % 2;
-        const row = Math.floor(i / 2);
-        const p = clamp((t - tile.t0) / 0.62, 0, 1);
-        const q = prog(t, out + (3 - i) * 0.05, 0.32, easeIn);
-        if (p <= 0 || q >= 1) return null;
-        const k = back(p);
-        const fall = (1 - easeOut(p)) * 260;
-        const rot = (1 - k) * (col === 0 ? -9 : 9);
-        const ip = pop(t, tile.t0 + 0.18, 0.45);
+      <div style={abs(80, 290, {fontSize: 40, fontWeight: 700, color: K.ink, letterSpacing: '0.16em', lineHeight: 1})}>
+        <Mark t={t} t0={items[0].t0 - 0.1} t1={end} color={K.white} pad={[18, 10]}>
+          TALLERES
+        </Mark>
+      </div>
+      {items.map((it, i) => {
+        const t1 = i < items.length - 1 ? items[i + 1].t0 - 0.12 : end;
         return (
-          <div
-            key={i}
-            style={{
-              position: 'absolute',
-              left: 80 + col * 470,
-              top: 912 + row * 232,
-              width: 450,
-              height: 212,
-              transform: `translateY(${fall + q * 520}px) rotate(${rot + q * (col ? 8 : -8)}deg) scale(${lerp(0.82, 1, k)})`,
-              opacity: Math.min(1, p * 4),
-              fontFamily: FONT,
-            }}
-          >
-            <div style={{position: 'absolute', inset: 0, borderRadius: 32, background: tile.color, filter: BOIL}} />
-            <div
-              style={{
-                position: 'absolute',
-                left: 24,
-                top: 22,
-                width: 88,
-                height: 88,
-                borderRadius: 88,
-                background: K.white,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transform: `scale(${ip})`,
-              }}
-            >
-              <TallerIcon kind={i} color={tile.color} />
+          <React.Fragment key={i}>
+            <div style={abs(80, 366, {fontSize: it.size, fontWeight: 900, color: K.ink, letterSpacing: '-0.04em', lineHeight: 1})}>
+              <Mark t={t} t0={it.t0} t1={t1} color={K.orange} pad={[22, 14]}>
+                {it.name}
+              </Mark>
             </div>
-            <div style={{position: 'absolute', right: 26, top: 26, fontSize: 26, fontWeight: 800, letterSpacing: '0.08em', color: K.ink, opacity: 0.55 * ip}}>0{i + 1}</div>
-            <div style={{position: 'absolute', left: 26, bottom: 22, fontSize: tile.name.length > 1 ? 37 : 41, fontWeight: 800, letterSpacing: '-0.025em', lineHeight: 1.02, color: K.ink}}>
-              {tile.name.map((l, j) => (
-                <div key={j}>
-                  <Rise t={t} t0={tile.t0 + 0.16 + j * 0.07}>
-                    {l}
-                  </Rise>
-                </div>
-              ))}
-            </div>
-          </div>
+            <Doodle t={t} t0={it.t0 + 0.2} t1={t1} kind={i} color={it.color} left={800} top={520} />
+          </React.Fragment>
         );
       })}
     </>
@@ -630,46 +478,6 @@ export const Carpetas: React.FC<{t: number}> = ({t}) => (
     </Mark>
   </div>
 );
-
-export const Posibilidades: React.FC<{t: number; out: number}> = ({t, out}) => {
-  if (t < PANEL2_IN) return null;
-  const tCon = T('contenidos');
-  const tAcu = T('acuerdo');
-  const tPos = T('posibilidades');
-  const tCada = T('cada', 1);
-  return (
-    <>
-      <div style={abs(80, 280, {fontSize: 54, color: K.ink, letterSpacing: '0.02em', lineHeight: 1})}>
-        <Rise t={t} t0={PANEL2_IN + 0.2} t1={out} style={{fontWeight: 300}}>
-          LOS
-        </Rise>
-        <span style={{display: 'inline-block', width: 16}} />
-        <Rise t={t} t0={tCon - 0.08} t1={out} style={{fontWeight: 800}}>
-          CONTENIDOS
-        </Rise>
-      </div>
-      <div style={abs(82, 356, {fontSize: 36, fontWeight: 600, color: K.ink, letterSpacing: '0.2em', lineHeight: 1})}>
-        <Rise t={t} t0={tAcu - 0.12} t1={out}>
-          DE ACUERDO A LAS
-        </Rise>
-      </div>
-      <div style={abs(76, 404, {fontSize: 96, fontWeight: 900, color: K.ink, letterSpacing: '-0.045em', lineHeight: 1})}>
-        <Wipe t={t} t0={tPos - 0.1} t1={out} dur={0.65}>
-          POSIBILIDADES
-        </Wipe>
-      </div>
-      <div style={abs(80, 514, {fontSize: 54, fontWeight: 800, color: K.ink, letterSpacing: '0.01em', lineHeight: 1})}>
-        <Mark t={t} t0={tCada - 0.2} t1={out} color={K.orange} pad={[18, 8]}>
-          DE CADA UNO
-        </Mark>
-      </div>
-      {/* cada uno, distinto */}
-      <Dot t={t} t0={tCada + 0.0} t1={out} x={560} y={566} d={40} color={K.pink} />
-      <Dot t={t} t0={tCada + 0.1} t1={out} x={636} y={552} d={68} color={K.yellow} />
-      <Dot t={t} t0={tCada + 0.2} t1={out} x={716} y={560} d={52} color={K.green} />
-    </>
-  );
-};
 
 // =====================================================================
 // 7 · CIERRE DEL DISCURSO — "Siempre mirando el potencial que puedan tener."
