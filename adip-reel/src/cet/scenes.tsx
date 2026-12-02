@@ -82,16 +82,12 @@ export const Scribble: React.FC<{t: number; t0: number; dur?: number; mode: 'pas
   );
 };
 
-/** Logo oficial, fijo durante todo el video: versión color sobre pastilla blanca, arriba a la derecha. */
-export const LogoFijo: React.FC<{t: number}> = ({t}) => {
+/** Logo oficial, fijo durante todo el video: arriba al centro, sin recuadro (versión negra sobre el panel naranja, como indica el manual). */
+export const LogoFijo: React.FC<{t: number; dark?: number}> = ({t, dark = 0}) => {
   const p = prog(t, 0.45, 0.5, easeOut);
   const q = prog(t, OUTRO_AT - 0.3, 0.25, easeIn);
   if (p <= 0 || q >= 1) return null;
-  return (
-    <div style={{position: 'absolute', right: 64, top: 244, width: 236, height: 116, borderRadius: 30, background: K.white, opacity: p * (1 - q), transform: `translateY(${(1 - p) * -14}px)`}}>
-      <Img src={staticFile('brand/logo-color.png')} style={{position: 'absolute', left: 21, top: 14, width: 194}} />
-    </div>
-  );
+  return <Img src={staticFile('brand/logo-color.png')} style={{position: 'absolute', left: 540 - 100, top: 250, width: 200, opacity: p * (1 - q), filter: dark > 0.5 ? 'brightness(0)' : undefined, transform: `translateY(${(1 - p) * -14}px)`}} />;
 };
 
 /** Contorno dibujado a mano alrededor de la ventana en arco. */
@@ -195,70 +191,27 @@ export const ArcShapes: React.FC<{t: number; w: number}> = ({t, w}) => {
 };
 
 export const Zocalo: React.FC<{t: number}> = ({t}) => {
-  const t0 = 0.3;
-  const out = ARC_OUT - 0.26;
+  const t0 = 0.35;
+  const out = ARC_OUT - 0.3;
   if (t < t0 - 0.05 || t > out + 0.6) return null;
-  const p = prog(t, t0, 0.75, easeOut);
-  const q = prog(t, out, 0.4, easeIn);
-  const x = -(1 - p) * 980 - q * 1000;
   return (
     <>
-      {/* forma orgánica: una "cabeza" enorme que entra desde el borde y se estira */}
-      <div
-        style={{
-          position: 'absolute',
-          left: -80,
-          top: 1052,
-          width: 950,
-          height: 300,
-          background: K.orange,
-          borderRadius: '0 150px 150px 0',
-          filter: BOIL,
-          transform: `translateX(${x}px)`,
-        }}
-      />
-      <Dot t={t} t0={t0 + 0.45} t1={out - 0.05} x={944} y={1290} d={74} color={K.yellow} />
-      <div style={abs(92, 1072, {fontSize: 116, fontWeight: 900, color: K.ink, letterSpacing: '-0.04em', lineHeight: 1})}>
-        <Rise t={t} t0={t0 + 0.18} t1={out} dur={0.7}>
+      <div style={abs(80, 1118, {fontSize: 92, fontWeight: 900, color: K.ink, letterSpacing: '-0.04em', lineHeight: 1})}>
+        <Mark t={t} t0={t0} t1={out} color={K.orange} pad={[24, 10]}>
           Liliana
-        </Rise>
+        </Mark>
       </div>
-      <Trazo t={t} t0={t0 + 0.55} t1={out} left={540} top={1090} w={250} color={K.white} dur={0.85} id="tzz" />
-      <div style={abs(96, 1208, {fontSize: 38, fontWeight: 700, color: K.ink, letterSpacing: '-0.005em', lineHeight: 1.18})}>
-        <div>
-          <Rise t={t} t0={t0 + 0.38} t1={out + 0.03}>
-            Directora del Centro
-          </Rise>
-        </div>
-        <div>
-          <Rise t={t} t0={t0 + 0.46} t1={out + 0.06}>
-            Educativo Terapéutico
-          </Rise>
-        </div>
+      <div style={abs(80, 1240, {fontSize: 34, fontWeight: 700, color: K.ink, letterSpacing: '-0.005em', lineHeight: 1})}>
+        <Mark t={t} t0={t0 + 0.18} t1={out + 0.04} color={K.white} pad={[18, 10]}>
+          Directora del Centro Educativo Terapéutico
+        </Mark>
       </div>
-      {/* etiqueta */}
-      {(() => {
-        const k = pop(t, t0 + 0.6, 0.5);
-        const kq = prog(t, out - 0.05, 0.25, easeIn);
-        if (k <= 0 || kq >= 1) return null;
-        return (
-          <div
-            style={abs(596, 1020, {
-              padding: '14px 30px 13px',
-              background: K.white,
-              borderRadius: 60,
-              fontSize: 28,
-              fontWeight: 800,
-              letterSpacing: '0.16em',
-              color: K.ink,
-              transform: `rotate(-4deg) scale(${k * (1 - kq)})`,
-              transformOrigin: '20% 60%',
-            })}
-          >
-            EQUIPO ADIP
-          </div>
-        );
-      })()}
+      <div style={abs(80, 1304, {fontSize: 26, fontWeight: 800, color: K.ink, letterSpacing: '0.18em', lineHeight: 1})}>
+        <Mark t={t} t0={t0 + 0.32} t1={out + 0.08} color={K.white} pad={[18, 9]}>
+          EQUIPO ADIP
+        </Mark>
+      </div>
+      <Trazo t={t} t0={t0 + 0.5} t1={out} left={450} top={1120} w={230} color={K.orange} dur={0.85} id="tzz" />
     </>
   );
 };
@@ -531,9 +484,9 @@ export const Estimulos: React.FC<{t: number}> = ({t}) => {
 export const Fotos: React.FC<{t: number}> = ({t}) => (
   <>
     {/* un abrazo en la mesa de trabajo, cuando nombra a los más chiquitines */}
-    <FotoCard t={t} t0={T('chiquitines') + 0.3} t1={T('cet') - 0.25} src="cet/p_abrazo_card.jpg" left={600} top={520} w={400} h={278} rot={4} color={K.yellow} />
+    <FotoCard t={t} t0={T('chiquitines') + 0.3} t1={T('cet') - 0.25} src="cet/p_abrazo_card.jpg" left={640} top={520} w={360} h={250} rot={4} color={K.yellow} />
     {/* la pared "Ciempiés sensorial" de la sala */}
-    <FotoCard t={t} t0={T('sensoriomotora') + 0.05} t1={T('así') - 0.1} src="cet/p_sensorial_card.jpg" left={612} top={506} w={400} h={262} rot={3} />
+    <FotoCard t={t} t0={T('sensoriomotora') + 0.05} t1={T('así') - 0.1} src="cet/p_sensorial_card.jpg" left={640} top={516} w={360} h={236} rot={3} />
   </>
 );
 
