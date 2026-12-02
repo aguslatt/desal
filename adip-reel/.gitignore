@@ -5,3 +5,6 @@ public/frames/
 public/subj/
 public/charla/edit.mp4
 public/charla/subj/
+public/cet/edit.mp4
+public/cet/*.wav
+public/cet/b_*.mp4
