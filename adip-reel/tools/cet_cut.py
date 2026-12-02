@@ -8,8 +8,7 @@ FPS = 30
 SEGS = [
     (0.90, 3.88),     # Mi nombre es Liliana, soy la directora de acá de Equipo ADIP
     (5.63, 11.52),    # estamos trabajando acá con los más chiquitines de nuestro CET
-    (80.42, 82.76),   # Acá todos los
-    (84.04, 89.76),   # chiquitos que participan de esta sala tienen entre 5 y 9 añitos
+    (84.04, 89.76),   # Todos los chiquitos que participan de esta sala tienen entre 5 y 9 añitos
     (17.46, 23.20),   # estamos en una etapa sensoriomotora, así que trabajamos a través de los estímulos
     (39.70, 64.16),   # En esta sala contamos con diferentes talleres ... posibilidades de cada uno. Siempre
     (64.94, 69.50),   # mirando el potencial que puedan tener

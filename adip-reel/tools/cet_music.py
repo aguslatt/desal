@@ -6,7 +6,7 @@ import numpy as np
 
 WORK = sys.argv[1]
 SR = 48000
-TOTAL = 56.0
+TOTAL = 53.7
 BPM = 84.0
 BEAT = 60.0 / BPM
 BAR = BEAT * 4
@@ -120,7 +120,7 @@ ARP = [0, 2, 1, 3, 2, 1, 3, 2]  # eighths
 T0 = 0.0
 nbars = int(np.ceil(TOTAL / BAR))
 HOOK_BARS = 1  # sparse intro under the hook (first ~5 s)
-END_BAR = int(50.6 / BAR)  # last bars: resolve
+END_BAR = int(48.3 / BAR)  # last bars: resolve
 for b in range(nbars):
     t = T0 + b * BAR
     root, notes = CH[b % 4]

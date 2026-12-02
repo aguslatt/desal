@@ -6,8 +6,8 @@ import {OUTRO_AT, T, TE} from './data';
 import {ARC_OUT, INFO_OUT, PANEL_OUT, PANEL2_OUT} from './camera';
 
 export const TINT = '#FFE6D2';
-// Estilo "redondeado y colorido": letra redonda y gordita, etiquetas tipo burbuja en los colores de ADIP.
-export const ROUND = "'Fredoka', 'Montserrat', sans-serif";
+// Etiquetas de color con esquinas apenas redondeadas, en Montserrat (tipografía de la marca).
+export const ROUND = "'Montserrat', sans-serif";
 
 const back = (x: number) => {
   const c1 = 1.70158;
@@ -19,7 +19,7 @@ const pop = (t: number, t0: number, dur = 0.5) => {
   return p <= 0 ? 0 : back(p);
 };
 
-/** Burbuja: etiqueta bien redondeada que aparece con un rebote suave. */
+/** Etiqueta de color, de esquinas suaves, que aparece con un rebote leve. */
 const Bubble: React.FC<{
   t: number;
   t0: number;
@@ -35,20 +35,20 @@ const Bubble: React.FC<{
   const q = t1 !== undefined ? prog(t, t1, 0.24, easeIn) : 0;
   if (p <= 0 || q >= 1) return null;
   const dark = color === K.pink || color === K.violet;
-  const [px, py] = pad ?? [Math.round(size * 0.42), Math.round(size * 0.2)];
+  const [px, py] = pad ?? [Math.round(size * 0.3), Math.round(size * 0.16)];
   return (
     <div
       style={{
         display: 'inline-block',
-        padding: `${py}px ${px}px ${Math.round(py * 1.15)}px`,
+        padding: `${py}px ${px}px ${Math.round(py * 1.25)}px`,
         background: color,
-        borderRadius: 999,
+        borderRadius: Math.round(Math.min(26, Math.max(12, size * 0.2))),
         color: dark ? K.white : K.ink,
         fontFamily: ROUND,
         fontSize: size,
-        fontWeight: weight,
+        fontWeight: weight >= 700 ? 800 : weight >= 600 ? 700 : 600,
         lineHeight: 1,
-        letterSpacing: '0.005em',
+        letterSpacing: size > 70 ? '-0.03em' : '0',
         whiteSpace: 'nowrap',
         transformOrigin: '12% 60%',
         transform: `rotate(${tilt}deg) scale(${lerp(0.5, 1, p) * (1 - q * 0.5)})`,
@@ -103,8 +103,8 @@ export const FotoCard: React.FC<{t: number; t0: number; t1: number; src: string;
   const zoom = lerp(1.0, 1.1, prog(t, t0, t1 - t0 + 0.3, (x) => x));
   return (
     <div style={{position: 'absolute', left, top, width: w, height: h, transform: `rotate(${rot}deg) scale(${p * (1 - q)})`, transformOrigin: '60% 100%'}}>
-      <div style={{position: 'absolute', inset: -12, borderRadius: 46, background: K.white}} />
-      <div style={{position: 'absolute', inset: 0, borderRadius: 36, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', inset: -12, borderRadius: 26, background: K.white}} />
+      <div style={{position: 'absolute', inset: 0, borderRadius: 16, overflow: 'hidden'}}>
         <Img src={staticFile(src)} style={{position: 'absolute', left: 0, top: 0, width: w, height: h, transformOrigin: '45% 45%', transform: `scale(${zoom})`}} />
       </div>
     </div>
@@ -123,7 +123,7 @@ export const Zocalo: React.FC<{t: number}> = ({t}) => {
         </Bubble>
       </div>
       <div style={at(80, 1250)}>
-        <Bubble t={t} t0={t0 + 0.2} t1={out + 0.04} color={K.white} size={36} weight={500}>
+        <Bubble t={t} t0={t0 + 0.2} t1={out + 0.04} color={K.white} size={33} weight={600}>
           Directora del Centro Educativo Terapéutico
         </Bubble>
       </div>
@@ -141,7 +141,7 @@ export const Sala: React.FC<{t: number}> = ({t}) => {
   const out1 = T('nuestro') + 0.2;
   const tCet = T('cet') - 0.12;
   const tOpen = tCet + 1.2;
-  const out2 = 11.0;
+  const out2 = 10.55;
   const p = pop(t, tOpen, 0.5);
   const q = prog(t, out2, 0.24, easeIn);
   return (
@@ -152,7 +152,7 @@ export const Sala: React.FC<{t: number}> = ({t}) => {
         </Bubble>
       </div>
       <div style={at(72, 372)}>
-        <Bubble t={t} t0={T('chiquitines') - 0.1} t1={out1} color={K.yellow} size={112} weight={700} tilt={-2}>
+        <Bubble t={t} t0={T('chiquitines') - 0.1} t1={out1} color={K.yellow} size={100} weight={700} tilt={-2}>
           chiquitines
         </Bubble>
       </div>
@@ -175,9 +175,10 @@ export const Sala: React.FC<{t: number}> = ({t}) => {
             top: 372,
             padding: '26px 44px 30px',
             background: K.green,
-            borderRadius: 54,
+            borderRadius: 26,
             fontFamily: ROUND,
-            fontSize: 70,
+            fontSize: 66,
+            letterSpacing: '-0.02em',
             lineHeight: 1.08,
             color: K.ink,
             transformOrigin: '12% 40%',
@@ -188,8 +189,8 @@ export const Sala: React.FC<{t: number}> = ({t}) => {
           {['Centro', 'Educativo', 'Terapéutico'].map((w, i) => (
             <div key={i}>
               <Rise t={t} t0={tOpen + 0.08 + i * 0.1}>
-                <span style={{fontWeight: 700}}>{w[0]}</span>
-                <span style={{fontWeight: 500}}>{w.slice(1)}</span>
+                <span style={{fontWeight: 900}}>{w[0]}</span>
+                <span style={{fontWeight: 600}}>{w.slice(1)}</span>
               </Rise>
             </div>
           ))}
@@ -238,7 +239,7 @@ export const Estimulos: React.FC<{t: number}> = ({t}) => {
         </Bubble>
       </div>
       <div style={at(72, 372)}>
-        <Bubble t={t} t0={T('sensoriomotora') - 0.08} t1={out1} color={K.pink} size={88} weight={700} tilt={-2}>
+        <Bubble t={t} t0={T('sensoriomotora') - 0.08} t1={out1} color={K.pink} size={78} weight={700} tilt={-2}>
           sensoriomotora
         </Bubble>
       </div>
@@ -249,7 +250,7 @@ export const Estimulos: React.FC<{t: number}> = ({t}) => {
         </Bubble>
       </div>
       <div style={at(72, 372)}>
-        <Bubble t={t} t0={tEst - 0.1} t1={out2} color={K.yellow} size={128} weight={700} tilt={-2}>
+        <Bubble t={t} t0={tEst - 0.1} t1={out2} color={K.yellow} size={118} weight={700} tilt={-2}>
           {'estímulos'.split('').map((ch, i) => {
             const d = t - (tEst + 0.2 + i * 0.07);
             const pulse = d > 0 && d < 0.5 ? Math.sin((d / 0.5) * Math.PI) * 0.16 : 0;
@@ -289,7 +290,7 @@ const Doodle: React.FC<{t: number; t0: number; t1: number; kind: number; color: 
   const dd = DOODLES[kind];
   return (
     <svg viewBox="-8 -8 116 116" width={size} height={size} style={{position: 'absolute', left, top, opacity: 1 - q, transform: `rotate(${kind % 2 ? 5 : -6}deg)`}}>
-      <circle cx={50} cy={50} r={56 * Math.min(1, pop(t, t0 - 0.1, 0.4))} fill={K.white} />
+      <rect x={-6} y={-6} width={112} height={112} rx={20} fill={K.white} opacity={Math.min(1, pop(t, t0 - 0.1, 0.4))} />
       {dd.d.map((d, i) => {
         const k = clamp(p * dd.d.length - i, 0, 1);
         return <path key={i} d={d} pathLength={1} fill="none" stroke={color} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${k} 2`} opacity={k > 0 ? 1 : 0} />;
@@ -300,10 +301,10 @@ const Doodle: React.FC<{t: number; t0: number; t1: number; kind: number; color: 
 
 export const Talleres: React.FC<{t: number}> = ({t}) => {
   const items = [
-    {name: 'terapia ocupacional', t0: T('terapia') - 0.1, size: 74, color: K.pink, ink: K.pink},
-    {name: 'psicomotricidad', t0: T('psicomotricidad') - 0.1, size: 92, color: K.yellow, ink: K.orange},
-    {name: 'musicoterapia', t0: T('musicoterapia') - 0.1, size: 100, color: K.green, ink: K.green},
-    {name: 'psicopedagogía', t0: T('psicopedagogía') - 0.1, size: 96, color: K.orange, ink: K.violet},
+    {name: 'terapia ocupacional', t0: T('terapia') - 0.1, size: 62, color: K.pink, ink: K.pink},
+    {name: 'psicomotricidad', t0: T('psicomotricidad') - 0.1, size: 80, color: K.yellow, ink: K.orange},
+    {name: 'musicoterapia', t0: T('musicoterapia') - 0.1, size: 88, color: K.green, ink: K.green},
+    {name: 'psicopedagogía', t0: T('psicopedagogía') - 0.1, size: 84, color: K.orange, ink: K.violet},
   ];
   const end = INFO_OUT - 0.25;
   const hOut = items[0].t0 - 0.15;
@@ -366,7 +367,7 @@ export const Cierre: React.FC<{t: number}> = ({t}) => {
         </Bubble>
       </div>
       <div style={at(72, 376)}>
-        <Bubble t={t} t0={tPot - 0.12} t1={out} color={K.pink} size={140} weight={700} tilt={-2}>
+        <Bubble t={t} t0={tPot - 0.12} t1={out} color={K.pink} size={128} weight={700} tilt={-2}>
           {word.split('').map((ch, i) => {
             // las letras llegan chiquitas y terminan de crecer cuando dice "puedan tener"
             const k = pop(t, tPot - 0.04 + i * 0.05, 0.5);

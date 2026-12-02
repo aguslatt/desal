@@ -4,11 +4,8 @@ import {K, FONT} from '../charla/kit';
 import {easeOut, prog} from '../ui';
 import {cameraAt, layoutAt} from './camera';
 import {CHUNKS, OUTRO_AT} from './data';
-import {LogoFijo, Carpetas, Cierre, Edades, Estimulos, Fotos, Outro, Sala, ROUND, Scribble, Talleres, TINT, Zocalo} from './scenes';
+import {LogoFijo, Carpetas, Cierre, Edades, Estimulos, Fotos, Outro, Sala, Scribble, Talleres, TINT, Zocalo} from './scenes';
 
-const roundCss = [400, 500, 600, 700]
-  .map((w) => `@font-face{font-family:'Fredoka';font-weight:${w};font-style:normal;src:url('${staticFile(`fonts/fredoka-latin-${w}-normal.woff2`)}') format('woff2');}`)
-  .join('\n');
 const fontCss = [300, 400, 500, 600, 700, 800, 900]
   .map(
     (w) =>
@@ -35,18 +32,18 @@ const Captions: React.FC<{t: number}> = ({t}) => {
         alignItems: 'flex-end',
         justifyContent: 'center',
         textAlign: 'center',
-        fontFamily: ROUND,
+        fontFamily: FONT,
         opacity: inP,
         transform: `translateY(${(1 - inP) * 16}px)`,
       }}
     >
-      <div style={{fontSize: 54, lineHeight: 1.48, fontWeight: 500, letterSpacing: '0'}}>
-        <span style={{background: K.white, padding: '6px 26px 9px', borderRadius: 40, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>
+      <div style={{fontSize: 50, lineHeight: 1.5, fontWeight: 700, letterSpacing: '-0.012em'}}>
+        <span style={{background: K.white, padding: '7px 20px 8px', borderRadius: 14, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>
           {chunk.words.map((w, i) => {
             const said = t >= w.s - 0.03;
             return (
               <React.Fragment key={i}>
-                <span style={{color: w.k ? K.violet : K.ink, opacity: said ? 1 : 0.34, fontWeight: w.k ? 700 : 500}}>{w.w}</span>
+                <span style={{color: w.k ? K.violet : K.ink, opacity: said ? 1 : 0.34, fontWeight: w.k ? 800 : 700}}>{w.w}</span>
                 {i < chunk.words.length - 1 ? ' ' : ''}
               </React.Fragment>
             );
@@ -60,9 +57,9 @@ const Captions: React.FC<{t: number}> = ({t}) => {
 // Imágenes del CET sobre la voz de Liliana (material propio de la carpeta compartida)
 const BROLL: {from: number; to: number; src: string; z0: number; z1: number; photo?: boolean}[] = [
   {from: 2.967, to: 4.6, src: 'cet/b_dibujo.mp4', z0: 1.0, z1: 1.05},
-  {from: 11.2, to: 12.98, src: 'cet/p_grupo.jpg', z0: 1.16, z1: 1.04, photo: true},
-  {from: 35.86, to: 38.88, src: 'cet/b_carpetas.mp4', z0: 1.12, z1: 1.18},
-  {from: 47.133, to: 49.14, src: 'cet/p_abrazo.jpg', z0: 1.04, z1: 1.14, photo: true},
+  {from: 8.867, to: 10.72, src: 'cet/p_grupo.jpg', z0: 1.16, z1: 1.04, photo: true},
+  {from: 33.53, to: 36.55, src: 'cet/b_carpetas.mp4', z0: 1.12, z1: 1.18},
+  {from: 44.8, to: 46.81, src: 'cet/p_abrazo.jpg', z0: 1.04, z1: 1.14, photo: true},
 ];
 
 export const Cet: React.FC = () => {
@@ -75,7 +72,7 @@ export const Cet: React.FC = () => {
 
   return (
     <AbsoluteFill style={{background: TINT, fontFamily: FONT}}>
-      <style>{fontCss + roundCss}</style>
+      <style>{fontCss}</style>
       {live && (
         <>
           <div

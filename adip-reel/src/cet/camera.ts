@@ -9,13 +9,10 @@ export const PANEL: Rect = {x: 0, y: 730, w: 1080, h: 1190, rt: 0, rb: 0};
 export const INFO: Rect = {x: 0, y: 0, w: 1080, h: 800, rt: 0, rb: 56};
 export const PANEL2: Rect = {x: 0, y: 700, w: 1080, h: 1220, rt: 0, rb: 0};
 
-export const ARC_OUT = CUTS[0]; // 2.97
-export const PANEL_IN = 13.0;
-export const PANEL_OUT = CUTS[3] - 0.12; // 16.81
-export const INFO_IN = 23.3;
-export const INFO_OUT = 34.8;
-export const PANEL2_IN = 40.95;
-export const PANEL2_OUT = 45.5;
+export const ARC_OUT = CUTS[0]; // 2.97  (fin de la presentación)
+export const PANEL_OUT = CUTS[2] - 0.12; // fin de "5 y 9 añitos"
+export const INFO_OUT = 32.47; // fin de los talleres
+export const PANEL2_OUT = 43.17; // empieza el cierre
 
 type Kind = 'arc' | 'info' | 'panel' | 'panel2' | 'full';
 type Lay = {from: number; rect: Rect; morph: number; kind: Kind};
@@ -64,26 +61,25 @@ const SHOTS: Shot[] = [
   {from: -1, s0: 1.1, s1: 1.2, ay: 900},
   {from: ARC_OUT, s0: 1.0, s1: 1.04, ay: 900},
   {from: 5.3, s0: 1.14, s1: 1.22, ay: 1090},
-  {from: CUTS[1], s0: 1.06, s1: 1.1, ay: 1040},
   // edades
-  {from: CUTS[2], s0: 1.2, s1: 1.28, ay: 1090},
+  {from: CUTS[1], s0: 1.2, s1: 1.28, ay: 1090},
   // etapa sensoriomotora / estímulos
-  {from: CUTS[3], s0: 1.1, s1: 1.16, ay: 1090},
-  {from: 19.22, s0: 1.24, s1: 1.32, ay: 1090},
+  {from: CUTS[2], s0: 1.1, s1: 1.16, ay: 1090},
+  {from: 16.89, s0: 1.24, s1: 1.32, ay: 1090},
   // talleres
-  {from: CUTS[4], s0: 1.06, s1: 1.1, ay: 1040},
-  {from: 27.5, s0: 1.2, s1: 1.25, ay: 1090},
-  {from: 30.74, s0: 1.1, s1: 1.15, ay: 1070},
+  {from: CUTS[3], s0: 1.06, s1: 1.1, ay: 1040},
+  {from: 25.17, s0: 1.2, s1: 1.25, ay: 1090},
+  {from: 28.41, s0: 1.1, s1: 1.15, ay: 1070},
   // carpetas y contenidos: la cámara original se acerca sola; no se interviene
   {from: INFO_OUT, s0: 1.0, s1: 1.0, ay: 900},
   // cierre: "Siempre mirando el potencial que puedan tener" -> se acerca despacio
   {from: PANEL2_OUT, s0: 1.08, s1: 1.14, ay: 1010, blend: 0.5},
-  {from: CUTS[5], s0: 1.2, s1: 1.42, ay: 1040, ay1: 1010},
+  {from: CUTS[4], s0: 1.2, s1: 1.42, ay: 1040, ay1: 1010},
 ];
 
 const PUNCH_AT: [number, number][] = [
   [8.06, 0.035],
-  [21.34, 0.04],
+  [19.0, 0.04],
 ];
 const punch = (t: number) => {
   let s = 0;
