@@ -7,27 +7,40 @@ import {FONT, K, Label, Marker, PaletteBar, Rise, Trazo, abs} from '../charla/ki
 export const FPS = 30;
 
 // Lugares con imagen real de fondo (pantalla completa)
-type Place = {word: string; color: string; text?: string; clip: string};
+type Place = {word: string; color: string; text?: string; clip?: string; img?: string};
 const PLACES: Place[] = [
   {word: 'el aula.', color: K.green, clip: 'aula'},
-  {word: 'el trabajo.', color: K.orange, clip: 'trabajo'},
-  {word: 'su proyecto.', color: K.yellow, clip: 'collares'},
-  {word: 'el juego.', color: K.pink, text: K.white, clip: 'juego'},
-  {word: 'el estudio.', color: K.violet, text: K.white, clip: 'cuaderno'},
+  {word: 'la cancha.', color: K.orange, img: 'cancha'},
+  {word: 'el trabajo.', color: K.yellow, clip: 'trabajo'},
+  {word: 'la música.', color: K.pink, text: K.white, img: 'musica'},
+  {word: 'su proyecto.', color: K.violet, text: K.white, clip: 'collares'},
+  {word: 'el baile.', color: K.green, img: 'baile'},
+  {word: 'los amigos.', color: K.orange, img: 'amigos'},
+  {word: 'el juego.', color: K.yellow, clip: 'juego'},
+  {word: 'el estudio.', color: K.pink, text: K.white, clip: 'cuaderno'},
 ];
 // Ráfaga: solo cambia la palabra
 const WORDS = [
   'la calle.',
-  'la cancha.',
   'el colectivo.',
+  'el subte.',
+  'la escuela.',
   'la facultad.',
   'la oficina.',
   'el súper.',
   'la plaza.',
+  'el club.',
   'el gimnasio.',
+  'la pileta.',
   'el recital.',
   'el cine.',
+  'el teatro.',
+  'el bar.',
   'el boliche.',
+  'la playa.',
+  'las redes.',
+  'el cumple.',
+  'el asado.',
   'tu barrio.',
   'tu trabajo.',
   'tu familia.',
@@ -43,7 +56,7 @@ const CYCLE: [string, string][] = [
 // ---- timeline (seconds) ----
 const S2 = 3.1; // "No solo en un centro."
 const S3 = 5.7; // "Están en ..." con imagen
-const PLACE = 1.25;
+const PLACE = 1.0;
 const S3F = S3 + PLACES.length * PLACE; // ráfaga
 // la ráfaga acelera: de 0.42 s a 0.2 s por palabra
 const FL: number[] = [];
@@ -51,7 +64,7 @@ const FL: number[] = [];
   let a = S3F;
   WORDS.forEach((_, i) => {
     FL.push(a);
-    a += lerp(0.42, 0.2, i / (WORDS.length - 1));
+    a += lerp(0.36, 0.15, i / (WORDS.length - 1));
   });
   FL.push(a);
 }
@@ -147,10 +160,14 @@ export const Manifiesto: React.FC = () => {
             const a = S3 + i * PLACE;
             if (t < a || t >= a + PLACE) return null;
             return (
-              <AbsoluteFill key={pl.clip} style={{transform: `scale(${lerp(1.1, 1.02, prog(t, a, PLACE, (x) => x))})`}}>
-                <Sequence from={Math.round(a * FPS)} layout="none">
-                  <OffthreadVideo src={clip(pl.clip)} muted style={{width: 1080, height: 1920, objectFit: 'cover'}} />
-                </Sequence>
+              <AbsoluteFill key={pl.word} style={{transform: `scale(${lerp(1.1, 1.02, prog(t, a, PLACE, (x) => x))})`}}>
+                {pl.clip ? (
+                  <Sequence from={Math.round(a * FPS)} layout="none">
+                    <OffthreadVideo src={clip(pl.clip)} muted style={{width: 1080, height: 1920, objectFit: 'cover'}} />
+                  </Sequence>
+                ) : (
+                  <Img src={staticFile(`manifiesto/${pl.img}.jpg`)} style={{width: 1080, height: 1920, objectFit: 'cover'}} />
+                )}
               </AbsoluteFill>
             );
           })}
@@ -179,7 +196,7 @@ export const Manifiesto: React.FC = () => {
           {WORDS.map((w, i) => {
             if (t < FL[i] || t >= FL[i + 1]) return null;
             const [bg, fg] = CYCLE[i % CYCLE.length];
-            const k = prog(t, FL[i], 0.12, easeOut);
+            const k = prog(t, FL[i], 0.1, easeOut);
             return (
               <div key={w} style={center(930, head)}>
                 <span style={{display: 'inline-block', background: bg, color: fg, padding: '4px 22px', transform: `translateY(${(1 - k) * 18}px)`}}>{w}</span>
