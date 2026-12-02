@@ -82,6 +82,18 @@ export const Scribble: React.FC<{t: number; t0: number; dur?: number; mode: 'pas
   );
 };
 
+/** Logo oficial, fijo durante todo el video: versión color sobre pastilla blanca, arriba a la derecha. */
+export const LogoFijo: React.FC<{t: number}> = ({t}) => {
+  const p = prog(t, 0.45, 0.5, easeOut);
+  const q = prog(t, OUTRO_AT - 0.3, 0.25, easeIn);
+  if (p <= 0 || q >= 1) return null;
+  return (
+    <div style={{position: 'absolute', right: 64, top: 244, width: 236, height: 116, borderRadius: 30, background: K.white, opacity: p * (1 - q), transform: `translateY(${(1 - p) * -14}px)`}}>
+      <Img src={staticFile('brand/logo-color.png')} style={{position: 'absolute', left: 21, top: 14, width: 194}} />
+    </div>
+  );
+};
+
 /** Contorno dibujado a mano alrededor de la ventana en arco. */
 export const ArcOutline: React.FC<{t: number; t0: number; t1: number}> = ({t, t0, t1}) => {
   const p = prog(t, t0, 1.1, easeIO);
@@ -116,9 +128,8 @@ export const FotoCard: React.FC<{t: number; t0: number; t1: number; src: string;
   if (p <= 0 || q >= 1) return null;
   const k = p * (1 - q);
   const zoom = lerp(1.0, 1.1, prog(t, t0, t1 - t0 + 0.3, (x) => x));
-  const sway = Math.sin((t - t0) * 2.2) * 0.7;
   return (
-    <div style={{position: 'absolute', left, top, width: w, height: h, transform: `rotate(${lerp(rot * 3.5, rot, Math.min(1, p)) + sway}deg) scale(${k})`, transformOrigin: '60% 100%'}}>
+    <div style={{position: 'absolute', left, top, width: w, height: h, transform: `rotate(${lerp(rot * 3.5, rot, Math.min(1, p))}deg) scale(${k})`, transformOrigin: '60% 100%'}}>
       <div style={{position: 'absolute', right: -46, top: -54, width: 150, height: 150, borderRadius: 150, background: color, filter: BOIL_S}} />
       <div style={{position: 'absolute', inset: -12, borderRadius: 30, background: K.white, filter: BOIL_S}} />
       <div style={{position: 'absolute', inset: 0, borderRadius: 20, overflow: 'hidden'}}>
@@ -173,10 +184,10 @@ const Dot: React.FC<{t: number; t0: number; t1?: number; x: number; y: number; d
 export const ArcShapes: React.FC<{t: number; w: number}> = ({t, w}) => {
   if (w <= 0.01) return null;
   const k = easeOut(clamp(w, 0, 1));
-  const drift = Math.sin(t * 0.9) * 6;
+  const drift = 0;
   return (
     <>
-      <div style={{position: 'absolute', left: 610 + (1 - k) * 420, top: 236 + drift, width: 430, height: 430, borderRadius: 430, background: K.orange, filter: BOIL}} />
+      <div style={{position: 'absolute', left: 640 + (1 - k) * 420, top: 430 + drift, width: 430, height: 430, borderRadius: 430, background: K.orange, filter: BOIL}} />
       <div style={{position: 'absolute', left: 128 - (1 - k) * 260, top: 872 - drift, width: 104, height: 104, borderRadius: 104, background: K.pink}} />
       <div style={{position: 'absolute', left: 78 - (1 - k) * 260, top: 330 + drift * 0.6, width: 56, height: 56, borderRadius: 56, background: K.yellow}} />
     </>
@@ -300,9 +311,9 @@ export const Sala: React.FC<{t: number}> = ({t}) => {
       </div>
       {/* tres cabecitas que llegan saltando y se suben al bloque */}
       {[
-        {x: 700, d: 40, c: K.yellow},
-        {x: 762, d: 54, c: K.pink},
-        {x: 838, d: 70, c: K.white},
+        {x: 560, d: 40, c: K.yellow},
+        {x: 622, d: 54, c: K.pink},
+        {x: 698, d: 70, c: K.white},
       ].map((o, i) => {
         const h = hop(i);
         if (h.s <= 0 || dq >= 1) return null;
@@ -419,7 +430,7 @@ export const Edades: React.FC<{t: number}> = ({t}) => {
         );
       })}
       <Trazo t={t} t0={t5 + 0.2} t1={out} left={650} top={530} w={380} color={K.ink} dur={span + 0.3} id="tze" />
-      <div style={abs(660, 300, {fontSize: 62, fontWeight: 800, color: K.ink, letterSpacing: '-0.01em', lineHeight: 1})}>
+      <div style={abs(660, 376, {fontSize: 58, fontWeight: 800, color: K.ink, letterSpacing: '-0.01em', lineHeight: 1})}>
         <Rise t={t} t0={T('añitos') - 0.08} t1={out}>
           AÑITOS
         </Rise>
@@ -467,9 +478,9 @@ export const Estimulos: React.FC<{t: number}> = ({t}) => {
             {[0, 1, 2].map((i) => {
               const ph = ((t - tEst) * 0.9 + i / 3) % 1;
               if (t - tEst < i * 0.12) return null;
-              return <circle key={i} cx={936} cy={318} r={16 + ph * 84} fill="none" stroke={K.orange} strokeWidth={10 * (1 - ph) + 2} opacity={1 - ph} />;
+              return <circle key={i} cx={950} cy={520} r={16 + ph * 84} fill="none" stroke={K.orange} strokeWidth={10 * (1 - ph) + 2} opacity={1 - ph} />;
             })}
-            <circle cx={936} cy={318} r={16 * pop(t, tEst - 0.05, 0.4)} fill={K.orange} />
+            <circle cx={950} cy={520} r={16 * pop(t, tEst - 0.05, 0.4)} fill={K.orange} />
             {/* una línea que ondula */}
             {(() => {
               const rev = prog(t, tEst + 0.15, 0.6, easeIO);
@@ -477,8 +488,8 @@ export const Estimulos: React.FC<{t: number}> = ({t}) => {
               const N = 60;
               for (let i = 0; i <= N * rev; i++) {
                 const u = i / N;
-                const xx = 470 + u * 520;
-                const yy = 590 + Math.sin(u * 13 - t * 7) * 15 * Math.sin(u * Math.PI);
+                const xx = 300 + u * 520;
+                const yy = 612 + Math.sin(u * 13 - t * 7) * 15 * Math.sin(u * Math.PI);
                 pts.push(`${i === 0 ? 'M' : 'L'}${xx.toFixed(1)} ${yy.toFixed(1)}`);
               }
               return pts.length > 1 ? <path d={pts.join(' ')} fill="none" stroke={K.pink} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" /> : null;
@@ -727,8 +738,6 @@ export const Cierre: React.FC<{t: number}> = ({t}) => {
           <span style={{fontWeight: 400, opacity: lerp(0.25, 1, prog(t, T('el') - 0.05, 0.25, easeOut))}}>EL</span>
         </Mark>
       </div>
-      {/* una cabeza/sol que asoma por encima del bloque */}
-      <Dot t={t} t0={tPot + 0.12} t1={out} x={880} y={lerp(470, 352, prog(t, tPot + 0.12, 1.6, easeOut))} d={150} color={K.yellow} />
       <div
         style={{
           position: 'absolute',

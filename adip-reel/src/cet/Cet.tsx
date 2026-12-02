@@ -4,7 +4,7 @@ import {K, FONT} from '../charla/kit';
 import {easeOut, prog} from '../ui';
 import {cameraAt, layoutAt, ARC_OUT, PANEL2_OUT} from './camera';
 import {CHUNKS, OUTRO_AT} from './data';
-import {ArcOutline, ArcShapes, Carpetas, Cierre, Edades, Estimulos, Fotos, Outro, PanelBg, Posibilidades, Sala, Scribble, Talleres, TINT, Zocalo} from './scenes';
+import {ArcOutline, ArcShapes, LogoFijo, Carpetas, Cierre, Edades, Estimulos, Fotos, Outro, PanelBg, Posibilidades, Sala, Scribble, Talleres, TINT, Zocalo} from './scenes';
 
 const fontCss = [300, 400, 500, 600, 700, 800, 900]
   .map(
@@ -74,14 +74,14 @@ export const Cet: React.FC = () => {
   return (
     <AbsoluteFill style={{background: TINT, fontFamily: FONT}}>
       <style>{fontCss}</style>
-      {/* "boil": los bordes de las formas tiemblan apenas, como dibujados cuadro a cuadro */}
+      {/* bordes irregulares, como pintados a mano (fijos: no se mueven) */}
       <svg width={0} height={0} style={{position: 'absolute'}}>
         <filter id="boil" x="-8%" y="-20%" width="116%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves={2} seed={3 + (Math.floor(frame / 4) % 4) * 7} />
+          <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves={2} seed={3} />
           <feDisplacementMap in="SourceGraphic" scale={11} xChannelSelector="R" yChannelSelector="G" />
         </filter>
         <filter id="boilS" x="-12%" y="-12%" width="124%" height="124%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves={2} seed={5 + (Math.floor(frame / 4) % 4) * 5} />
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves={2} seed={5} />
           <feDisplacementMap in="SourceGraphic" scale={6} xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </svg>
@@ -141,6 +141,7 @@ export const Cet: React.FC = () => {
           <Posibilidades t={t} out={PANEL2_OUT - 0.1} />
           <Cierre t={t} />
           <Captions t={t} />
+          <LogoFijo t={t} />
         </>
       )}
 
