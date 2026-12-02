@@ -1,9 +1,9 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
-import {Label, Marker, PaletteBar, Rise, Trazo, Wipe, abs, K, FONT} from '../charla/kit';
+import {Label, PaletteBar, Rise, Trazo, Wipe, abs, K, FONT} from '../charla/kit';
 import {clamp, easeIO, easeIn, easeOut, lerp, prog} from '../ui';
-import {T, TE} from './data';
-import {ARC, HOOK_END, ARC_OUT, INFO_IN, INFO_OUT, PANEL_IN, PANEL_OUT, PANEL2_IN} from './camera';
+import {OUTRO_AT, T, TE} from './data';
+import {ARC, ARC_OUT, INFO_IN, INFO_OUT, PANEL_IN, PANEL_OUT, PANEL2_IN, PANEL2_OUT} from './camera';
 
 export const TINT = '#FFE6D2'; // tinte naranja del manual (familia CET)
 
@@ -16,6 +16,116 @@ const back = (x: number) => {
 const pop = (t: number, t0: number, dur = 0.5) => {
   const p = clamp((t - t0) / dur, 0, 1);
   return p <= 0 ? 0 : back(p);
+};
+
+export const BOIL = 'url(#boil)';
+export const BOIL_S = 'url(#boilS)';
+
+/** Resaltado "pintado con fibra": un bloque de color de bordes irregulares que se pinta detrás del texto. */
+const Mark: React.FC<{t: number; t0: number; t1?: number; color: string; textColor?: string; pad?: [number, number]; children: React.ReactNode}> = ({
+  t,
+  t0,
+  t1,
+  color,
+  textColor = K.ink,
+  pad = [20, 4],
+  children,
+}) => {
+  const p = prog(t, t0 - 0.1, 0.5, easeIO);
+  const q = t1 !== undefined ? prog(t, t1, 0.32, easeIn) : 0;
+  if (p <= 0 || q >= 1) return null;
+  return (
+    <span style={{position: 'relative', display: 'inline-block', padding: `${pad[1]}px ${pad[0]}px`, color: textColor}}>
+      <span
+        style={{
+          position: 'absolute',
+          inset: '-2px -4px',
+          background: color,
+          borderRadius: 12,
+          filter: BOIL,
+          transformOrigin: q > 0 ? '100% 50%' : '0% 50%',
+          transform: `scaleX(${q > 0 ? 1 - q : p}) rotate(-0.6deg)`,
+        }}
+      />
+      <span style={{position: 'relative'}}>
+        <Rise t={t} t0={t0} t1={t1}>
+          {children}
+        </Rise>
+      </span>
+    </span>
+  );
+};
+
+/** Trazo de fibra a pantalla completa: pinta la pantalla en zigzag (y, en modo "pass", se despinta). */
+export const Scribble: React.FC<{t: number; t0: number; dur?: number; mode: 'pass' | 'cover' | 'reveal'; color: string; flip?: boolean}> = ({
+  t,
+  t0,
+  dur = 0.9,
+  mode,
+  color,
+  flip,
+}) => {
+  if (t < t0 - 0.02 || (mode !== 'cover' && t > t0 + dur + 0.1)) return null;
+  const half = dur / 2;
+  const head = mode === 'reveal' ? 1 : prog(t, t0, mode === 'cover' ? dur : half, easeIO);
+  const tail = mode === 'cover' ? 0 : prog(t, mode === 'reveal' ? t0 : t0 + half, mode === 'reveal' ? dur : half, easeIO);
+  const pts: string[] = [];
+  let i = 0;
+  for (let y = -160; y <= 2100; y += 190, i++) {
+    const x = i % 2 === 0 ? -260 : 1340;
+    pts.push(`${i === 0 ? 'M' : 'L'}${x} ${y + (i % 3) * 22}`);
+  }
+  return (
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', inset: 0, pointerEvents: 'none', filter: BOIL, transform: flip ? 'scaleX(-1)' : undefined}}>
+      <path d={pts.join(' ')} pathLength={1} fill="none" stroke={color} strokeWidth={330} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${Math.max(0, head - tail)} 3`} strokeDashoffset={-tail} />
+    </svg>
+  );
+};
+
+/** Contorno dibujado a mano alrededor de la ventana en arco. */
+export const ArcOutline: React.FC<{t: number; t0: number; t1: number}> = ({t, t0, t1}) => {
+  const p = prog(t, t0, 1.1, easeIO);
+  const q = prog(t, t1, 0.25, easeIn);
+  if (p <= 0 || q >= 1) return null;
+  const {x, y, w, h} = ARC;
+  const m = 16;
+  const r = w / 2 + m;
+  const d = `M ${x - m} ${y + h + 6} L ${x - m} ${y + r - m} A ${r} ${r} 0 0 1 ${x + w + m} ${y + r - m} L ${x + w + m} ${y + h + 6}`;
+  return (
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', inset: 0, filter: BOIL_S, opacity: 1 - q}}>
+      <path d={d} pathLength={1} fill="none" stroke={K.ink} strokeWidth={7} strokeLinecap="round" strokeDasharray={`${p} 2`} />
+    </svg>
+  );
+};
+
+/** Foto real en una tarjeta con borde blanco, apenas torcida, con una cabeza de color detrás. */
+export const FotoCard: React.FC<{t: number; t0: number; t1: number; src: string; left: number; top: number; w: number; h: number; rot?: number; color?: string}> = ({
+  t,
+  t0,
+  t1,
+  src,
+  left,
+  top,
+  w,
+  h,
+  rot = 3,
+  color = K.orange,
+}) => {
+  const p = pop(t, t0, 0.55);
+  const q = prog(t, t1, 0.28, easeIn);
+  if (p <= 0 || q >= 1) return null;
+  const k = p * (1 - q);
+  const zoom = lerp(1.0, 1.1, prog(t, t0, t1 - t0 + 0.3, (x) => x));
+  const sway = Math.sin((t - t0) * 2.2) * 0.7;
+  return (
+    <div style={{position: 'absolute', left, top, width: w, height: h, transform: `rotate(${lerp(rot * 3.5, rot, Math.min(1, p)) + sway}deg) scale(${k})`, transformOrigin: '60% 100%'}}>
+      <div style={{position: 'absolute', right: -46, top: -54, width: 150, height: 150, borderRadius: 150, background: color, filter: BOIL_S}} />
+      <div style={{position: 'absolute', inset: -12, borderRadius: 30, background: K.white, filter: BOIL_S}} />
+      <div style={{position: 'absolute', inset: 0, borderRadius: 20, overflow: 'hidden'}}>
+        <Img src={staticFile(src)} style={{position: 'absolute', left: 0, top: 0, width: w, height: h, transformOrigin: '45% 45%', transform: `scale(${zoom})`}} />
+      </div>
+    </div>
+  );
 };
 
 /** Círculo ("cabeza" del sistema ADIP) que aparece con rebote y se va encogiendo. */
@@ -43,6 +153,7 @@ const Dot: React.FC<{t: number; t0: number; t1?: number; x: number; y: number; d
         borderRadius: d,
         background: color,
         transform: `scale(${p * (1 - q)})`,
+        filter: BOIL_S,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -57,75 +168,6 @@ const Dot: React.FC<{t: number; t0: number; t1?: number; x: number; y: number; d
 };
 
 // =====================================================================
-// 0 · GANCHO — "Siempre mirando el potencial que puedan tener."
-//   La palabra crece letra a letra: el potencial como algo que sube.
-// =====================================================================
-export const Hook: React.FC<{t: number}> = ({t}) => {
-  const out = HOOK_END - 0.3;
-  const tPot = T('potencial');
-  const q = prog(t, out, 0.3, easeIn);
-  if (t > HOOK_END + 0.1) return null;
-  const word = 'POTENCIAL';
-  const blk = prog(t, tPot - 0.18, 0.5, easeIO);
-  return (
-    <>
-      <div style={abs(80, 282, {fontSize: 54, color: K.ink, letterSpacing: '0.04em', lineHeight: 1})}>
-        <Marker t={t} t0={0.12} t1={out} color={K.white} pad={[18, 9]}>
-          <span style={{fontWeight: 400}}>SIEMPRE </span>
-          <span style={{fontWeight: 800, opacity: lerp(0.25, 1, prog(t, T('mirando') - 0.05, 0.25, easeOut))}}>MIRANDO </span>
-          <span style={{fontWeight: 400, opacity: lerp(0.25, 1, prog(t, T('el') - 0.05, 0.25, easeOut))}}>EL</span>
-        </Marker>
-      </div>
-      {/* una cabeza/sol que asoma por encima del bloque */}
-      <Dot t={t} t0={tPot + 0.12} t1={out} x={880} y={lerp(470, 352, prog(t, tPot + 0.12, 1.6, easeOut))} d={150} color={K.yellow} />
-      <div
-        style={{
-          position: 'absolute',
-          left: 80,
-          top: 366,
-          width: 900,
-          height: 172,
-          background: K.orange,
-          transformOrigin: q > 0 ? '100% 50%' : '0 50%',
-          transform: `scaleX(${q > 0 ? 1 - q : blk})`,
-        }}
-      />
-      <div
-        style={abs(102, 380, {
-          height: 138,
-          display: 'flex',
-          alignItems: 'flex-end',
-          fontSize: 132,
-          fontWeight: 900,
-          color: K.ink,
-          letterSpacing: '-0.045em',
-          lineHeight: 0.8,
-          opacity: 1 - prog(t, out, 0.15, easeIn),
-        })}
-      >
-        {word.split('').map((ch, i) => {
-          const k = pop(t, tPot - 0.06 + i * 0.05, 0.55);
-          const target = 0.5 + 0.5 * (i / (word.length - 1));
-          // segunda respiración: todas terminan de crecer cuando dice "puedan tener"
-          const grow = prog(t, T('puedan') - 0.15 + i * 0.035, 0.7, easeIO);
-          const sc = lerp(target, 1, grow);
-          return (
-            <span key={i} style={{display: 'inline-block', transformOrigin: '50% 100%', transform: `scale(${sc * k})`, width: `${(ch === 'I' ? 0.4 : 0.76) * lerp(0.86, 1, grow)}em`, textAlign: 'center'}}>
-              {ch}
-            </span>
-          );
-        })}
-      </div>
-      <div style={abs(80, 554, {fontSize: 46, fontWeight: 700, color: K.ink, letterSpacing: '0.03em', lineHeight: 1})}>
-        <Marker t={t} t0={T('que') + 0.05} t1={out} color={K.white} pad={[18, 9]}>
-          QUE PUEDAN TENER
-        </Marker>
-      </div>
-    </>
-  );
-};
-
-// =====================================================================
 // 1 · PRESENTACIÓN — arco + zócalo
 // =====================================================================
 export const ArcShapes: React.FC<{t: number; w: number}> = ({t, w}) => {
@@ -134,7 +176,7 @@ export const ArcShapes: React.FC<{t: number; w: number}> = ({t, w}) => {
   const drift = Math.sin(t * 0.9) * 6;
   return (
     <>
-      <div style={{position: 'absolute', left: 610 + (1 - k) * 420, top: 236 + drift, width: 430, height: 430, borderRadius: 430, background: K.orange}} />
+      <div style={{position: 'absolute', left: 610 + (1 - k) * 420, top: 236 + drift, width: 430, height: 430, borderRadius: 430, background: K.orange, filter: BOIL}} />
       <div style={{position: 'absolute', left: 128 - (1 - k) * 260, top: 872 - drift, width: 104, height: 104, borderRadius: 104, background: K.pink}} />
       <div style={{position: 'absolute', left: 78 - (1 - k) * 260, top: 330 + drift * 0.6, width: 56, height: 56, borderRadius: 56, background: K.yellow}} />
     </>
@@ -142,7 +184,7 @@ export const ArcShapes: React.FC<{t: number; w: number}> = ({t, w}) => {
 };
 
 export const Zocalo: React.FC<{t: number}> = ({t}) => {
-  const t0 = HOOK_END + 0.22;
+  const t0 = 0.3;
   const out = ARC_OUT - 0.26;
   if (t < t0 - 0.05 || t > out + 0.6) return null;
   const p = prog(t, t0, 0.75, easeOut);
@@ -160,6 +202,7 @@ export const Zocalo: React.FC<{t: number}> = ({t}) => {
           height: 300,
           background: K.orange,
           borderRadius: '0 150px 150px 0',
+          filter: BOIL,
           transform: `translateX(${x}px)`,
         }}
       />
@@ -231,7 +274,7 @@ export const Sala: React.FC<{t: number}> = ({t}) => {
   // CET -> Centro Educativo Terapéutico
   const tCet = T('cet') - 0.12;
   const tOpen = tCet + 1.15;
-  const out2 = 16.5;
+  const out2 = 11.0;
   const open = prog(t, tOpen, 0.75, easeIO);
   const q2 = prog(t, out2, 0.32, easeIn);
   const rows = [
@@ -251,9 +294,9 @@ export const Sala: React.FC<{t: number}> = ({t}) => {
   return (
     <>
       <div style={abs(80, 290, {fontSize: 48, fontWeight: 400, color: K.ink, letterSpacing: '0.04em', lineHeight: 1})}>
-        <Marker t={t} t0={tMas - 0.2} t1={out1} color={K.white} pad={[18, 9]}>
+        <Mark t={t} t0={tMas - 0.2} t1={out1} color={K.white} pad={[18, 9]}>
           LOS MÁS
-        </Marker>
+        </Mark>
       </div>
       {/* tres cabecitas que llegan saltando y se suben al bloque */}
       {[
@@ -271,17 +314,17 @@ export const Sala: React.FC<{t: number}> = ({t}) => {
         );
       })}
       <div style={abs(80, 366, {fontSize: 100, fontWeight: 900, color: K.ink, letterSpacing: '-0.045em', lineHeight: 1})}>
-        <Marker t={t} t0={tChi - 0.1} t1={out1} color={K.orange} pad={[22, 12]}>
+        <Mark t={t} t0={tChi - 0.1} t1={out1} color={K.orange} pad={[22, 12]}>
           CHIQUITINES
-        </Marker>
+        </Mark>
       </div>
 
       {t > tCet - 0.4 && q2 < 1 && (
         <>
           <div style={abs(80, 290, {fontSize: 40, fontWeight: 700, color: K.ink, letterSpacing: '0.16em', lineHeight: 1})}>
-            <Marker t={t} t0={tCet - 0.25} t1={out2} color={K.white} pad={[18, 10]}>
+            <Mark t={t} t0={tCet - 0.25} t1={out2} color={K.white} pad={[18, 10]}>
               NUESTRO CET
-            </Marker>
+            </Mark>
           </div>
           <div
             style={{
@@ -291,6 +334,8 @@ export const Sala: React.FC<{t: number}> = ({t}) => {
               width: lerp(540, 560, open),
               height: lerp(232, 286, open),
               background: K.orange,
+              borderRadius: 16,
+              filter: BOIL,
               transformOrigin: q2 > 0 ? '100% 50%' : '0 50%',
               transform: `scaleX(${q2 > 0 ? 1 - q2 : blk})`,
             }}
@@ -330,7 +375,7 @@ export const Sala: React.FC<{t: number}> = ({t}) => {
 // 3 · EDADES — "tienen entre 5 y 9 añitos"  (panel naranja)
 // =====================================================================
 export const PanelBg: React.FC<{h: number; color: string}> = ({h, color}) =>
-  h > 1 ? <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: h + 1, background: color}} /> : null;
+  h > 1 ? <div style={{position: 'absolute', left: -30, top: -30, width: 1140, height: h + 44, background: color, filter: BOIL}} /> : null;
 
 export const Edades: React.FC<{t: number}> = ({t}) => {
   const out = PANEL_OUT - 0.08;
@@ -400,20 +445,20 @@ export const Estimulos: React.FC<{t: number}> = ({t}) => {
   return (
     <>
       <div style={abs(80, 290, {fontSize: 46, fontWeight: 400, color: K.ink, letterSpacing: '0.05em', lineHeight: 1})}>
-        <Marker t={t} t0={tEta - 0.3} t1={out1} color={K.white} pad={[18, 9]}>
+        <Mark t={t} t0={tEta - 0.3} t1={out1} color={K.white} pad={[18, 9]}>
           UNA ETAPA
-        </Marker>
+        </Mark>
       </div>
       <div style={abs(80, 364, {fontSize: 80, fontWeight: 900, color: K.ink, letterSpacing: '-0.04em', lineHeight: 1})}>
-        <Marker t={t} t0={tSen - 0.08} t1={out1} color={K.orange} pad={[20, 14]}>
+        <Mark t={t} t0={tSen - 0.08} t1={out1} color={K.orange} pad={[20, 14]}>
           SENSORIOMOTORA
-        </Marker>
+        </Mark>
       </div>
 
       <div style={abs(80, 290, {fontSize: 46, fontWeight: 400, color: K.ink, letterSpacing: '0.05em', lineHeight: 1})}>
-        <Marker t={t} t0={tTra - 0.15} t1={out2} color={K.white} pad={[18, 9]}>
+        <Mark t={t} t0={tTra - 0.15} t1={out2} color={K.white} pad={[18, 9]}>
           A TRAVÉS DE LOS
-        </Marker>
+        </Mark>
       </div>
       {live && (
         <>
@@ -447,6 +492,8 @@ export const Estimulos: React.FC<{t: number}> = ({t}) => {
               width: 770,
               height: 168,
               background: K.orange,
+              borderRadius: 16,
+              filter: BOIL,
               transformOrigin: q > 0 ? '100% 50%' : '0 50%',
               transform: `scaleX(${q > 0 ? 1 - q : blk})`,
             }}
@@ -470,24 +517,14 @@ export const Estimulos: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-/** Foto real de la sala ("Ciempiés sensorial") en una tarjeta, con una cabeza naranja detrás. */
-export const FotoSensorial: React.FC<{t: number}> = ({t}) => {
-  const t0 = T('sensoriomotora') + 0.05;
-  const out = T('así') - 0.1;
-  const p = pop(t, t0, 0.55);
-  const q = prog(t, out, 0.28, easeIn);
-  if (p <= 0 || q >= 1) return null;
-  const k = p * (1 - q);
-  const zoom = lerp(1.0, 1.08, prog(t, t0, 1.6, (x) => x));
-  return (
-    <div style={{position: 'absolute', left: 612, top: 506, width: 400, height: 262, transform: `rotate(${lerp(10, 3, Math.min(1, p))}deg) scale(${k})`, transformOrigin: '60% 100%'}}>
-      <div style={{position: 'absolute', right: -44, top: -52, width: 150, height: 150, borderRadius: 150, background: K.orange}} />
-      <div style={{position: 'absolute', inset: 0, borderRadius: 32, overflow: 'hidden', background: K.white}}>
-        <Img src={staticFile('cet/p_sensorial_card.jpg')} style={{position: 'absolute', left: 0, top: 0, width: 400, height: 262, transformOrigin: '45% 45%', transform: `scale(${zoom})`}} />
-      </div>
-    </div>
-  );
-};
+export const Fotos: React.FC<{t: number}> = ({t}) => (
+  <>
+    {/* un abrazo en la mesa de trabajo, cuando nombra a los más chiquitines */}
+    <FotoCard t={t} t0={T('chiquitines') + 0.3} t1={T('cet') - 0.25} src="cet/p_abrazo_card.jpg" left={600} top={520} w={400} h={278} rot={4} color={K.yellow} />
+    {/* la pared "Ciempiés sensorial" de la sala */}
+    <FotoCard t={t} t0={T('sensoriomotora') + 0.05} t1={T('así') - 0.1} src="cet/p_sensorial_card.jpg" left={612} top={506} w={400} h={262} rot={3} />
+  </>
+);
 
 // =====================================================================
 // 5 · TALLERES — módulos que se ensamblan
@@ -579,13 +616,12 @@ export const Talleres: React.FC<{t: number}> = ({t}) => {
               top: 912 + row * 232,
               width: 450,
               height: 212,
-              borderRadius: 32,
-              background: tile.color,
               transform: `translateY(${fall + q * 520}px) rotate(${rot + q * (col ? 8 : -8)}deg) scale(${lerp(0.82, 1, k)})`,
               opacity: Math.min(1, p * 4),
               fontFamily: FONT,
             }}
           >
+            <div style={{position: 'absolute', inset: 0, borderRadius: 32, background: tile.color, filter: BOIL}} />
             <div
               style={{
                 position: 'absolute',
@@ -625,9 +661,9 @@ export const Talleres: React.FC<{t: number}> = ({t}) => {
 // =====================================================================
 export const Carpetas: React.FC<{t: number}> = ({t}) => (
   <div style={abs(80, 290, {fontSize: 44, fontWeight: 800, color: K.ink, letterSpacing: '0.08em', lineHeight: 1})}>
-    <Marker t={t} t0={T('carpetas') - 0.25} t1={T('uno') - 0.1} color={K.white} pad={[18, 10]}>
+    <Mark t={t} t0={T('carpetas') - 0.25} t1={T('uno') - 0.1} color={K.white} pad={[18, 10]}>
       SUS CARPETAS
-    </Marker>
+    </Mark>
   </div>
 );
 
@@ -659,9 +695,9 @@ export const Posibilidades: React.FC<{t: number; out: number}> = ({t, out}) => {
         </Wipe>
       </div>
       <div style={abs(80, 514, {fontSize: 54, fontWeight: 800, color: K.ink, letterSpacing: '0.01em', lineHeight: 1})}>
-        <Marker t={t} t0={tCada - 0.2} t1={out} color={K.orange} pad={[18, 8]}>
+        <Mark t={t} t0={tCada - 0.2} t1={out} color={K.orange} pad={[18, 8]}>
           DE CADA UNO
-        </Marker>
+        </Mark>
       </div>
       {/* cada uno, distinto */}
       <Dot t={t} t0={tCada + 0.0} t1={out} x={560} y={566} d={40} color={K.pink} />
@@ -672,7 +708,78 @@ export const Posibilidades: React.FC<{t: number; out: number}> = ({t, out}) => {
 };
 
 // =====================================================================
-// 7 · CIERRE — las cuatro cabezas se juntan y dan paso al logo oficial
+// 7 · CIERRE DEL DISCURSO — "Siempre mirando el potencial que puedan tener."
+//   La palabra crece letra a letra: el potencial como algo que sube.
+// =====================================================================
+export const Cierre: React.FC<{t: number}> = ({t}) => {
+  const out = OUTRO_AT - 0.1;
+  const tPot = T('potencial');
+  const q = prog(t, out, 0.3, easeIn);
+  if (t < PANEL2_OUT) return null;
+  const word = 'POTENCIAL';
+  const blk = prog(t, tPot - 0.18, 0.5, easeIO);
+  return (
+    <>
+      <div style={abs(80, 282, {fontSize: 54, color: K.ink, letterSpacing: '0.04em', lineHeight: 1})}>
+        <Mark t={t} t0={T('siempre') - 0.05} t1={out} color={K.white} pad={[18, 9]}>
+          <span style={{fontWeight: 400}}>SIEMPRE </span>
+          <span style={{fontWeight: 800, opacity: lerp(0.25, 1, prog(t, T('mirando') - 0.05, 0.25, easeOut))}}>MIRANDO </span>
+          <span style={{fontWeight: 400, opacity: lerp(0.25, 1, prog(t, T('el') - 0.05, 0.25, easeOut))}}>EL</span>
+        </Mark>
+      </div>
+      {/* una cabeza/sol que asoma por encima del bloque */}
+      <Dot t={t} t0={tPot + 0.12} t1={out} x={880} y={lerp(470, 352, prog(t, tPot + 0.12, 1.6, easeOut))} d={150} color={K.yellow} />
+      <div
+        style={{
+          position: 'absolute',
+          left: 80,
+          top: 366,
+          width: 900,
+          height: 172,
+          background: K.orange,
+          borderRadius: 16,
+          filter: BOIL,
+          transformOrigin: q > 0 ? '100% 50%' : '0 50%',
+          transform: `scaleX(${q > 0 ? 1 - q : blk})`,
+        }}
+      />
+      <div
+        style={abs(102, 380, {
+          height: 138,
+          display: 'flex',
+          alignItems: 'flex-end',
+          fontSize: 132,
+          fontWeight: 900,
+          color: K.ink,
+          letterSpacing: '-0.045em',
+          lineHeight: 0.8,
+          opacity: 1 - prog(t, out, 0.15, easeIn),
+        })}
+      >
+        {word.split('').map((ch, i) => {
+          const k = pop(t, tPot - 0.06 + i * 0.05, 0.55);
+          const target = 0.5 + 0.5 * (i / (word.length - 1));
+          // segunda respiración: todas terminan de crecer cuando dice "puedan tener"
+          const grow = prog(t, T('puedan') - 0.15 + i * 0.035, 0.7, easeIO);
+          const sc = lerp(target, 1, grow);
+          return (
+            <span key={i} style={{display: 'inline-block', transformOrigin: '50% 100%', transform: `scale(${sc * k})`, width: `${(ch === 'I' ? 0.4 : 0.76) * lerp(0.86, 1, grow)}em`, textAlign: 'center'}}>
+              {ch}
+            </span>
+          );
+        })}
+      </div>
+      <div style={abs(80, 554, {fontSize: 46, fontWeight: 700, color: K.ink, letterSpacing: '0.03em', lineHeight: 1})}>
+        <Mark t={t} t0={T('que', 2) + 0.05} t1={out} color={K.white} pad={[18, 9]}>
+          QUE PUEDAN TENER
+        </Mark>
+      </div>
+    </>
+  );
+};
+
+// =====================================================================
+// 8 · PLACA FINAL — las cuatro cabezas se juntan y dan paso al logo oficial
 // =====================================================================
 export const Outro: React.FC<{t: number; t0: number}> = ({t, t0}) => {
   if (t < t0 - 0.02) return null;

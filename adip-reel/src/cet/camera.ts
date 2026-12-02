@@ -9,24 +9,25 @@ export const PANEL: Rect = {x: 0, y: 640, w: 1080, h: 1280, rt: 0, rb: 0};
 export const INFO: Rect = {x: 0, y: 0, w: 1080, h: 800, rt: 0, rb: 56};
 export const PANEL2: Rect = {x: 0, y: 610, w: 1080, h: 1310, rt: 0, rb: 0};
 
-export const HOOK_END = CUTS[1]; // 5.5
-export const ARC_OUT = CUTS[2]; // 8.47
-export const PANEL_IN = 18.5;
-export const PANEL_OUT = CUTS[5] - 0.12; // 22.31
-export const INFO_IN = 28.8;
-export const INFO_OUT = 40.3;
-export const PANEL2_IN = 46.45;
+export const ARC_OUT = CUTS[0]; // 2.97
+export const PANEL_IN = 13.0;
+export const PANEL_OUT = CUTS[3] - 0.12; // 16.81
+export const INFO_IN = 23.3;
+export const INFO_OUT = 34.8;
+export const PANEL2_IN = 40.95;
+export const PANEL2_OUT = 45.5;
 
 type Kind = 'arc' | 'info' | 'panel' | 'panel2' | 'full';
 type Lay = {from: number; rect: Rect; morph: number; kind: Kind};
 const LAYOUTS: Lay[] = [
-  {from: HOOK_END, rect: ARC, morph: 0.01, kind: 'arc'},
+  {from: -1, rect: ARC, morph: 0.01, kind: 'arc'},
   {from: ARC_OUT - 0.08, rect: FULL, morph: 0.62, kind: 'full'},
   {from: PANEL_IN, rect: PANEL, morph: 0.6, kind: 'panel'},
   {from: PANEL_OUT, rect: FULL, morph: 0.55, kind: 'full'},
   {from: INFO_IN, rect: INFO, morph: 0.65, kind: 'info'},
   {from: INFO_OUT, rect: FULL, morph: 0.6, kind: 'full'},
   {from: PANEL2_IN, rect: PANEL2, morph: 0.6, kind: 'panel2'},
+  {from: PANEL2_OUT, rect: FULL, morph: 0.65, kind: 'full'},
 ];
 const lr = (a: Rect, b: Rect, k: number): Rect => ({
   x: lerp(a.x, b.x, k),
@@ -68,33 +69,33 @@ const faceAt = (t: number) => {
 // s: escala sobre el material; (ax, ay): dónde queda el rostro dentro del contenedor; blend: fundido desde la toma anterior
 type Shot = {from: number; s0: number; s1: number; ax?: number; ay: number; ay1?: number; blend?: number; follow?: number};
 const SHOTS: Shot[] = [
-  {from: 0, s0: 1.14, s1: 1.17, ay: 1040},
-  {from: CUTS[0], s0: 1.22, s1: 1.34, ay: 1050, ay1: 1060},
   // presentación: ventana en arco
-  {from: HOOK_END, s0: 1.3, s1: 1.38, ax: 385, ay: 330},
-  // la sala: plano abierto, respira
+  {from: -1, s0: 1.3, s1: 1.38, ax: 385, ay: 330},
+  // la sala (primero se ve la mesa de trabajo)
   {from: ARC_OUT - 0.08, s0: 1.0, s1: 1.05, ay: 900, blend: 0.62},
-  {from: 10.8, s0: 1.12, s1: 1.2, ay: 990},
-  {from: CUTS[3], s0: 1.04, s1: 1.09, ay: 960},
-  {from: CUTS[4], s0: 1.2, s1: 1.25, ay: 1010},
+  {from: 5.3, s0: 1.12, s1: 1.2, ay: 990},
+  {from: CUTS[1], s0: 1.04, s1: 1.09, ay: 960},
+  {from: CUTS[2], s0: 1.2, s1: 1.25, ay: 1010},
   // edades: panel de color arriba
   {from: PANEL_IN, s0: 1.16, s1: 1.26, ay: 440, blend: 0.6},
   // etapa sensoriomotora
-  {from: CUTS[5], s0: 1.08, s1: 1.14, ay: 1000, blend: 0.45},
-  {from: 24.72, s0: 1.24, s1: 1.32, ay: 1060},
+  {from: CUTS[3], s0: 1.08, s1: 1.14, ay: 1000, blend: 0.45},
+  {from: 19.22, s0: 1.24, s1: 1.32, ay: 1060},
   // talleres: Liliana arriba, módulos abajo
-  {from: CUTS[6], s0: 1.05, s1: 1.07, ay: 960},
+  {from: CUTS[4], s0: 1.05, s1: 1.07, ay: 960},
   {from: INFO_IN, s0: 1.14, s1: 1.24, ay: 420, blend: 0.65},
   // carpetas: la cámara original se acerca al dibujo; no se interviene
   {from: INFO_OUT, s0: 1.0, s1: 1.0, ay: 900, blend: 0.6},
   // posibilidades de cada uno
   {from: PANEL2_IN, s0: 1.0, s1: 1.1, ay: 520, ay1: 470, blend: 0.6},
+  // cierre: "Siempre mirando el potencial que puedan tener" -> se acerca despacio
+  {from: PANEL2_OUT, s0: 1.08, s1: 1.14, ay: 1010, blend: 0.65},
+  {from: CUTS[5], s0: 1.2, s1: 1.42, ay: 1040, ay1: 1010},
 ];
 
 const PUNCH_AT: [number, number][] = [
-  [2.48, 0.04],
-  [13.56, 0.035],
-  [26.84, 0.04],
+  [8.06, 0.035],
+  [21.34, 0.04],
 ];
 const punch = (t: number) => {
   let s = 0;

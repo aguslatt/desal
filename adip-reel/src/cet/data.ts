@@ -2,42 +2,42 @@ import edl from './edl.json';
 
 export const FPS = 30;
 export const CUTS = edl.cuts as number[];
-export const VOICE_END = edl.total as number; // 50.9
-export const OUTRO_AT = VOICE_END - 0.05;
-export const TOTAL = 55.2;
+export const VOICE_END = edl.total as number; // 51.7
+export const OUTRO_AT = VOICE_END - 0.25;
+export const TOTAL = 56.0;
 export const TRACK = edl.track as [number, number, number, number][];
 
 // ---------- subtítulos: texto exacto del montaje, en unidades de sentido ----------
 // [palabra, inicio (s), destacada?]
 type Raw = [string, number, boolean?];
 const C: {end: number; w: Raw[]}[] = [
-  {end: 1.72, w: [['Siempre', 0.0], ['mirando', 1.02]]},
-  {end: 2.92, w: [['el', 1.78], ['potencial', 2.48, true]]},
-  {end: 5.15, w: [['que', 2.96], ['puedan', 4.02], ['tener.', 4.34]]},
-  {end: 6.58, w: [['Mi', 5.56], ['nombre', 5.66], ['es', 5.86], ['Liliana,', 6.0, true]]},
-  {end: 7.7, w: [['soy', 6.62], ['la', 6.8], ['directora', 6.92], ['de', 7.46], ['acá', 7.54]]},
-  {end: 8.44, w: [['de', 7.74], ['Equipo', 7.9, true], ['ADIP.', 8.2, true]]},
-  {end: 10.7, w: [['Estamos', 8.5], ['trabajando', 8.98], ['acá', 9.88]]},
-  {end: 12.46, w: [['con', 10.88], ['los', 11.16], ['más', 11.34], ['chiquitines', 11.8, true]]},
-  {end: 14.3, w: [['de', 12.5], ['nuestro', 12.7], ['CET.', 13.56, true]]},
-  {end: 17.34, w: [['Acá', 14.42], ['todos', 15.5], ['los', 16.2], ['chiquitos', 16.98]]},
-  {end: 18.7, w: [['que', 17.38], ['participan', 17.54], ['de', 18.2], ['esta', 18.28], ['sala', 18.4]]},
-  {end: 22.3, w: [['tienen', 18.74], ['entre', 19.06], ['5', 19.38, true], ['y', 19.84, true], ['9', 20.64, true], ['añitos.', 21.58, true]]},
-  {end: 24.68, w: [['Estamos', 22.46], ['en', 22.66], ['una', 22.98], ['etapa', 23.12], ['sensoriomotora,', 23.52, true]]},
-  {end: 26.16, w: [['así', 24.74], ['que', 25.3], ['trabajamos', 25.46]]},
-  {end: 27.95, w: [['a', 26.2], ['través', 26.38], ['de', 26.6], ['los', 26.76], ['estímulos.', 26.84, true]]},
-  {end: 30.02, w: [['En', 28.24], ['esta', 28.34], ['sala', 28.58], ['contamos', 29.04]]},
-  {end: 31.7, w: [['con', 30.08], ['diferentes', 30.38], ['talleres,', 30.76, true]]},
-  {end: 34.6, w: [['como', 31.76], ['de', 32.64], ['terapia', 33.12, true], ['ocupacional,', 33.58, true]]},
-  {end: 36.3, w: [['psicomotricidad,', 34.68, true]]},
-  {end: 38.9, w: [['musicoterapia,', 36.38, true]]},
-  {end: 40.24, w: [['psicopedagogía.', 39.11, true]]},
-  {end: 41.3, w: [['Por', 40.28], ['ejemplo,', 40.44], ['en', 40.72], ['este', 40.86], ['momento', 40.98]]},
-  {end: 42.66, w: [['llevan', 41.34], ['sus', 41.74], ['carpetas', 41.88, true]]},
-  {end: 44.4, w: [['cada', 42.72], ['uno', 43.44], ['de', 43.74], ['los', 43.9], ['chicos', 44.0]]},
-  {end: 47.56, w: [['y', 44.44], ['les', 45.26], ['bajamos', 45.84], ['los', 46.7], ['contenidos', 46.86, true]]},
-  {end: 49.74, w: [['de', 47.62], ['acuerdo', 47.74], ['a', 48.22], ['las', 48.72], ['posibilidades', 49.04, true]]},
-  {end: 50.75, w: [['de', 49.78], ['cada', 49.94, true], ['uno.', 50.12, true]]},
+  {end: 1.08, w: [['Mi', 0.06], ['nombre', 0.16], ['es', 0.36], ['Liliana,', 0.50, true]]},
+  {end: 2.20, w: [['soy', 1.12], ['la', 1.30], ['directora', 1.42], ['de', 1.96], ['acá', 2.04]]},
+  {end: 2.94, w: [['de', 2.24], ['Equipo', 2.40, true], ['ADIP.', 2.70, true]]},
+  {end: 5.20, w: [['Estamos', 3.00], ['trabajando', 3.48], ['acá', 4.38]]},
+  {end: 6.96, w: [['con', 5.38], ['los', 5.66], ['más', 5.84], ['chiquitines', 6.30, true]]},
+  {end: 8.80, w: [['de', 7.00], ['nuestro', 7.20], ['CET.', 8.06, true]]},
+  {end: 11.84, w: [['Acá', 8.92], ['todos', 10.00], ['los', 10.70], ['chiquitos', 11.48]]},
+  {end: 13.20, w: [['que', 11.88], ['participan', 12.04], ['de', 12.70], ['esta', 12.78], ['sala', 12.90]]},
+  {end: 16.80, w: [['tienen', 13.24], ['entre', 13.56], ['5', 13.88, true], ['y', 14.34, true], ['9', 15.14, true], ['añitos.', 16.08, true]]},
+  {end: 19.18, w: [['Estamos', 16.96], ['en', 17.16], ['una', 17.48], ['etapa', 17.62], ['sensoriomotora,', 18.02, true]]},
+  {end: 20.66, w: [['así', 19.24], ['que', 19.80], ['trabajamos', 19.96]]},
+  {end: 22.45, w: [['a', 20.70], ['través', 20.88], ['de', 21.10], ['los', 21.26], ['estímulos.', 21.34, true]]},
+  {end: 24.52, w: [['En', 22.74], ['esta', 22.84], ['sala', 23.08], ['contamos', 23.54]]},
+  {end: 26.20, w: [['con', 24.58], ['diferentes', 24.88], ['talleres,', 25.26, true]]},
+  {end: 29.10, w: [['como', 26.26], ['de', 27.14], ['terapia', 27.62, true], ['ocupacional,', 28.08, true]]},
+  {end: 30.80, w: [['psicomotricidad,', 29.18, true]]},
+  {end: 33.40, w: [['musicoterapia,', 30.88, true]]},
+  {end: 34.74, w: [['psicopedagogía.', 33.61, true]]},
+  {end: 35.80, w: [['Por', 34.78], ['ejemplo,', 34.94], ['en', 35.22], ['este', 35.36], ['momento', 35.48]]},
+  {end: 37.16, w: [['llevan', 35.84], ['sus', 36.24], ['carpetas', 36.38, true]]},
+  {end: 38.90, w: [['cada', 37.22], ['uno', 37.94], ['de', 38.24], ['los', 38.40], ['chicos', 38.50]]},
+  {end: 42.06, w: [['y', 38.94], ['les', 39.76], ['bajamos', 40.34], ['los', 41.20], ['contenidos', 41.36, true]]},
+  {end: 44.24, w: [['de', 42.12], ['acuerdo', 42.24], ['a', 42.72], ['las', 43.22], ['posibilidades', 43.54, true]]},
+  {end: 45.25, w: [['de', 44.28], ['cada', 44.44, true], ['uno.', 44.62, true]]},
+  {end: 47.9, w: [['Siempre', 46.2], ['mirando', 47.22]]},
+  {end: 49.1, w: [['el', 47.96], ['potencial', 48.66, true]]},
+  {end: 51.25, w: [['que', 49.2], ['puedan', 50.16], ['tener.', 50.54]]},
 ];
 export type W = {w: string; s: number; e: number; k: boolean};
 export type Chunk = {words: W[]; s: number; e: number};

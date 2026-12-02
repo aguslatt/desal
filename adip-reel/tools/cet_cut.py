@@ -6,14 +6,13 @@ AUDIO_ONLY = '--audio-only' in sys.argv
 FPS = 30
 # (in, out) en segundos del original, en el orden del montaje
 SEGS = [
-    (63.22, 64.16),   # Siempre
-    (64.94, 69.50),   # mirando el potencial que puedan tener
-    (0.90, 3.88),     # (Mi) nombre es Liliana, soy la directora de acá de Equipo ADIP
+    (0.90, 3.88),     # Mi nombre es Liliana, soy la directora de acá de Equipo ADIP
     (5.63, 11.52),    # estamos trabajando acá con los más chiquitines de nuestro CET
     (80.42, 82.76),   # Acá todos los
     (84.04, 89.76),   # chiquitos que participan de esta sala tienen entre 5 y 9 añitos
     (17.46, 23.20),   # estamos en una etapa sensoriomotora, así que trabajamos a través de los estímulos
-    (39.70, 62.44),   # En esta sala contamos con diferentes talleres ... posibilidades de cada uno
+    (39.70, 64.16),   # En esta sala contamos con diferentes talleres ... posibilidades de cada uno. Siempre
+    (64.94, 69.50),   # mirando el potencial que puedan tener
 ]
 if os.path.exists(os.path.join(WORK, 'segs.json')):
     SEGS = [tuple(x) for x in json.load(open(os.path.join(WORK, 'segs.json')))]

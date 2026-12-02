@@ -6,8 +6,8 @@ import numpy as np
 
 WORK = sys.argv[1]
 SR = 48000
-TOTAL = 55.2
-BPM = 96.0
+TOTAL = 56.0
+BPM = 84.0
 BEAT = 60.0 / BPM
 BAR = BEAT * 4
 rng = np.random.default_rng(7)
@@ -119,8 +119,8 @@ CH = [
 ARP = [0, 2, 1, 3, 2, 1, 3, 2]  # eighths
 T0 = 0.0
 nbars = int(np.ceil(TOTAL / BAR))
-HOOK_BARS = 2  # sparse intro under the hook (first ~5 s)
-END_BAR = int(50.0 / BAR)  # last bars: resolve
+HOOK_BARS = 1  # sparse intro under the hook (first ~5 s)
+END_BAR = int(50.6 / BAR)  # last bars: resolve
 for b in range(nbars):
     t = T0 + b * BAR
     root, notes = CH[b % 4]
@@ -128,7 +128,7 @@ for b in range(nbars):
     if last:
         root, notes = CH[0]
     # pad
-    place(music, pad([midi(n) for n in notes], BAR + 0.6), t, 0.2)
+    place(music, pad([midi(n) for n in notes], BAR + 0.8), t, 0.27)
     # bass (enters after hook)
     if b >= HOOK_BARS and not last:
         place(music, bass(midi(root), BEAT * 1.6), t, 0.42)
@@ -148,25 +148,24 @@ for b in range(nbars):
             continue
         swing = 0.035 if k % 2 == 1 else 0
         n = notes[ARP[k]] + (12 if k in (3, 6) else 0)
-        vel = 0.2 * (1.0 if k % 4 == 0 else 0.72) * rng.uniform(0.88, 1.05)
+        vel = 0.17 * (1.0 if k % 4 == 0 else 0.7) * rng.uniform(0.88, 1.05)
         place(music, mallet(midi(n + 12), 1.2, 0.9), t + k * BEAT / 2 + swing, vel, pan=0.35 * np.sin(k * 1.7 + b))
     # little answering melody (kalimba, higher) every other bar
     if b >= HOOK_BARS and b % 2 == 1 and not last:
         mel = [notes[3] + 12, notes[2] + 12, notes[3] + 12] if b % 4 == 1 else [notes[2] + 12, notes[3] + 12, notes[1] + 24]
         for j, n in enumerate(mel):
-            place(music, mallet(midi(n + 12), 0.9, 0.5), t + BEAT * (2 + j * 0.75), 0.075, pan=-0.3)
+            place(music, mallet(midi(n + 12), 1.6, 0.35), t + BEAT * (2 + j * 0.75), 0.11, pan=-0.3)
     # light percussion
     if b >= HOOK_BARS and not last:
         full = b >= HOOK_BARS + 2 and not breather
-        place(music, kick(), t, 0.36)
-        place(music, kick(), t + BEAT * 2.5, 0.26)
+        place(music, kick(), t, 0.2)
+        place(music, kick(), t + BEAT * 2.5, 0.13)
         for k in range(8):
-            g = 0.035 if k % 2 == 0 else 0.06
+            g = 0.02 if k % 2 == 0 else 0.035
             if full or k % 2 == 1:
                 place(music, shaker(), t + k * BEAT / 2 + (0.03 if k % 2 else 0), g, pan=0.4)
         if full:
-            place(music, snap(), t + BEAT, 0.1, pan=-0.2)
-            place(music, snap(), t + BEAT * 3, 0.12, pan=-0.2)
+            pass
 # final ring: D major spread
 tend = (END_BAR + 2) * BAR
 for j, n in enumerate([62, 66, 69, 74, 78]):
