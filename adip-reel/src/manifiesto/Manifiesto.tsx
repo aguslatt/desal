@@ -4,7 +4,7 @@ import {easeOut, lerp, prog} from '../ui';
 import {FONT, K, Label, Marker, PaletteBar, Rise, Trazo, abs} from '../charla/kit';
 
 // 3 de diciembre · Día Internacional de las Personas con Discapacidad
-// Tono: declaración. Fondo negro, tipografía blanca, el color solo en la palabra.
+// Tono: declaración. Fondo blanco, tipografía negra, el color solo en la palabra.
 export const FPS = 30;
 // Factor de velocidad global: el guion está escrito en "segundos de guion" y se reproduce más rápido.
 const SPEED = 1.14;
@@ -103,7 +103,7 @@ const fontCss = [300, 400, 500, 600, 700, 800, 900]
 
 const clip = (name: string) => staticFile(`manifiesto/${name}.mp4`);
 const LEFT = 80;
-const head: React.CSSProperties = {fontSize: 112, fontWeight: 900, letterSpacing: '-0.035em', lineHeight: 1.02, color: K.white};
+const head: React.CSSProperties = {fontSize: 112, fontWeight: 900, letterSpacing: '-0.035em', lineHeight: 1.02, color: K.ink};
 const center = (top: number, extra: React.CSSProperties = {}): React.CSSProperties => ({
   ...abs(0, top, extra),
   width: 1080,
@@ -119,13 +119,13 @@ export const Manifiesto: React.FC = () => {
   const placeIdx = t >= S3 && t < S3F ? Math.min(PLACES.length - 1, Math.floor((t - S3) / PLACE)) : -1;
 
   return (
-    <AbsoluteFill style={{background: closing ? K.white : K.ink, fontFamily: FONT, overflow: 'hidden'}}>
+    <AbsoluteFill style={{background: K.white, fontFamily: FONT, overflow: 'hidden'}}>
       <style>{fontCss}</style>
 
       {/* ---------- 1 · ¿Dónde están las personas con discapacidad? ---------- */}
       {t < S2 + 0.3 && (
         <>
-          <Label t={t} t0={0.1} t1={S2 - 0.25} left={LEFT} top={600} text="3 DE DICIEMBRE" color={K.white} rule={K.yellow} size={32} />
+          <Label t={t} t0={0.1} t1={S2 - 0.25} left={LEFT} top={600} text="3 DE DICIEMBRE" color={K.ink} rule={K.yellow} size={32} />
           <div style={abs(LEFT, 710, head)}>
             <div>
               <Rise t={t} t0={0.15} t1={S2 - 0.2} dur={0.45}>
@@ -191,7 +191,7 @@ export const Manifiesto: React.FC = () => {
       {t >= S3 && t < S4 && (
         <>
           <div style={center(790, head)}>
-            <span style={{display: 'inline-block', background: K.ink, padding: '4px 22px', transform: `translateY(${(1 - prog(t, S3, 0.3)) * 30}px)`, opacity: prog(t, S3, 0.2)}}>Están en</span>
+            <span style={{display: 'inline-block', background: K.white, padding: '4px 22px', transform: `translateY(${(1 - prog(t, S3, 0.3)) * 30}px)`, opacity: prog(t, S3, 0.2)}}>Están en</span>
           </div>
           {PLACES.map((pl, i) => {
             const a = S3 + i * PLACE;
@@ -272,7 +272,7 @@ export const Manifiesto: React.FC = () => {
             const k = prog(t, a, 0.12, easeOut);
             return (
               <div key={w} style={center(930, {...head, fontSize: fit(w)})}>
-                <span style={{display: 'inline-block', background: K.white, color: K.ink, padding: '6px 24px', transform: `scale(${lerp(1.08, 1, k)})`}}>{w}</span>
+                <span style={{display: 'inline-block', background: K.ink, color: K.white, padding: '6px 24px', transform: `scale(${lerp(1.08, 1, k)})`}}>{w}</span>
               </div>
             );
           })}
@@ -313,7 +313,7 @@ export const Manifiesto: React.FC = () => {
             src={staticFile('brand/logo-color.png')}
             style={{position: 'absolute', left: (1080 - 300) / 2, top: 300, width: 300, opacity: prog(t, S7 + 0.15, 0.5), transform: `translateY(${(1 - prog(t, S7 + 0.15, 0.6)) * 30}px)`}}
           />
-          <div style={abs(LEFT, 640, {...head, color: K.ink, fontSize: 108})}>
+          <div style={abs(LEFT, 640, {...head, fontSize: 108})}>
             {['Todo lo bueno', 'empieza', 'sin barreras.'].map((w, i) => (
               <div key={w}>
                 <Rise t={t} t0={S7 + 0.45 + i * 0.16}>
@@ -345,7 +345,7 @@ export const Manifiesto: React.FC = () => {
 
       {/* logo fijo durante el desarrollo */}
       {t > 0.3 && !closing && (
-        <Img src={staticFile('brand/logo-white.png')} style={{position: 'absolute', left: (1080 - 180) / 2, top: 110, width: 180, opacity: prog(t, 0.3, 0.4)}} />
+        <Img src={staticFile(placeIdx >= 0 ? 'brand/logo-white.png' : 'brand/logo-color.png')} style={{position: 'absolute', left: (1080 - 180) / 2, top: 110, width: 180, opacity: prog(t, 0.3, 0.4)}} />
       )}
     </AbsoluteFill>
   );
