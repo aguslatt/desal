@@ -13,17 +13,17 @@ const fr = (sec: number) => Math.round((sec / SPEED) * FPS);
 // Lugares con imagen real de fondo (la imagen muestra lo que dice la palabra)
 type Place = {word: string; color: string; text?: string; clip?: string; img?: string; dy?: number};
 const PLACES: Place[] = [
-  {word: 'el aula.', color: K.green, clip: 'aula'},
-  {word: 'el juego.', color: K.yellow, clip: 'juego'},
-  {word: 'su proyecto.', color: K.orange, clip: 'collares'},
-  {word: 'el estudio.', color: K.pink, text: K.white, clip: 'cuaderno'},
-  {word: 'la cancha.', color: K.green, img: 'cancha'},
-  {word: 'la música.', color: K.violet, text: K.white, img: 'musica'},
-  {word: 'el baile.', color: K.yellow, img: 'baile'},
-  {word: 'los amigos.', color: K.orange, img: 'p1'},
+  {word: 'aprenden.', color: K.green, clip: 'aula'},
+  {word: 'juegan.', color: K.yellow, clip: 'juego'},
+  {word: 'crean.', color: K.orange, clip: 'collares'},
+  {word: 'estudian.', color: K.pink, text: K.white, clip: 'cuaderno'},
+  {word: 'entrenan.', color: K.green, img: 'cancha'},
+  {word: 'hacen música.', color: K.violet, text: K.white, img: 'musica'},
+  {word: 'bailan.', color: K.yellow, img: 'baile'},
+  {word: 'se ríen.', color: K.orange, img: 'p1'},
 ];
 // Ráfaga: solo cambia la palabra
-const WORDS = ['la calle.', 'el colectivo.', 'la escuela.', 'la facultad.', 'el trabajo.', 'la plaza.', 'el club.', 'el recital.', 'el cine.', 'el cumple.', 'tu barrio.', 'tu familia.'];
+const WORDS = ['trabajan.', 'viajan.', 'eligen.', 'opinan.', 'festejan.', 'se equivocan.', 'extrañan.', 'abrazan.', 'se enamoran.', 'sueñan.'];
 const CYCLE: [string, string][] = [
   [K.green, K.ink],
   [K.orange, K.ink],
@@ -50,12 +50,12 @@ const FL: number[] = [];
   let a = S3F;
   WORDS.forEach((_, i) => {
     FL.push(a);
-    a += lerp(0.38, 0.2, i / (WORDS.length - 1));
+    a += lerp(0.5, 0.34, i / (WORDS.length - 1));
   });
   FL.push(a);
 }
 const S3E = FL[FL.length - 1]; // "todos lados."
-const SQ = S3E + 1.6; // 1 de cada 6
+const SQ = S3E + 2.2; // 1 de cada 6
 const S4 = SQ + 3.6; // "5 cosas para saber"
 const S5 = S4 + 1.9; // puntos
 const PT = 4.2;
@@ -132,7 +132,7 @@ export const Manifiesto: React.FC = () => {
       {t >= S3 && t < SQ && (
         <>
           <div style={center(790, head)}>
-            <span style={{display: 'inline-block', background: K.white, padding: '4px 22px', transform: `translateY(${(1 - prog(t, S3, 0.3)) * 30}px)`, opacity: prog(t, S3, 0.2)}}>Están en</span>
+            <span style={{display: 'inline-block', background: K.white, padding: '4px 22px', transform: `translateY(${(1 - prog(t, S3, 0.3)) * 30}px)`, opacity: prog(t, S3, 0.2)}}>{t >= S3E ? 'Personas' : 'Personas que'}</span>
           </div>
           {PLACES.map((pl, i) => {
             const a = S3 + i * PLACE;
@@ -159,7 +159,7 @@ export const Manifiesto: React.FC = () => {
           {t >= S3E && (
             <div style={center(930, {...head, fontSize: 128})}>
               <Rise t={t} t0={S3E} dur={0.3}>
-                todos lados.
+                <span style={{display: 'inline-block', background: K.pink, color: K.white, padding: '4px 26px'}}>como vos.</span>
               </Rise>
             </div>
           )}
