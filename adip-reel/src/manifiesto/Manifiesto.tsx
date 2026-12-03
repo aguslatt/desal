@@ -38,6 +38,13 @@ const POINTS: Point[] = [
   {myth: ['“No puede.”'], lines: ['Las barreras', 'están afuera.'], sub: 'En el entorno, no en la persona.', color: K.orange, text: K.ink, fix: 'PENSÁ', img: 'b2'},
   {myth: ['“Incluir es', 'un favor.”'], lines: ['Incluir es', 'un derecho.'], color: K.pink, text: K.white, fix: 'PENSÁ', img: 'b3'},
 ];
+const SURP: {word: string; img: string; color: string; text?: string}[] = [
+  {word: 'que aprenda.', img: 'n6', color: K.green},
+  {word: 'que juegue.', img: 'n7', color: K.yellow},
+  {word: 'que baile.', img: 'b3', color: K.orange},
+  {word: 'que haga música.', img: 'p2', color: K.violet, text: K.white},
+  {word: 'que sea feliz.', img: 'n95', color: K.pink, text: K.white},
+];
 const MONT = ['a1', 'n153', 'a2', 'n8'];
 const OPTS = ['1 de cada 100', '1 de cada 20', '1 de cada 6'];
 
@@ -57,9 +64,9 @@ const FL: number[] = [];
 const S3E = FL[FL.length - 1]; // "todos lados."
 const SQ = S3E + 2.8; // 1 de cada 6
 const S4 = SQ + 3.6; // "5 cosas para saber"
-const S5 = S4 + 1.9; // puntos
-const PT = 4.2;
-const SM = S5 + POINTS.length * PT; // montaje: acompañar con amor
+const SU = 1.3;
+const SB2 = S4 + SURP.length * SU; // "no le falta capacidad. Nos sobran barreras."
+const SM = SB2 + 4.6; // montaje: acompañar con amor
 const MT = 1.3;
 const S7 = SM + MONT.length * MT; // cierre
 export const TOTAL = (S7 + 4.4) / SPEED;
@@ -67,9 +74,8 @@ export const TOTAL = (S7 + 4.4) / SPEED;
 // barrido de color entre escenas
 const WIPES: [number, string][] = [
   [SQ, K.pink],
-  [S4, K.orange],
-  [S5, K.violet],
-  ...POINTS.slice(1).map((_, i): [number, string] => [S5 + (i + 1) * PT, K.white]),
+  [S4, K.violet],
+  [SB2, K.yellow],
   [SM, K.pink],
   [S7, K.white],
 ];
@@ -98,8 +104,7 @@ export const Manifiesto: React.FC = () => {
   const f = useCurrentFrame();
   const t = (f / FPS) * SPEED;
   const closing = t >= S7;
-  const ptT = t >= S5 && t < SM ? (t - S5) % PT : -1;
-  const flooded = ptT >= 1.55;
+  const flooded = t >= S4 && t < SB2;
   const sq = t >= SQ && t < S4;
   const cv = t >= S3E && t < SQ;
   const mont = t >= SM && t < S7;
@@ -203,96 +208,64 @@ export const Manifiesto: React.FC = () => {
         </>
       )}
 
-      {/* ---------- 4 · 5 cosas para saber ---------- */}
-      {t >= S4 && t < S5 && (
+      {/* ---------- 4 · Si todavía nos sorprende... ---------- */}
+      {flooded && (
         <>
-          <div style={abs(560, 300, {fontSize: 1000, fontWeight: 900, lineHeight: 1, color: K.yellow, letterSpacing: '-0.05em', transformOrigin: '50% 60%', transform: `scale(${lerp(2, 1, prog(t, S4 + 0.05, 0.35, easeOut))})`})}>3</div>
-          <div style={abs(LEFT, 800, {...head, fontSize: 128})}>
-            {['Hoy,', '3 cosas', 'para saber.'].map((w, i) => (
-              <div key={w}>
-                <Rise t={t} t0={S4 + 0.15 + i * 0.12} dur={0.35}>
-                  {w}
-                </Rise>
+          {SURP.map((p, i) => {
+            const a = S4 + i * SU;
+            if (t < a || t >= a + SU) return null;
+            return (
+              <AbsoluteFill key={p.img} style={{transform: `scale(${lerp(1.1, 1.02, prog(t, a, SU, (x) => x))})`}}>
+                <Img src={staticFile(`manifiesto/${p.img}.jpg`)} style={{width: 1080, height: 1920, objectFit: 'cover'}} />
+              </AbsoluteFill>
+            );
+          })}
+          <AbsoluteFill style={{background: 'rgba(0,0,0,0.3)'}} />
+          {['Si todavía', 'nos sorprende'].map((w, i) => {
+            const k = prog(t, S4 + 0.1 + i * 0.15, 0.3, easeOut);
+            return (
+              <div key={w} style={center(1090 + i * 136, {...head, fontSize: 100})}>
+                <span style={{display: 'inline-block', background: K.white, padding: '4px 22px', opacity: k, transform: `translateY(${(1 - k) * 28}px)`}}>{w}</span>
               </div>
-            ))}
-          </div>
+            );
+          })}
+          {SURP.map((p, i) => {
+            const a = S4 + i * SU;
+            if (t < a || t >= a + SU) return null;
+            const k = prog(t, a + (i === 0 ? 0.4 : 0), 0.2, easeOut);
+            return (
+              <div key={p.word} style={center(1362, {...head, fontSize: 100})}>
+                <span style={{display: 'inline-block', background: p.color, color: p.text ?? K.ink, padding: '4px 22px', opacity: k, transform: `translateY(${(1 - k) * 28}px)`}}>{p.word}</span>
+              </div>
+            );
+          })}
         </>
       )}
 
-      {/* ---------- 5 · puntos: en vez de -> lo correcto ---------- */}
-      {t >= S5 && t < SM && (
-        <>
-          {POINTS.map((p, i) => {
-            const a = S5 + i * PT;
-            if (t < a || t >= a + PT) return null;
-            const flood = prog(t, a + 1.5, 0.45, easeOut);
-            const on = flood > 0;
-            const tag: React.CSSProperties = {fontSize: 40, fontWeight: 800, letterSpacing: '0.14em', padding: '10px 22px 10px 26px'};
-            return (
-              <React.Fragment key={i}>
-                <div style={abs(LEFT, 880, {...tag, background: K.ink, color: K.white, opacity: prog(t, a + 0.15, 0.25)})}>EN VEZ DE</div>
-                <div style={abs(LEFT, 990, {...head, fontSize: 90})}>
-                  {p.myth.map((w, j) => (
-                    <div key={w}>
-                      <Rise t={t} t0={a + 0.25 + j * 0.1} dur={0.3}>
-                        {w}
-                      </Rise>
-                    </div>
-                  ))}
-                </div>
-                {/* inundación de color desde el número */}
-                <AbsoluteFill style={{clipPath: `circle(${flood * 2300}px at ${LEFT + 150}px 600px)`}}>
-                  <Img src={staticFile(`manifiesto/${p.img}.jpg`)} style={{width: 1080, height: 1920, objectFit: 'cover', filter: 'grayscale(1)', transform: `scale(${lerp(1.1, 1.02, prog(t, a + 1.5, PT - 1.5, (x) => x))})`}} />
-                  <AbsoluteFill style={{background: p.color, opacity: 0.84}} />
-                </AbsoluteFill>
-                {on && (
-                  <>
-                    <div style={abs(LEFT, 880, {...tag, background: K.white, color: K.ink, opacity: prog(t, a + 1.65, 0.25)})}>{p.fix}</div>
-                    <div style={abs(LEFT, 990, {...head, fontSize: 112, color: p.text})}>
-                      {p.lines.map((w, j) => (
-                        <div key={w}>
-                          <Rise t={t} t0={a + 1.7 + j * 0.1} dur={0.3}>
-                            {w}
-                          </Rise>
-                        </div>
-                      ))}
-                      {p.sub && (
-                        <div style={{marginTop: 36, fontSize: 52, fontWeight: 700, letterSpacing: '-0.01em'}}>
-                          <Rise t={t} t0={a + 2.2} dur={0.3}>
-                            {p.sub}
-                          </Rise>
-                        </div>
-                      )}
-                    </div>
-                  </>
-                )}
-                <div
-                  style={abs(LEFT - 14, 330, {
-                    fontSize: 540,
-                    fontWeight: 900,
-                    lineHeight: 1,
-                    letterSpacing: '-0.05em',
-                    color: on ? K.white : p.color,
-                    transformOrigin: '20% 60%',
-                    transform: `scale(${lerp(1.8, 1, prog(t, a + 0.05, 0.3, easeOut)) * (1 + 0.1 * Math.sin(flood * Math.PI))})`,
-                    opacity: prog(t, a + 0.05, 0.12),
-                  })}
-                >
-                  {i + 1}
-                </div>
-              </React.Fragment>
-            );
-          })}
-          {POINTS.map((p, i) => {
-            const a = S5 + i * PT;
-            const k = t < a ? 0 : Math.min(1, (t - a) / PT);
-            return (
-              <div key={i} style={abs(LEFT + i * 313, 1560, {width: 294, height: 14, background: 'rgba(0,0,0,0.16)'})}>
-                <div style={{width: `${k * 100}%`, height: 14, background: K.ink}} />
-              </div>
-            );
-          })}
-        </>
+      {/* ---------- 5 · No le falta capacidad. Nos sobran barreras. ---------- */}
+      {t >= SB2 && t < SM && (
+        <div style={abs(LEFT, 660, {...head, fontSize: 128})}>
+          <div>
+            <Rise t={t} t0={SB2 + 0.2} dur={0.4}>
+              no le falta
+            </Rise>
+          </div>
+          <div>
+            <Rise t={t} t0={SB2 + 0.35} dur={0.4}>
+              capacidad.
+            </Rise>
+          </div>
+          <div style={{marginTop: 60}}>
+            <Rise t={t} t0={SB2 + 1.7} dur={0.4}>
+              Nos sobran
+            </Rise>
+          </div>
+          <div style={{marginLeft: -20, marginTop: 6}}>
+            <Marker t={t} t0={SB2 + 1.95} t1={SM + 1} color={K.yellow}>
+              barreras.
+            </Marker>
+          </div>
+        </div>
       )}
 
       {/* ---------- 6 · montaje: acompañar con amor ---------- */}
