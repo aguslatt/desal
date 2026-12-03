@@ -69,3 +69,85 @@ export const PortadaCultura: React.FC = () => (
     ]}
   />
 );
+
+// ---------- Alternativas de estilo ----------
+const big: React.CSSProperties = {fontWeight: 900, letterSpacing: '-0.035em', lineHeight: 1.03};
+const Shell: React.FC<{bg: string; children: React.ReactNode}> = ({bg, children}) => (
+  <AbsoluteFill style={{background: bg, fontFamily: FONT, overflow: 'hidden'}}>
+    <style>{fontCss}</style>
+    {children}
+  </AbsoluteFill>
+);
+
+// A · tipográfica sobre blanco
+const Tipo: React.FC<{tag?: string; lines: string[]; hi: string; foot?: string[]; size: number}> = ({tag, lines, hi, foot, size}) => (
+  <Shell bg={K.white}>
+    <div style={abs(0, 0, {width: 1080, height: 36, background: `linear-gradient(90deg, ${K.violet} 0 16.6%, ${K.pink} 16.6% 33.3%, ${K.orange} 33.3% 50%, ${K.yellow} 50% 66.6%, ${K.green} 66.6% 83.3%, ${K.ink} 83.3% 100%)`})} />
+    <Img src={staticFile('brand/logo-color.png')} style={{position: 'absolute', left: 100, top: 470, width: 260}} />
+    <div style={abs(100, 720, {...big, fontSize: size, color: K.ink})}>
+      {tag && <div style={{fontSize: 40, fontWeight: 800, letterSpacing: '0.14em', marginBottom: 28}}>{tag}</div>}
+      {lines.map((l) => (
+        <div key={l}>{l}</div>
+      ))}
+      <div style={{marginLeft: -20, marginTop: 8}}>
+        <span style={{display: 'inline-block', background: K.yellow, padding: '2px 20px'}}>{hi}</span>
+      </div>
+      {foot && (
+        <div style={{marginTop: 44, fontSize: 40, fontWeight: 600, letterSpacing: 0, lineHeight: 1.3}}>
+          {foot.map((f) => (
+            <div key={f}>{f}</div>
+          ))}
+        </div>
+      )}
+    </div>
+  </Shell>
+);
+
+// B · color pleno
+const Pleno: React.FC<{bg: string; tag?: string; lines: string[]; foot?: string[]; size: number}> = ({bg, tag, lines, foot, size}) => (
+  <Shell bg={bg}>
+    <Img src={staticFile('brand/logo-white.png')} style={{position: 'absolute', left: (1080 - 240) / 2, top: 470, width: 240}} />
+    <div style={abs(0, 740, {...big, width: 1080, textAlign: 'center', fontSize: size, color: K.white})}>
+      {tag && (
+        <div style={{marginBottom: 34}}>
+          <span style={{display: 'inline-block', background: K.white, color: K.ink, fontSize: 40, fontWeight: 800, letterSpacing: '0.14em', padding: '10px 24px 10px 28px'}}>{tag}</span>
+        </div>
+      )}
+      {lines.map((l) => (
+        <div key={l}>{l}</div>
+      ))}
+      {foot && (
+        <div style={{marginTop: 48, fontSize: 40, fontWeight: 600, letterSpacing: 0, lineHeight: 1.3}}>
+          {foot.map((f) => (
+            <div key={f}>{f}</div>
+          ))}
+        </div>
+      )}
+    </div>
+  </Shell>
+);
+
+// C · foto limpia arriba, texto en franja blanca
+const Franja: React.FC<{img: string; tag?: string; lines: string[]; hi: string; hiBg: string; hiFg: string; size: number; pos?: string}> = ({img, tag, lines, hi, hiBg, hiFg, size, pos = '50% 30%'}) => (
+  <Shell bg={K.white}>
+    <Img src={staticFile(`manifiesto/${img}.jpg`)} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1060, objectFit: 'cover', objectPosition: pos}} />
+    <div style={abs(80, 1100, {...big, fontSize: size, color: K.ink})}>
+      {tag && <div style={{fontSize: 36, fontWeight: 800, letterSpacing: '0.14em', marginBottom: 18}}>{tag}</div>}
+      {lines.map((l) => (
+        <div key={l}>{l}</div>
+      ))}
+      <div style={{marginLeft: -18, marginTop: 8}}>
+        <span style={{display: 'inline-block', background: hiBg, color: hiFg, padding: '2px 18px'}}>{hi}</span>
+      </div>
+    </div>
+    <Img src={staticFile('brand/logo-color.png')} style={{position: 'absolute', right: 80, top: 1105, width: 170}} />
+  </Shell>
+);
+
+const DIA_FOOT = ['Día Internacional de las', 'Personas con Discapacidad'];
+export const PortadaDiaA: React.FC = () => <Tipo tag="3 DE DICIEMBRE" lines={['Personas']} hi="como vos." foot={DIA_FOOT} size={150} />;
+export const PortadaDiaB: React.FC = () => <Pleno bg={K.violet} tag="3 DE DICIEMBRE" lines={['Personas', 'como vos.']} foot={DIA_FOOT} size={150} />;
+export const PortadaDiaC: React.FC = () => <Franja img="baile" tag="3 DE DICIEMBRE" lines={['Personas']} hi="como vos." hiBg={K.pink} hiFg={K.white} size={120} pos="50% 20%" />;
+export const PortadaCulturaA: React.FC = () => <Tipo lines={['Acompañar', 'con amor hace']} hi="la diferencia." size={112} />;
+export const PortadaCulturaB: React.FC = () => <Pleno bg={K.pink} lines={['Acompañar', 'con amor hace', 'la diferencia.']} size={112} />;
+export const PortadaCulturaC: React.FC = () => <Franja img="n153" lines={['Acompañar', 'con amor hace']} hi="la diferencia." hiBg={K.yellow} hiFg={K.ink} size={84} pos="50% 30%" />;
