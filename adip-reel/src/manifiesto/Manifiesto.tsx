@@ -38,7 +38,7 @@ const POINTS: Point[] = [
   {myth: ['“No puede.”'], lines: ['Las barreras', 'están afuera.'], sub: 'En el entorno, no en la persona.', color: K.orange, text: K.ink, fix: 'PENSÁ', img: 'b2'},
   {myth: ['“Incluir es', 'un favor.”'], lines: ['Incluir es', 'un derecho.'], color: K.pink, text: K.white, fix: 'PENSÁ', img: 'b3'},
 ];
-const MONT = ['a1', 'a2', 'a3', 'a4'];
+const MONT = ['a1', 'n153', 'a2', 'n8'];
 const OPTS = ['1 de cada 100', '1 de cada 20', '1 de cada 6'];
 
 // ---- timeline (segundos de guion) ----
@@ -55,7 +55,7 @@ const FL: number[] = [];
   FL.push(a);
 }
 const S3E = FL[FL.length - 1]; // "todos lados."
-const SQ = S3E + 2.2; // 1 de cada 6
+const SQ = S3E + 2.8; // 1 de cada 6
 const S4 = SQ + 3.6; // "5 cosas para saber"
 const S5 = S4 + 1.9; // puntos
 const PT = 4.2;
@@ -101,6 +101,7 @@ export const Manifiesto: React.FC = () => {
   const ptT = t >= S5 && t < SM ? (t - S5) % PT : -1;
   const flooded = ptT >= 1.55;
   const sq = t >= SQ && t < S4;
+  const cv = t >= S3E && t < SQ;
   const mont = t >= SM && t < S7;
   const placeIdx = t >= S3 && t < S3F ? Math.min(PLACES.length - 1, Math.floor((t - S3) / PLACE)) : -1;
 
@@ -127,6 +128,14 @@ export const Manifiesto: React.FC = () => {
             );
           })}
           <AbsoluteFill style={{background: 'rgba(0,0,0,0.24)'}} />
+        </>
+      )}
+      {cv && (
+        <>
+          <AbsoluteFill style={{transform: `scale(${lerp(1.02, 1.14, prog(t, S3E, 2.8, (x) => x))})`}}>
+            <Img src={staticFile('manifiesto/n5.jpg')} style={{width: 1080, height: 1920, objectFit: 'cover'}} />
+          </AbsoluteFill>
+          <AbsoluteFill style={{background: 'rgba(0,0,0,0.18)'}} />
         </>
       )}
       {t >= S3 && t < SQ && (
@@ -170,7 +179,7 @@ export const Manifiesto: React.FC = () => {
       {sq && (
         <>
           <AbsoluteFill style={{transform: `scale(${lerp(1.12, 1.02, prog(t, SQ, 3.6, (x) => x))})`}}>
-            <Img src={staticFile('manifiesto/a4.jpg')} style={{width: 1080, height: 1920, objectFit: 'cover'}} />
+            <Img src={staticFile('manifiesto/n144.jpg')} style={{width: 1080, height: 1920, objectFit: 'cover'}} />
           </AbsoluteFill>
           <AbsoluteFill style={{background: 'rgba(0,0,0,0.5)'}} />
           <div style={abs(LEFT, 700, {...head, color: K.white, fontSize: 154})}>
@@ -354,7 +363,7 @@ export const Manifiesto: React.FC = () => {
 
       {/* logo fijo durante el desarrollo */}
       {!closing && (
-        <Img src={staticFile(placeIdx >= 0 || flooded || mont || sq ? 'brand/logo-white.png' : 'brand/logo-color.png')} style={{position: 'absolute', left: (1080 - 180) / 2, top: 110, width: 180, opacity: prog(t, 0.1, 0.3)}} />
+        <Img src={staticFile(placeIdx >= 0 || flooded || mont || sq || cv ? 'brand/logo-white.png' : 'brand/logo-color.png')} style={{position: 'absolute', left: (1080 - 180) / 2, top: 110, width: 180, opacity: prog(t, 0.1, 0.3)}} />
       )}
 
       {/* barridos de color entre escenas */}
