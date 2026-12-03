@@ -40,27 +40,24 @@ ${deco(dot(1040, 720, 100, C.violeta) + dot(60, 1010, 54, C.naranja) + dot(1000,
 <div class="glo l" style="left:60px;top:1350px;width:800px;background:${C.verde};transform:rotate(-2deg)">
   <div class="k">O mandanos un mail</div><div class="v" style="font-size:54px;letter-spacing:-.01em">info@equipoadip.com.ar</div></div>`);
 
-const sede = (x, y, align, st, n, l) => `<div class="sede" style="top:${y}px;${align === 'r' ? `right:${1080 - x}px;text-align:right` : `left:${x}px`}"><div class="st">${st}</div><div class="n">${n}</div><div class="l">${l}</div></div>`;
+const glo = (side, left, top, w, bg, fg, rot, k, v, size, sub) => `<div class="glo ${side}" style="left:${left}px;top:${top}px;width:${w}px;background:${bg};color:${fg};transform:rotate(${rot}deg)">
+  <div class="k">${k}</div><div class="v" style="font-size:${size}px">${v}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>`;
+
 const sedes = doc(`
-${deco(dot(190, 800, 190, C.gris) + dot(890, 1120, 190, C.tFucsia) + dot(190, 1440, 190, C.tNaranja)
-  + pin(190, 900, 'url(#adip)') + pin(890, 1220, C.verde, C.fucsia) + pin(190, 1540, C.naranja, C.amarillo))}
+${deco(dot(1040, 720, 100, C.amarillo) + dot(60, 1010, 54, C.fucsia) + dot(1010, 1440, 70, C.tAmarillo) + dot(150, 1700, 150, C.tFucsia) + dot(900, 1760, 90, C.tNaranja))}
 <img class="logo" src="${LOGO}">
 <div class="wrap" style="top:430px"><div class="tit" style="font-size:104px"><span>Dónde</span> estamos.</div></div>
-${sede(410, 640, 'l', 'Av. Córdoba', '950', 'Admisiones y administración')}
-${sede(670, 960, 'r', 'Paraguay', '930', 'Inclusión escolar y rehabilitación')}
-${sede(410, 1280, 'l', 'Niceto Vega', '5140', 'CET y Programa Sociolaboral<br>Palermo')}`);
+${glo('l', 60, 650, 880, C.violeta, '#fff', -3, 'Admisiones y administración', 'Av. Córdoba 950', 78)}
+${glo('r', 150, 950, 870, C.verde, '#000', 2.5, 'Inclusión escolar y rehabilitación', 'Paraguay 930', 86)}
+${glo('l', 60, 1260, 900, C.naranja, '#000', -2, 'CET y Programa Sociolaboral', 'Niceto Vega 5140', 76, 'Palermo')}`);
 
 const sumas = doc(`
-${deco(dot(110, 1560, 170, C.violeta) + dot(390, 1700, 210, C.verde) + dot(660, 1520, 150, C.amarillo) + dot(930, 1650, 200, C.fucsia) + dot(700, 1840, 180, C.naranja)
-  + dot(150, 1880, 200, C.fucsia) + dot(960, 1330, 70, C.naranja) + dot(300, 1380, 46, C.amarillo) + dot(990, 560, 90, C.verde))}
+${deco(dot(1040, 720, 100, C.verde) + dot(60, 1040, 54, C.amarillo) + dot(1010, 1440, 70, C.tFucsia) + dot(150, 1700, 150, C.tNaranja) + dot(900, 1760, 90, C.tAmarillo))}
 <img class="logo" src="${LOGO}">
-<div class="wrap" style="top:440px"><div class="tit" style="text-align:left;font-size:176px"><span>¿Te</span><br>sumás?</div><div style="margin-top:10px">${trazo(C.fucsia, 440)}</div></div>
-<div class="wrap" style="top:960px">
-  <div style="font-weight:500;font-size:40px">Cargá tu CV en</div>
-  <div style="font-weight:900;font-size:50px;letter-spacing:-.02em;margin-top:6px">equipoadip.com.ar/carga-tu-cv</div>
-  <div style="font-weight:500;font-size:40px;margin-top:44px">o escribinos a</div>
-  <div style="font-weight:900;font-size:56px;letter-spacing:-.02em;margin-top:6px">cv@equipoadip.com.ar</div>
-</div>`);
+<div class="wrap" style="top:430px"><div class="tit"><span>¿Te</span> sumás?</div></div>
+${glo('l', 60, 650, 860, C.violeta, '#fff', -3, 'Cargá tu CV en', 'equipoadip.com.ar<br>/carga-tu-cv', 72)}
+${glo('r', 170, 1010, 850, C.naranja, '#000', 2.5, 'O escribinos a', 'cv@equipoadip.com.ar', 58)}
+${glo('l', 60, 1290, 800, C.fucsia, '#fff', -2, 'Trabajamos en', 'CABA y GBA', 96, 'Domicilio, escuela, consultorio y CET')}`);
 
 const sets = { 'equipoadip': { 'contacto-01': hablemos, 'contacto-02': sedes }, 'equipoadiprrhh': { 'contacto-01': sumas } };
 (async () => {
