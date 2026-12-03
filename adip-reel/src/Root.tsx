@@ -5,10 +5,12 @@ import {FPS, TOTAL} from './data';
 import {Charla} from './charla/Charla';
 import {FPS as CFPS, TOTAL as CTOTAL} from './charla/data';
 import {Manifiesto, FPS as MFPS, TOTAL as MTOTAL} from './manifiesto/Manifiesto';
+import {Emocion, FPS as EFPS, TOTAL as ETOTAL} from './manifiesto/Emocion';
 
 export const Root: React.FC = () => (
   <>
     <Composition id="Manifiesto" component={Manifiesto} durationInFrames={Math.round(MTOTAL * MFPS)} fps={MFPS} width={1080} height={1920} />
+      <Composition id="Emocion" component={Emocion} durationInFrames={Math.round(ETOTAL * EFPS)} fps={EFPS} width={1080} height={1920} />
     <Composition id="Charla" component={Charla} durationInFrames={Math.round(CTOTAL * CFPS)} fps={CFPS} width={1080} height={1920} />
     <Composition id="Reel" component={Reel} durationInFrames={Math.round(TOTAL * FPS)} fps={FPS} width={1080} height={1920} />
   </>
