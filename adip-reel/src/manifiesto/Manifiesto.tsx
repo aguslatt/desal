@@ -39,13 +39,13 @@ const POINTS: Point[] = [
   {myth: ['“Incluir es', 'un favor.”'], lines: ['Incluir es', 'un derecho.'], color: K.pink, text: K.white, fix: 'PENSÁ', img: 'b3'},
 ];
 const SURP: {word: string; img: string; color: string; text?: string}[] = [
-  {word: 'que aprenda.', img: 'n6', color: K.green},
-  {word: 'que juegue.', img: 'n7', color: K.yellow},
-  {word: 'que baile.', img: 'b3', color: K.orange},
-  {word: 'que haga música.', img: 'p2', color: K.violet, text: K.white},
-  {word: 'que sea feliz.', img: 'n95', color: K.pink, text: K.white},
+  {word: 'que las inviten.', img: 'b3', color: K.green},
+  {word: 'que las escuchen.', img: 'n6', color: K.yellow},
+  {word: 'que las esperen.', img: 'n7', color: K.orange},
+  {word: 'que crean en ellas.', img: 'n95', color: K.violet, text: K.white},
+  {word: 'que las abracen.', img: 'n8', color: K.pink, text: K.white},
 ];
-const MONT = ['a1', 'n153', 'a2', 'n8'];
+const MONT = ['a1', 'n153', 'a2', 'a3'];
 const OPTS = ['1 de cada 100', '1 de cada 20', '1 de cada 6'];
 
 // ---- timeline (segundos de guion) ----
@@ -64,9 +64,9 @@ const FL: number[] = [];
 const S3E = FL[FL.length - 1]; // "todos lados."
 const SQ = S3E + 2.8; // 1 de cada 6
 const S4 = SQ + 3.6; // "5 cosas para saber"
-const SU = 1.3;
+const SU = 1.5;
 const SB2 = S4 + SURP.length * SU; // "no le falta capacidad. Nos sobran barreras."
-const SM = SB2 + 4.6; // montaje: acompañar con amor
+const SM = SB2 + 4.4; // montaje: acompañar con amor
 const MT = 1.3;
 const S7 = SM + MONT.length * MT; // cierre
 export const TOTAL = (S7 + 4.4) / SPEED;
@@ -221,7 +221,7 @@ export const Manifiesto: React.FC = () => {
             );
           })}
           <AbsoluteFill style={{background: 'rgba(0,0,0,0.3)'}} />
-          {['Si todavía', 'nos sorprende'].map((w, i) => {
+          {['Quieren lo mismo', 'que vos:'].map((w, i) => {
             const k = prog(t, S4 + 0.1 + i * 0.15, 0.3, easeOut);
             return (
               <div key={w} style={center(1090 + i * 136, {...head, fontSize: 100})}>
@@ -242,27 +242,22 @@ export const Manifiesto: React.FC = () => {
         </>
       )}
 
-      {/* ---------- 5 · No le falta capacidad. Nos sobran barreras. ---------- */}
+      {/* ---------- 5 · Cuando alguien cree en vos, todo cambia. ---------- */}
       {t >= SB2 && t < SM && (
-        <div style={abs(LEFT, 660, {...head, fontSize: 128})}>
+        <div style={abs(LEFT, 700, {...head, fontSize: 120})}>
           <div>
-            <Rise t={t} t0={SB2 + 0.2} dur={0.4}>
-              no le falta
+            <Rise t={t} t0={SB2 + 0.25} dur={0.45}>
+              Cuando alguien
             </Rise>
           </div>
           <div>
-            <Rise t={t} t0={SB2 + 0.35} dur={0.4}>
-              capacidad.
+            <Rise t={t} t0={SB2 + 0.45} dur={0.45}>
+              cree en vos,
             </Rise>
           </div>
-          <div style={{marginTop: 60}}>
-            <Rise t={t} t0={SB2 + 1.7} dur={0.4}>
-              Nos sobran
-            </Rise>
-          </div>
-          <div style={{marginLeft: -20, marginTop: 6}}>
-            <Marker t={t} t0={SB2 + 1.95} t1={SM + 1} color={K.yellow}>
-              barreras.
+          <div style={{marginLeft: -20, marginTop: 50}}>
+            <Marker t={t} t0={SB2 + 1.7} t1={SM + 1} color={K.yellow}>
+              todo cambia.
             </Marker>
           </div>
         </div>
