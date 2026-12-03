@@ -90,7 +90,9 @@ const fontCss = [300, 400, 500, 600, 700, 800, 900]
   .join('\n');
 
 const clip = (name: string) => staticFile(`manifiesto/${name}.mp4`);
-const LEFT = 80;
+// Zonas seguras de Reels: margen lateral 100 px (derecha libre para los botones),
+// nada de texto por encima de ~220 px ni por debajo de ~1500 px.
+const LEFT = 100;
 const head: React.CSSProperties = {fontSize: 112, fontWeight: 900, letterSpacing: '-0.035em', lineHeight: 1.02, color: K.ink};
 const center = (top: number, extra: React.CSSProperties = {}): React.CSSProperties => ({
   ...abs(0, top, extra),
@@ -99,6 +101,8 @@ const center = (top: number, extra: React.CSSProperties = {}): React.CSSProperti
 });
 // tamaño que entra en el ancho seguro según el largo de la frase
 const fit = (w: string, max = 112) => Math.min(max, Math.floor(1500 / w.length));
+// texto centrado en bloque: ancho máximo ~840 px
+const fitC = (w: string, max = 100) => Math.min(max, Math.floor(1372 / w.length));
 
 export const Manifiesto: React.FC = () => {
   const f = useCurrentFrame();
@@ -145,7 +149,7 @@ export const Manifiesto: React.FC = () => {
       )}
       {t >= S3 && t < SQ && (
         <>
-          <div style={center(790, head)}>
+          <div style={center(800, {...head, fontSize: 100})}>
             <span style={{display: 'inline-block', background: K.white, padding: '4px 22px', transform: `translateY(${(1 - prog(t, S3, 0.3)) * 30}px)`, opacity: prog(t, S3, 0.2)}}>{t >= S3E ? 'Personas' : 'Personas que'}</span>
           </div>
           {PLACES.map((pl, i) => {
@@ -153,7 +157,7 @@ export const Manifiesto: React.FC = () => {
             if (t < a || t >= a + PLACE) return null;
             const k = prog(t, a, 0.2, easeOut);
             return (
-              <div key={pl.word} style={center(930, head)}>
+              <div key={pl.word} style={center(930, {...head, fontSize: fitC(pl.word)})}>
                 <span style={{display: 'inline-block', background: pl.color, color: pl.text ?? K.ink, padding: '4px 22px', transform: `translateY(${(1 - k) * 28}px)`}}>
                   {pl.word}
                 </span>
@@ -165,13 +169,13 @@ export const Manifiesto: React.FC = () => {
             const [bg, fg] = CYCLE[i % CYCLE.length];
             const k = prog(t, FL[i], 0.1, easeOut);
             return (
-              <div key={w} style={center(930, head)}>
+              <div key={w} style={center(930, {...head, fontSize: fitC(w)})}>
                 <span style={{display: 'inline-block', background: bg, color: fg, padding: '4px 22px', transform: `translateY(${(1 - k) * 18}px)`}}>{w}</span>
               </div>
             );
           })}
           {t >= S3E && (
-            <div style={center(930, {...head, fontSize: 128})}>
+            <div style={center(930, {...head, fontSize: 112})}>
               <Rise t={t} t0={S3E} dur={0.3}>
                 <span style={{display: 'inline-block', background: K.pink, color: K.white, padding: '4px 26px'}}>como vos.</span>
               </Rise>
@@ -187,12 +191,12 @@ export const Manifiesto: React.FC = () => {
             <Img src={staticFile('manifiesto/n144.jpg')} style={{width: 1080, height: 1920, objectFit: 'cover'}} />
           </AbsoluteFill>
           <AbsoluteFill style={{background: 'rgba(0,0,0,0.5)'}} />
-          <div style={abs(LEFT, 700, {...head, color: K.white, fontSize: 154})}>
+          <div style={abs(LEFT, 700, {...head, color: K.white, fontSize: 128})}>
             <Rise t={t} t0={SQ + 0.2} dur={0.35}>
               1 de cada 6
             </Rise>
           </div>
-          <div style={abs(LEFT, 900, {...head, color: K.white, fontSize: 98})}>
+          <div style={abs(LEFT, 870, {...head, color: K.white, fontSize: 84})}>
             <div>
               <Rise t={t} t0={SQ + 0.5} dur={0.35}>
                 personas tiene
@@ -204,7 +208,7 @@ export const Manifiesto: React.FC = () => {
               </Marker>
             </div>
           </div>
-          <div style={abs(LEFT, 1180, {fontSize: 34, fontWeight: 600, color: K.white, opacity: prog(t, SQ + 1.1, 0.3)})}>Fuente: Organización Mundial de la Salud</div>
+          <div style={abs(LEFT, 1110, {fontSize: 34, fontWeight: 600, color: K.white, opacity: prog(t, SQ + 1.1, 0.3)})}>Fuente: Organización Mundial de la Salud</div>
         </>
       )}
 
@@ -224,7 +228,7 @@ export const Manifiesto: React.FC = () => {
           {['Quieren lo mismo', 'que vos:'].map((w, i) => {
             const k = prog(t, S4 + 0.1 + i * 0.15, 0.3, easeOut);
             return (
-              <div key={w} style={center(1090 + i * 136, {...head, fontSize: 100})}>
+              <div key={w} style={center(1100 + i * 114, {...head, fontSize: 84})}>
                 <span style={{display: 'inline-block', background: K.white, padding: '4px 22px', opacity: k, transform: `translateY(${(1 - k) * 28}px)`}}>{w}</span>
               </div>
             );
@@ -234,7 +238,7 @@ export const Manifiesto: React.FC = () => {
             if (t < a || t >= a + SU) return null;
             const k = prog(t, a + (i === 0 ? 0.4 : 0), 0.2, easeOut);
             return (
-              <div key={p.word} style={center(1362, {...head, fontSize: 100})}>
+              <div key={p.word} style={center(1330, {...head, fontSize: fitC(p.word, 84)})}>
                 <span style={{display: 'inline-block', background: p.color, color: p.text ?? K.ink, padding: '4px 22px', opacity: k, transform: `translateY(${(1 - k) * 28}px)`}}>{p.word}</span>
               </div>
             );
@@ -244,7 +248,7 @@ export const Manifiesto: React.FC = () => {
 
       {/* ---------- 5 · Cuando alguien cree en vos, todo cambia. ---------- */}
       {t >= SB2 && t < SM && (
-        <div style={abs(LEFT, 700, {...head, fontSize: 120})}>
+        <div style={abs(LEFT, 720, {...head, fontSize: 98})}>
           <div>
             <Rise t={t} t0={SB2 + 0.25} dur={0.45}>
               Cuando alguien
@@ -283,7 +287,7 @@ export const Manifiesto: React.FC = () => {
           ].map(([w, bg, fg], i) => {
             const k = prog(t, SM + 0.15 + i * 0.25, 0.3, easeOut);
             return (
-              <div key={w} style={center(1180 + i * 132, {...head, fontSize: 96})}>
+              <div key={w} style={center(1150 + i * 112, {...head, fontSize: fitC(w as string, 84)})}>
                 <span style={{display: 'inline-block', background: bg, color: fg, padding: '4px 22px', opacity: k, transform: `translateY(${(1 - k) * 28}px)`}}>{w}</span>
               </div>
             );
@@ -331,7 +335,7 @@ export const Manifiesto: React.FC = () => {
 
       {/* logo fijo durante el desarrollo */}
       {!closing && (
-        <Img src={staticFile(placeIdx >= 0 || flooded || mont || sq || cv ? 'brand/logo-white.png' : 'brand/logo-color.png')} style={{position: 'absolute', left: (1080 - 180) / 2, top: 110, width: 180, opacity: prog(t, 0.1, 0.3)}} />
+        <Img src={staticFile(placeIdx >= 0 || flooded || mont || sq || cv ? 'brand/logo-white.png' : 'brand/logo-color.png')} style={{position: 'absolute', left: (1080 - 180) / 2, top: 210, width: 180, opacity: prog(t, 0.1, 0.3)}} />
       )}
 
       {/* barridos de color entre escenas */}
