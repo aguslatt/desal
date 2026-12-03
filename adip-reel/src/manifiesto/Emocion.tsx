@@ -10,7 +10,7 @@ const fr = (sec: number) => Math.round(sec * FPS);
 
 type Shot = {src: string; video?: boolean; dur: number; fade?: number};
 const SHOTS: Shot[] = [
-  {src: 'n5', dur: 2.6}, // Mirame.
+  {src: '', dur: 2.4}, // Mirame. (fondo liso)
   {src: 'cuaderno', video: true, dur: 2.8}, // No soy mi diagnóstico.
   {src: 'juego', video: true, dur: 1.3, fade: 0.2},
   {src: 'collares', video: true, dur: 1.3, fade: 0.2},
@@ -42,7 +42,7 @@ export const TOTAL = S7 + 4.6;
 type Txt = {from: number; to: number; lines: string[]; size?: number; accent?: {text: string; at: number; bg: string; fg: string}};
 const at = (i: number) => START[i];
 const TEXTS: Txt[] = [
-  {from: at(0), to: at(1), lines: ['Mirame.'], size: 128},
+  {from: at(0), to: at(1), lines: ['Mirame.'], size: 150},
   {from: at(1), to: at(2), lines: ['No soy', 'mi diagnóstico.'], size: 96},
   {from: at(2), to: at(3), lines: ['Juego.'], size: 120},
   {from: at(3), to: at(4), lines: ['Creo.'], size: 120},
@@ -85,6 +85,7 @@ export const Emocion: React.FC = () => {
         const fade = s.fade ?? 0.45;
         const end = START[i + 1] + 0.5;
         if (t < a || t >= end) return null;
+        if (!s.src) return <AbsoluteFill key={i} style={{background: K.white}} />;
         const style: React.CSSProperties = {width: 1080, height: 1920, objectFit: 'cover'};
         return (
           <AbsoluteFill key={i} style={{opacity: i === 0 ? prog(t, 0, 0.5) : prog(t, a, fade), transform: `scale(${lerp(1.03, 1.12, (t - a) / (s.dur + 0.5))})`}}>
@@ -98,7 +99,7 @@ export const Emocion: React.FC = () => {
           </AbsoluteFill>
         );
       })}
-      {!closing && <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.10) 30%, rgba(0,0,0,0.55) 62%, rgba(0,0,0,0.55) 100%)'}} />}
+      {!closing && <AbsoluteFill style={{opacity: prog(t, START[1], 0.45), background: 'linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.10) 30%, rgba(0,0,0,0.55) 62%, rgba(0,0,0,0.55) 100%)'}} />}
 
       {/* textos */}
       {!closing &&
@@ -107,9 +108,10 @@ export const Emocion: React.FC = () => {
           const out = 1 - prog(t, x.to - 0.25, 0.25);
           const size = x.size ?? 92;
           const n = x.lines.length + (x.accent ? 1 : 0);
-          const top = 1240 - (n * size * 1.12) / 2;
+          const plain = i === 0;
+          const top = (plain ? 940 : 1240) - (n * size * 1.12) / 2;
           return (
-            <div key={i} style={abs(0, top, {...head, width: 1080, textAlign: 'center', fontSize: size, color: K.white, textShadow: '0 4px 30px rgba(0,0,0,0.45)', opacity: out})}>
+            <div key={i} style={abs(0, top, {...head, width: 1080, textAlign: 'center', fontSize: size, color: plain ? K.ink : K.white, textShadow: plain ? 'none' : '0 4px 30px rgba(0,0,0,0.45)', opacity: out})}>
               {x.lines.map((w, j) => {
                 const k = prog(t, x.from + 0.2 + j * 0.18, 0.45, easeOut);
                 return (
@@ -167,7 +169,7 @@ export const Emocion: React.FC = () => {
         </AbsoluteFill>
       )}
 
-      {!closing && <Img src={staticFile('brand/logo-white.png')} style={{position: 'absolute', left: (1080 - 180) / 2, top: 210, width: 180, opacity: prog(t, 0.3, 0.5)}} />}
+      {!closing && <Img src={staticFile(t < START[1] + 0.2 ? 'brand/logo-color.png' : 'brand/logo-white.png')} style={{position: 'absolute', left: (1080 - 180) / 2, top: 210, width: 180, opacity: prog(t, 0.3, 0.5)}} />}
     </AbsoluteFill>
   );
 };
