@@ -3,7 +3,8 @@ import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame
 import {easeOut, lerp, prog} from '../ui';
 import {FONT, K, PaletteBar, Rise, Trazo, abs} from '../charla/kit';
 
-// 3 de diciembre · versión emotiva: primera persona, ritmo lento, fundidos.
+// Pieza de cultura (sin fecha): primera persona, ritmo lento, fundidos.
+// Cierra con "Acompañar con amor hace la diferencia".
 // Zonas seguras de Reels: texto entre x 100–960 e y 220–1500.
 export const FPS = 30;
 const fr = (sec: number) => Math.round(sec * FPS);
@@ -37,7 +38,7 @@ const START: number[] = [];
   START.push(a);
 }
 const S7 = START[SHOTS.length]; // cierre
-export const TOTAL = S7 + 4.6;
+export const TOTAL = S7 + 4.4;
 
 type Txt = {from: number; to: number; lines: string[]; size?: number; accent?: {text: string; at: number; bg: string; fg: string}};
 const at = (i: number) => START[i];
@@ -55,7 +56,7 @@ const TEXTS: Txt[] = [
   {from: at(10), to: at(11), lines: ['que crean en mí.'], size: 92},
   {from: at(11), to: at(12), lines: ['que me abracen.'], size: 92},
   {from: at(12), to: at(13), lines: ['Cuando alguien', 'cree en mí,'], size: 92, accent: {text: 'todo cambia.', at: 1.7, bg: K.yellow, fg: K.ink}},
-  {from: at(13), to: S7, lines: ['Acompañar', 'con amor'], size: 92, accent: {text: 'hace la diferencia.', at: 0.6, bg: K.pink, fg: K.white}},
+  {from: at(13), to: S7, lines: ['Por eso estamos acá.'], size: 80, accent: {text: 'Todos los días.', at: 0.7, bg: K.pink, fg: K.white}},
 ];
 
 const fontCss = [300, 400, 500, 600, 700, 800, 900]
@@ -138,9 +139,9 @@ export const Emocion: React.FC = () => {
       {closing && (
         <AbsoluteFill style={{background: K.white, opacity: prog(t, S7, 0.5)}}>
           <PaletteBar t={t} t0={S7 + 0.2} left={0} top={0} width={1080} height={36} />
-          <Img src={staticFile('brand/logo-color.png')} style={{position: 'absolute', left: (1080 - 300) / 2, top: 320, width: 300, opacity: prog(t, S7 + 0.3, 0.5)}} />
-          <div style={abs(LEFT, 660, {...head, lineHeight: 1.02, color: K.ink, fontSize: 104})}>
-            {['Todo lo bueno', 'empieza', 'sin barreras.'].map((w, i) => (
+          <Img src={staticFile('brand/logo-color.png')} style={{position: 'absolute', left: (1080 - 320) / 2, top: 420, width: 320, opacity: prog(t, S7 + 0.3, 0.5)}} />
+          <div style={abs(LEFT, 790, {...head, lineHeight: 1.02, color: K.ink, fontSize: 104})}>
+            {['Acompañar', 'con amor hace', 'la diferencia.'].map((w, i) => (
               <div key={w}>
                 <Rise t={t} t0={S7 + 0.6 + i * 0.16}>
                   {w}
@@ -148,24 +149,7 @@ export const Emocion: React.FC = () => {
               </div>
             ))}
           </div>
-          <Trazo t={t} t0={S7 + 1.3} left={LEFT} top={1010} w={600} gradient id="tzE" />
-          <div style={abs(LEFT, 1260, {fontSize: 46, fontWeight: 700, color: K.ink})}>
-            <Rise t={t} t0={S7 + 1.6}>
-              3 de diciembre
-            </Rise>
-          </div>
-          <div style={abs(LEFT, 1326, {fontSize: 40, fontWeight: 500, color: K.ink, lineHeight: 1.3})}>
-            <div>
-              <Rise t={t} t0={S7 + 1.75}>
-                Día Internacional de las
-              </Rise>
-            </div>
-            <div>
-              <Rise t={t} t0={S7 + 1.85}>
-                Personas con Discapacidad
-              </Rise>
-            </div>
-          </div>
+          <Trazo t={t} t0={S7 + 1.3} left={LEFT} top={1140} w={600} gradient id="tzE" />
         </AbsoluteFill>
       )}
 
