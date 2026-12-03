@@ -20,7 +20,7 @@ const PLACES: Place[] = [
   {word: 'la cancha.', color: K.green, img: 'cancha'},
   {word: 'la música.', color: K.violet, text: K.white, img: 'musica'},
   {word: 'el baile.', color: K.yellow, img: 'baile'},
-  {word: 'los amigos.', color: K.orange, img: 'amigos'},
+  {word: 'los amigos.', color: K.orange, img: 'p1'},
 ];
 // Ráfaga: solo cambia la palabra
 const WORDS = ['la calle.', 'el colectivo.', 'la escuela.', 'la facultad.', 'el trabajo.', 'la plaza.', 'el club.', 'el recital.', 'el cine.', 'el cumple.', 'tu barrio.', 'tu familia.'];
@@ -34,7 +34,7 @@ const CYCLE: [string, string][] = [
 // Lo que hay que saber: "en vez de" -> lo correcto (la frase se reemplaza, sin tachar)
 type Point = {myth: string[]; lines: string[]; sub?: string; color: string; text: string; fix: string; img: string};
 const POINTS: Point[] = [
-  {myth: ['“El discapacitado.”'], lines: ['Persona con', 'discapacidad.'], sub: 'Primero, la persona.', color: K.violet, text: K.white, fix: 'DECÍ', img: 'p1'},
+  {myth: ['“El discapacitado.”'], lines: ['Persona con', 'discapacidad.'], sub: 'Primero, la persona.', color: K.violet, text: K.white, fix: 'DECÍ', img: 'p2'},
   {myth: ['“No puede.”'], lines: ['Las barreras', 'están afuera.'], sub: 'En el entorno, no en la persona.', color: K.orange, text: K.ink, fix: 'PENSÁ', img: 'b2'},
   {myth: ['“Incluir es', 'un favor.”'], lines: ['Incluir es', 'un derecho.'], color: K.pink, text: K.white, fix: 'PENSÁ', img: 'b3'},
 ];
