@@ -4,595 +4,389 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>El mate que te debo · Yerba Mate Romance</title>
-<meta name="description" content="¿A quién le debés un mate? Escribile una carta y echala al Buzón Romance. La deuda más linda de pagar.">
+<meta name="description" content="¿A quién le debés un mate? Sacá la cuenta, armá tu postal y echala al Buzón Romance. La deuda más linda de pagar.">
 <meta property="og:title" content="Alguien te debe un mate">
-<meta property="og:description" content="Abrí tu carta. El mate que te debo · Yerba Mate Romance.">
+<meta property="og:description" content="Abrí tu postal. El mate que te debo · Yerba Mate Romance.">
 <meta name="theme-color" content="#006456">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23006456'/%3E%3Cpath d='M9 13h14l-2 11a3 3 0 0 1-3 2h-4a3 3 0 0 1-3-2z' fill='%23F4F2EA'/%3E%3Cpath d='M18 14 24 4' stroke='%23D9C300' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:"Montserrat";src:url("assets/fonts/montserrat-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Caveat";src:url("assets/fonts/caveat-latin-wght-normal.woff2") format("woff2");font-weight:400 700;font-display:swap}
-
-:root{
-  --crema:#EDE6DE; --papel:#FBF7EF; --blanco:#F4F2EA; --kraft:#D6C0A0; --kraft-2:#C4AA85;
-  --rojo:#C41E17; --rojo-2:#9E1510; --selva:#006456; --teal:#0F8B7A; --verde:#14532C;
-  --amarillo:#D9C300; --aqua:#6FAEAC; --borgona:#8C1D2A;
-  --tinta:#1B2A24; --tinta-2:#51615A; --lapicera:#1F3A8A;
-  --f:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mano:"Caveat","Segoe Print","Bradley Hand",cursive;
-  --mono:ui-monospace,"SFMono-Regular","Courier New",monospace;
-  --pad:clamp(20px,5vw,48px);
-  --sombra:0 1px 2px rgba(27,42,36,.08),0 14px 34px -16px rgba(27,42,36,.35);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--f);color:var(--tinta);background:var(--crema);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img,svg{display:block;max-width:100%}
-img{height:auto}
-button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none;padding:0}
-h1,h2,h3,p{margin:0}
-:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1080px,100%);margin-inline:auto;padding-inline:var(--pad)}
-section{padding-block:clamp(56px,10vw,104px);position:relative}
-.kicker{font-weight:700;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
-.titulo{font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.01em;font-size:clamp(2rem,7.4vw,3.6rem);color:var(--rojo);text-wrap:balance}
-.bajada{font-weight:400;font-size:clamp(1rem,2.6vw,1.15rem);color:var(--tinta-2);max-width:46ch;text-wrap:pretty}
-.mano{font-family:var(--mano);font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;padding:0 1.6em;border-radius:999px;font-weight:800;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
-.btn:active{transform:translateY(2px) scale(.98)}
-.btn-rojo{background:var(--rojo);color:#fff;box-shadow:0 5px 0 var(--rojo-2)}
-.btn-rojo:active{box-shadow:0 2px 0 var(--rojo-2)}
-.btn-selva{background:var(--selva);color:#fff;box-shadow:0 5px 0 #00463c}
-.btn-linea{border:2px solid currentColor;color:var(--selva);min-height:50px}
-.btn-wa{background:#128C4B;color:#fff;box-shadow:0 5px 0 #0b6435}
-.btn svg{width:1.25em;height:1.25em;flex:none}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-
-/* ---------- barra ---------- */
-.barra{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad)}
-.barra img{width:132px;height:auto}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--selva);background:rgba(255,255,255,.6);padding:8px 12px;border-radius:999px}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--rojo);animation:latido 1.6s infinite}
-@keyframes latido{50%{transform:scale(1.5);opacity:.5}}
-
-/* ---------- hero ---------- */
-.hero{min-height:100svh;padding-top:92px;padding-bottom:40px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-.hero .wrap *{min-width:0}
-.chat{display:grid;gap:6px;max-width:420px;position:relative}
-.burbuja{width:fit-content;max-width:86%;padding:7px 13px;border-radius:18px;font-size:.86rem;font-weight:500;background:#fff;color:var(--tinta);box-shadow:0 1px 1px rgba(0,0,0,.06);opacity:0;transform:translateY(10px) scale(.96);animation:pop .45s cubic-bezier(.2,.9,.3,1.2) forwards,apagar .6s ease forwards;position:relative}
-.burbuja.yo{justify-self:end;background:#DDF3E4;border-bottom-right-radius:5px}
-.burbuja.vos{border-bottom-left-radius:5px}
-.burbuja small{display:block;text-align:right;font-size:.62rem;color:var(--tinta-2);margin-top:1px}
-.burbuja:nth-child(1){animation-delay:.2s,3.3s}
-.burbuja:nth-child(2){animation-delay:.9s,3.3s}
-.burbuja:nth-child(3){animation-delay:1.6s,3.3s}
-.burbuja:nth-child(4){animation-delay:2.3s,3.3s}
-@keyframes pop{to{opacity:1;transform:none}}
-@keyframes apagar{to{opacity:.38;filter:grayscale(1)}}
-.tachado{position:absolute;left:-3%;top:50%;width:106%;height:14px;pointer-events:none;overflow:visible}
-.tachado path{fill:none;stroke:var(--rojo);stroke-width:5;stroke-linecap:round;stroke-dasharray:520;stroke-dashoffset:520;animation:trazo .7s 3.2s ease forwards}
-@keyframes trazo{to{stroke-dashoffset:0}}
-.hero h1{font-size:clamp(2.2rem,10.6vw,5.2rem)}
-.hero h1 span{display:block;opacity:0;transform:translateY(24px);animation:pop .7s cubic-bezier(.2,.7,.2,1) forwards}
-.hero h1 span:nth-child(1){animation-delay:3.5s}
-.hero h1 span:nth-child(2){animation-delay:3.65s}
-.hero h1 span:nth-child(3){animation-delay:3.8s}
-.hero .despues{opacity:0;animation:pop .7s 4.1s forwards;display:grid;gap:22px}
-.hero .trio{font-weight:400;text-transform:uppercase;letter-spacing:.04em;color:var(--teal);font-size:clamp(.86rem,2.6vw,1.05rem);line-height:1.3}
-.hero .trio b{font-weight:800;color:var(--selva)}
-.quien{background:var(--papel);border-radius:22px;padding:18px 18px 20px;box-shadow:var(--sombra);display:grid;gap:14px;max-width:520px;transform:rotate(-1.2deg)}
-.quien label{font-weight:800;text-transform:uppercase;font-size:.82rem;letter-spacing:.08em;color:var(--selva)}
-.quien .linea{display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:1.05rem}
-.quien input{flex:1;min-width:0;width:100%;border:0;border-bottom:2.5px dashed var(--kraft-2);background:none;font-family:var(--mano);font-weight:700;font-size:2rem;color:var(--lapicera);padding:0 4px 2px;border-radius:0;line-height:1.1}
-.quien input:focus{outline:0;border-bottom-color:var(--rojo);border-bottom-style:solid}
-.quien input::placeholder{color:#a9b3c9}
-.skip{position:fixed;right:14px;bottom:14px;z-index:4}
-.hero.rapido *{animation-delay:0s!important;animation-duration:.01s!important}
-
-/* ---------- cuenta ---------- */
-.cuenta{background:var(--selva);color:#fff}
-.cuenta .kicker{color:var(--amarillo)}
-.cuenta .titulo{color:#fff}
-.cuenta .bajada{color:#cfe6e1}
-.cuenta .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;align-items:start}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.chip{min-height:46px;padding:0 16px;border-radius:999px;border:2px solid rgba(255,255,255,.45);color:#fff;font-weight:700;font-size:.9rem;transition:.15s}
-.chip[aria-pressed="true"]{background:#fff;color:var(--selva);border-color:#fff}
-.ticket{background:#FFFDF6;color:#222;font-family:var(--mono);font-size:.86rem;padding:26px 20px 30px;max-width:400px;width:100%;justify-self:center;transform:rotate(1.6deg);box-shadow:0 30px 50px -24px rgba(0,0,0,.6);position:relative;
-  --d:10px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--d) 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/var(--d) 51% repeat-x;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--d) 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/var(--d) 51% repeat-x}
-.ticket h3{font-family:var(--f);font-weight:900;text-align:center;font-size:1.05rem;letter-spacing:.06em;color:var(--rojo)}
-.ticket .sub{text-align:center;font-size:.72rem;color:#666;margin-top:2px}
-.ticket hr{border:0;border-top:1.5px dashed #999;margin:14px 0}
-.ticket dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-.ticket dl div{display:flex;gap:8px;align-items:baseline}
-.ticket dt{flex:1;min-width:0;position:relative;overflow:hidden;white-space:nowrap}
-.ticket dt::after{content:" ................................................";color:#aaa}
-.ticket dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
-.ticket .total{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--f);font-weight:900;text-transform:uppercase}
-.ticket .total span:first-child{font-size:.8rem;letter-spacing:.08em}
-.ticket .total span:last-child{font-size:2rem;color:var(--rojo);line-height:1}
-.ticket .nota{font-family:var(--mano);font-size:1.45rem;line-height:1.1;color:var(--lapicera);text-align:center;margin-top:14px;transform:rotate(-2deg)}
-.ticket .barras{height:34px;margin-top:16px;background:repeating-linear-gradient(90deg,#222 0 2px,#0000 2px 5px,#222 5px 6px,#0000 6px 10px,#222 10px 13px,#0000 13px 15px)}
-.cuenta .accion{margin-top:26px}
-.cuenta .btn-rojo{box-shadow:0 5px 0 #6e0e0a}
-
-/* ---------- buzón / postal ---------- */
-.buzon{background:var(--crema)}
-.buzon header{display:grid;gap:12px;margin-bottom:30px}
-.postal{background:var(--papel);border-radius:6px;box-shadow:var(--sombra);padding:20px 18px 22px;position:relative;display:grid;gap:18px;
-  background-image:radial-gradient(rgba(27,42,36,.035) 1px,transparent 1px);background-size:5px 5px}
-.postal::before{content:"";position:absolute;inset:7px;border:1.5px solid rgba(0,100,86,.28);border-radius:3px;pointer-events:none}
-.postal-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
-.postal-top .marca{display:grid;gap:4px}
-.postal-top .marca b{font-weight:900;text-transform:uppercase;color:var(--rojo);font-size:.95rem;letter-spacing:.02em;line-height:1.05}
-.postal-top .marca span{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);font-weight:700}
-.sello-actual{width:74px;height:88px;flex:none;background:#fff;padding:5px;transform:rotate(4deg);box-shadow:0 2px 6px rgba(0,0,0,.18);
-  --r:5px;-webkit-mask:radial-gradient(var(--r) at 50% var(--r),#0000 98%,#000) 50% calc(-1*var(--r))/calc(2.2*var(--r)) 100%,radial-gradient(var(--r) at var(--r) 50%,#0000 98%,#000) calc(-1*var(--r)) 50%/100% calc(2.2*var(--r));-webkit-mask-composite:source-in;mask:radial-gradient(var(--r) at 50% var(--r),#0000 98%,#000) 50% calc(-1*var(--r))/calc(2.2*var(--r)) 100%,radial-gradient(var(--r) at var(--r) 50%,#0000 98%,#000) calc(-1*var(--r)) 50%/100% calc(2.2*var(--r));mask-composite:intersect}
-.sello-actual svg{width:100%;height:100%}
-.campo{display:grid;gap:2px;position:relative}
-.campo label{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--selva)}
-.campo input,.campo textarea{width:100%;border:0;background:none;font-family:var(--mano);font-weight:600;color:var(--lapicera);font-size:1.7rem;line-height:38px;padding:0 2px;border-radius:0;resize:none}
-.campo input{border-bottom:1.5px solid rgba(0,100,86,.3);height:40px}
-.campo textarea{background-image:repeating-linear-gradient(transparent 0 36.5px,rgba(0,100,86,.3) 36.5px 38px);background-attachment:local;min-height:190px;display:block}
-.campo input:focus,.campo textarea:focus{outline:0;background-color:rgba(217,195,0,.12)}
-.campo input::placeholder,.campo textarea::placeholder{color:#aab3c8;font-weight:500}
-.ayuda{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
-.ayuda button{font-size:.74rem;font-weight:800;color:var(--rojo);text-transform:uppercase;letter-spacing:.06em;display:inline-flex;gap:6px;align-items:center;min-height:40px}
-.ayuda span{font-size:.72rem;color:var(--tinta-2);font-variant-numeric:tabular-nums}
-.minichips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.minichips button{font-family:var(--mano);font-weight:700;font-size:1.15rem;padding:3px 12px;min-height:38px;border-radius:999px;border:1.5px dashed var(--kraft-2);color:var(--tinta-2);background:rgba(255,255,255,.5)}
-.minichips button:active{background:var(--amarillo)}
-.sellos{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.sellos span{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--selva);width:100%}
-.sellos button{width:52px;height:60px;background:#fff;padding:4px;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.15s;opacity:.55}
-.sellos button[aria-pressed="true"]{opacity:1;transform:rotate(-5deg) scale(1.1);box-shadow:0 0 0 3px var(--amarillo),0 4px 10px rgba(0,0,0,.2)}
-.buzon .enviar{display:grid;gap:12px;justify-items:center;margin-top:30px;text-align:center}
-.buzon .enviar .btn{width:min(100%,420px);min-height:62px;font-size:1.05rem}
-.buzon .enviar small{color:var(--tinta-2);font-size:.78rem;max-width:40ch}
-.error{color:var(--rojo);font-weight:700;font-size:.85rem;min-height:1.2em}
-
-/* ---------- overlay envío ---------- */
-.capa{position:fixed;inset:0;z-index:50;background:var(--crema);display:none;overflow-y:auto;overscroll-behavior:contain}
-.capa.on{display:block}
-.capa .x{position:fixed;top:12px;right:12px;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:var(--sombra);font-size:1.4rem;font-weight:700;z-index:3;color:var(--tinta)}
-.escena{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:70px var(--pad) 40px}
-.envio{display:grid;justify-items:center;gap:8px;text-align:center;width:min(100%,460px)}
-.buzon-fig{position:relative;width:200px;height:290px;margin-top:70px}
-.buzon-fig svg{width:100%;height:100%;overflow:visible}
-.buzon-fig .logo{position:absolute;left:50%;top:128px;width:108px;transform:translateX(-50%)}
-.buzon-fig.salta{animation:salta .5s 1.25s cubic-bezier(.3,1.6,.5,1)}
-@keyframes salta{30%{transform:scale(1.06,.92)}60%{transform:scale(.97,1.05)}}
-.cartita{position:absolute;left:50%;top:-78px;width:92px;height:62px;margin-left:-46px;background:var(--papel);border-radius:3px;box-shadow:0 4px 10px rgba(0,0,0,.25);z-index:2;
-  background-image:linear-gradient(var(--rojo),var(--rojo)),repeating-linear-gradient(transparent 0 9px,rgba(31,58,138,.45) 9px 10.5px);background-size:14px 17px,52px 34px;background-position:right 7px top 7px,10px 16px;background-repeat:no-repeat;
-  clip-path:inset(0 0 0 0);animation:entra 1.3s cubic-bezier(.6,0,.4,1) forwards}
-@keyframes entra{0%{transform:translateY(-60px) rotate(-14deg);opacity:0}25%{transform:translateY(0) rotate(-6deg);opacity:1}55%{transform:translateY(66px) rotate(0) scaleX(.86);clip-path:inset(0 0 0 0)}100%{transform:translateY(150px) scaleX(.82);clip-path:inset(0 0 100% 0)}}
-.matasellos{position:absolute;right:-56px;top:26px;width:128px;height:128px;border:4px double var(--rojo);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--rojo);font-weight:900;text-transform:uppercase;font-size:.78rem;letter-spacing:.08em;line-height:1.15;opacity:0;transform:rotate(-18deg) scale(2.4);background:rgba(237,230,222,.6)}
-.matasellos.on{animation:sellar .35s 1.7s cubic-bezier(.3,1.4,.5,1) forwards}
-.matasellos b{display:block;font-size:1.1rem}
-@keyframes sellar{to{opacity:.92;transform:rotate(-18deg) scale(1)}}
-.listo{opacity:0;transform:translateY(16px);transition:.6s 2.1s;display:grid;gap:16px;justify-items:center;margin-top:18px;width:100%}
-.listo.on{opacity:1;transform:none}
-.listo h2{font-size:clamp(1.7rem,7vw,2.4rem)}
-.listo .acciones{display:grid;gap:14px;width:100%}
-.listo .acciones .btn{width:100%}
-.listo .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.listo .dos .btn{font-size:.74rem;padding:0 .6em;min-height:50px}
-.muestra{background:var(--selva);color:#fff;border-radius:18px;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;text-align:left;width:100%;margin-top:6px}
-.muestra img{width:62px;transform:rotate(-7deg);filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
-.muestra b{display:block;font-weight:900;text-transform:uppercase;font-size:.95rem;line-height:1.1;color:var(--amarillo)}
-.muestra span{font-size:.84rem;color:#d9ece8}
-.linkazo{font-size:.82rem;font-weight:700;color:var(--selva);text-decoration:underline;text-underline-offset:3px;min-height:44px}
-
-/* ---------- overlay carta recibida ---------- */
-.recibida{background:var(--selva)}
-.recibida .escena{align-content:center}
-.sobre-wrap{display:grid;justify-items:center;gap:26px;text-align:center;color:#fff;transition:opacity .5s,transform .6s}
-.sobre-wrap.fuera{opacity:0;transform:translateY(60px) scale(.9);pointer-events:none;position:absolute}
-.sobre-wrap p.k{font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.74rem;color:var(--amarillo)}
-.sobre-wrap h2{font-weight:900;text-transform:uppercase;font-size:clamp(1.9rem,8.4vw,3rem);line-height:1}
-.sobre{width:min(320px,82vw);aspect-ratio:1.5;position:relative;perspective:900px;animation:flota 3.2s ease-in-out infinite;filter:drop-shadow(0 26px 24px rgba(0,0,0,.4))}
-@keyframes flota{50%{transform:translateY(-10px) rotate(1.2deg)}}
-.sobre .cuerpo{position:absolute;inset:0;background:var(--kraft);border-radius:6px;overflow:hidden}
-.sobre .cuerpo::before,.sobre .cuerpo::after{content:"";position:absolute;bottom:0;width:60%;height:100%;background:var(--kraft-2);opacity:.55}
-.sobre .cuerpo::before{left:0;clip-path:polygon(0 0,100% 62%,0 100%)}
-.sobre .cuerpo::after{right:0;clip-path:polygon(100% 0,0 62%,100% 100%)}
-.sobre .solapa{position:absolute;left:0;right:0;top:0;height:62%;background:#cdb48e;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s cubic-bezier(.5,0,.3,1);z-index:2;border-radius:6px 6px 0 0}
-.sobre.abierto .solapa{transform:rotateX(180deg)}
-.sobre .para{position:absolute;left:0;right:0;bottom:11%;z-index:1;font-family:var(--mano);font-weight:700;color:var(--lapicera);font-size:clamp(1.5rem,7vw,2rem);line-height:1}
-.sobre .lacre{position:absolute;left:50%;top:60%;z-index:3;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e2443b,var(--rojo) 55%,var(--rojo-2));box-shadow:0 3px 8px rgba(0,0,0,.35),inset 0 0 0 5px rgba(255,255,255,.12);color:#fff;font-weight:900;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;transition:.3s;animation:latir 1.8s infinite}
-@keyframes latir{50%{transform:scale(1.09)}}
-.sobre.abierto .lacre{opacity:0;transform:scale(.4);animation:none}
-.carta-wrap{display:none;width:min(100%,480px);gap:22px;justify-items:center}
-.carta-wrap.on{display:grid;animation:subir .8s cubic-bezier(.2,.8,.2,1)}
-@keyframes subir{from{opacity:0;transform:translateY(80px) rotate(3deg)}}
-.carta{background:var(--papel);width:100%;border-radius:6px;padding:24px 22px 26px;box-shadow:0 30px 60px -24px rgba(0,0,0,.6);position:relative;transform:rotate(-1deg);
-  background-image:radial-gradient(rgba(27,42,36,.035) 1px,transparent 1px);background-size:5px 5px}
-.carta .cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
-.carta .cab img{width:104px}
-.carta .cuerpo-carta{font-family:var(--mano);font-weight:600;color:var(--lapicera);font-size:1.75rem;line-height:38px;background-image:repeating-linear-gradient(transparent 0 36.5px,rgba(0,100,86,.25) 36.5px 38px);min-height:228px;white-space:pre-wrap;overflow-wrap:anywhere}
-.carta .cuerpo-carta .cursor{display:inline-block;width:2px;height:1em;background:var(--lapicera);vertical-align:-.12em;animation:latido 1s infinite}
-.carta .datos{display:grid;gap:8px;margin-top:16px;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--selva)}
-.carta .datos b{font-family:var(--mano);font-weight:700;font-size:1.5rem;letter-spacing:0;text-transform:none;color:var(--lapicera);margin-left:6px}
-.carta .firma{font-family:var(--mano);font-weight:700;font-size:2.2rem;color:var(--lapicera);text-align:right;margin-top:8px;transform:rotate(-3deg)}
-.carta .aceptada{position:absolute;right:14px;bottom:70px;border:4px double var(--selva);color:var(--selva);font-weight:900;text-transform:uppercase;padding:8px 12px;font-size:.9rem;letter-spacing:.06em;line-height:1.1;text-align:center;opacity:0;transform:rotate(-12deg) scale(2.2);background:rgba(251,247,239,.85)}
-.carta .aceptada.on{animation:sellar2 .35s cubic-bezier(.3,1.4,.5,1) forwards}
-@keyframes sellar2{to{opacity:.95;transform:rotate(-12deg) scale(1)}}
-.resp{display:grid;gap:12px;width:100%;opacity:0;transition:opacity .6s}
-.resp.on{opacity:1}
-.resp .btn{width:100%}
-.resp .btn-linea{color:#fff}
-.resp p{color:#cfe6e1;font-size:.85rem;text-align:center}
-.hoja{position:fixed;top:-40px;z-index:60;width:18px;height:28px;background:var(--verde);border-radius:0 100% 0 100%;pointer-events:none;animation:cae linear forwards}
-@keyframes cae{to{transform:translateY(115vh) rotate(720deg)}}
-
-/* ---------- cómo funciona ---------- */
-.como{background:var(--papel)}
-.pasos{display:grid;gap:18px;margin-top:36px;counter-reset:p}
-.paso{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:20px;border-radius:20px;background:#fff;box-shadow:var(--sombra)}
-.paso .n{counter-increment:p;width:54px;height:54px;border-radius:50%;background:var(--rojo);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.5rem}
-.paso .n::before{content:counter(p)}
-.paso:nth-child(2) .n{background:var(--selva)}
-.paso:nth-child(3) .n{background:var(--amarillo);color:var(--tinta)}
-.paso h3{font-weight:900;text-transform:uppercase;font-size:1.05rem;line-height:1.15}
-.paso p{color:var(--tinta-2);font-size:.95rem;margin-top:6px}
-.donde-buzon{margin-top:56px}
-.donde-buzon h3{font-weight:900;text-transform:uppercase;font-size:clamp(1.3rem,5vw,1.9rem);color:var(--selva);line-height:1.05}
-.lugares{display:grid;gap:14px;margin-top:22px}
-.lugar{border-radius:20px;padding:22px 20px;color:#fff;display:grid;gap:8px;position:relative;overflow:hidden;min-height:180px;align-content:end}
-.lugar svg{position:absolute;right:-10px;top:-6px;width:120px;height:120px;opacity:.22}
-.lugar small{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.68rem;opacity:.85}
-.lugar h4{margin:0;font-weight:900;text-transform:uppercase;font-size:1.35rem;line-height:1.02}
-.lugar p{font-size:.9rem;opacity:.92}
-.lugar.a{background:var(--rojo)} .lugar.b{background:var(--selva)} .lugar.c{background:var(--verde)}
-
-/* ---------- historias ---------- */
-.historias{background:var(--kraft);overflow:hidden}
-.historias .titulo{color:var(--tinta)}
-.carril{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px var(--pad) 26px;margin-inline:calc(-1*var(--pad));scrollbar-width:none}
-.carril::-webkit-scrollbar{display:none}
-.h-postal{flex:0 0 min(84vw,340px);scroll-snap-align:center;background:var(--papel);padding:22px 20px;border-radius:6px;box-shadow:var(--sombra);display:grid;gap:14px;align-content:space-between;min-height:300px}
-.h-postal:nth-child(odd){transform:rotate(-1.6deg)} .h-postal:nth-child(even){transform:rotate(1.4deg)}
-.h-postal q{quotes:none;font-family:var(--mano);font-weight:600;font-size:1.75rem;line-height:1.12;color:var(--lapicera)}
-.h-postal footer{display:flex;justify-content:space-between;align-items:end;gap:10px;border-top:1.5px dashed var(--kraft-2);padding-top:12px}
-.h-postal footer b{font-weight:900;text-transform:uppercase;font-size:.78rem;letter-spacing:.06em}
-.h-postal footer span{font-size:.72rem;color:var(--tinta-2);text-align:right}
-.h-postal.tuya{background:var(--rojo);color:#fff;place-content:center;text-align:center;justify-items:center}
-.h-postal.tuya q{color:#fff}
-.h-postal.tuya .btn{background:#fff;color:var(--rojo);box-shadow:0 5px 0 rgba(0,0,0,.25)}
-
-/* ---------- productos ---------- */
-.productos{background:var(--crema)}
-.prod-carril{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:86px var(--pad) 30px;margin-inline:calc(-1*var(--pad));scrollbar-width:none}
-.prod-carril::-webkit-scrollbar{display:none}
-.prod{flex:0 0 min(72vw,270px);scroll-snap-align:center;border-radius:26px;padding:150px 20px 22px;position:relative;color:#fff;display:grid;gap:8px;align-content:start}
-.prod img{position:absolute;left:50%;top:-70px;width:150px;margin-left:-75px;filter:drop-shadow(0 18px 14px rgba(0,0,0,.35));transition:transform .35s cubic-bezier(.3,1.4,.5,1);transform:rotate(var(--g,-5deg))}
-.prod:hover img,.prod.activo img{transform:rotate(0) translateY(-10px) scale(1.06)}
-.prod small{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.66rem;opacity:.9}
-.prod h3{font-weight:900;text-transform:uppercase;font-size:1.5rem;line-height:1}
-.prod p{font-size:.9rem;opacity:.95}
-.prod .deuda{font-family:var(--mano);font-weight:700;font-size:1.45rem;line-height:1.05;margin-top:6px;color:var(--amarillo)}
-.prod .tag{position:absolute;z-index:2;top:-12px;right:10px;background:var(--amarillo);color:var(--tinta);font-weight:900;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:999px;transform:rotate(6deg)}
-.prod.t{background:var(--rojo)} .prod.s{background:var(--verde);--g:4deg} .prod.e{background:var(--borgona)} .prod.o{background:#7A4A2A;--g:5deg} .prod.f{background:#3E8A88}
-.puntos{display:flex;gap:7px;justify-content:center}
-.puntos i{width:8px;height:8px;border-radius:50%;background:var(--kraft-2);transition:.2s}
-.puntos i.on{background:var(--rojo);width:22px;border-radius:8px}
-
-/* ---------- súper ---------- */
-.super{background:var(--verde);color:#fff}
-.super .kicker{color:var(--amarillo)} .super .titulo{color:#fff} .super .bajada{color:#d3e6d9}
-.cadenas{display:grid;gap:14px;margin-top:34px}
-.cadena{background:#fff;color:var(--tinta);border-radius:22px;padding:22px 20px;display:grid;gap:12px}
-.cadena h3{font-weight:900;font-size:2rem;line-height:1;text-transform:uppercase;letter-spacing:-.01em}
-.cadena ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.92rem;color:var(--tinta-2)}
-.cadena li{display:flex;gap:10px;align-items:flex-start}
-.cadena li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--rojo);margin-top:.5em}
-.cadena .btn{justify-self:start}
-.online{margin-top:40px}
-.online h3{font-weight:900;text-transform:uppercase;font-size:1.05rem;letter-spacing:.04em}
-.online .fila{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.online a{min-height:48px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:2px solid rgba(255,255,255,.5);color:#fff;font-weight:700;text-decoration:none;font-size:.9rem}
-.online a:active{background:#fff;color:var(--verde)}
-
-/* ---------- cierre ---------- */
-.cierre{background:var(--rojo);color:#fff;text-align:center;padding-bottom:120px}
-.cierre h2{font-weight:900;text-transform:uppercase;font-size:clamp(2.2rem,10vw,5rem);line-height:.95;text-wrap:balance}
-.cierre .mano{font-size:clamp(1.6rem,6vw,2.4rem);color:var(--amarillo);margin-top:14px}
-.cierre img{width:170px;margin:36px auto 0}
-.cierre .legal{font-size:.7rem;opacity:.8;max-width:60ch;margin:26px auto 0;line-height:1.5}
-.fija{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(27,42,36,.28));transform:translateY(120%);transition:transform .35s;pointer-events:none}
-.fija.on{transform:none}
-.fija .btn{width:100%;pointer-events:auto;box-shadow:0 5px 0 var(--rojo-2),0 12px 30px rgba(0,0,0,.3)}
-.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:.85rem;z-index:70;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-
-@media (min-width:820px){
-  .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:50px}
-  .hero .col2{display:grid;gap:26px}
-  .cuenta .grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:60px}
-  .postal{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);padding:34px 36px;column-gap:40px}
-  .postal .izq{border-right:1.5px solid rgba(0,100,86,.28);padding-right:40px}
-  .postal .izq,.postal .der{display:grid;gap:18px;align-content:start}
-  .pasos,.lugares{grid-template-columns:repeat(3,1fr)}
-  .paso{grid-template-columns:1fr}
-  .cadenas{grid-template-columns:1fr 1fr}
-  .fija{display:none}
-  .prod-carril{overflow:visible}
-  .prod{flex:1 1 0;min-width:0;padding-inline:16px}
-  .prod h3{font-size:1.25rem}
-  .carril{overflow:visible;justify-content:center}
-  .h-postal{flex:1 1 0;min-width:0}
-  .h-postal q{font-size:1.5rem}
-  .puntos{display:none}
-}
-@media (max-width:819px){ .postal .izq,.postal .der{display:contents} }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none}
-}
-</style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="cargando">
 
-<!-- sellos (símbolos SVG) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="s-mate" viewBox="0 0 60 72"><rect width="60" height="72" fill="#C41E17"/><path d="M16 34h28l-3 20a7 7 0 0 1-7 6h-8a7 7 0 0 1-7-6z" fill="#F4F2EA"/><rect x="14" y="30" width="32" height="6" rx="3" fill="#D6C0A0"/><path d="M34 32 46 10" stroke="#D9C300" stroke-width="3" stroke-linecap="round"/><text x="30" y="69" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="6.5" fill="#fff">1 MATE</text></symbol>
-    <symbol id="s-hoja" viewBox="0 0 60 72"><rect width="60" height="72" fill="#006456"/><path d="M30 10c16 10 18 30 0 46C12 40 14 20 30 10z" fill="#57B378"/><path d="M30 14v40M30 26l8-6M30 34l10-6M30 42l8-5M30 26l-8-6M30 34l-10-6M30 42l-8-5" stroke="#14532C" stroke-width="1.6" stroke-linecap="round" fill="none"/><text x="30" y="68" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="6.5" fill="#fff">MISIONES</text></symbol>
+    <symbol id="s-hoja" viewBox="0 0 60 72"><rect width="60" height="72" fill="#14532C"/><path d="M30 10c16 10 18 30 0 46C12 40 14 20 30 10z" fill="#57B378"/><path d="M30 14v40M30 26l8-6M30 34l10-6M30 42l8-5M30 26l-8-6M30 34l-10-6M30 42l-8-5" stroke="#14532C" stroke-width="1.6" stroke-linecap="round" fill="none"/><text x="30" y="68" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="6.5" fill="#fff">MISIONES</text></symbol>
     <symbol id="s-termo" viewBox="0 0 60 72"><rect width="60" height="72" fill="#D9C300"/><rect x="22" y="18" width="16" height="40" rx="4" fill="#14532C"/><rect x="24" y="10" width="12" height="9" rx="2" fill="#1B2A24"/><rect x="22" y="30" width="16" height="6" fill="#F4F2EA"/><path d="M38 24h5a4 4 0 0 1 4 4v10" stroke="#14532C" stroke-width="3" fill="none"/><text x="30" y="68" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="6.5" fill="#1B2A24">AGUA 80°</text></symbol>
     <symbol id="s-abrazo" viewBox="0 0 60 72"><rect width="60" height="72" fill="#F4F2EA"/><circle cx="23" cy="24" r="8" fill="#C41E17"/><circle cx="37" cy="24" r="8" fill="#006456"/><path d="M10 56c0-12 6-20 13-20s8 6 7 10c-1-4 0-10 7-10s13 8 13 20z" fill="#C41E17"/><path d="M30 46c-1-4 0-10 7-10s13 8 13 20H30z" fill="#006456"/><text x="30" y="68" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="6.5" fill="#1B2A24">ABRAZO</text></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
-<!-- ============ HERO ============ -->
-<header class="barra">
-  <img src="assets/logo.png" alt="Yerba Mate Romance" width="420" height="149">
-  <span class="pill"><i></i>Buzón abierto</span>
+<!-- LOADER -->
+<div class="loader" id="loader" aria-hidden="true">
+  <p class="loader-txt"><span id="loader-frase">Calentando el agua</span><i>…</i></p>
+  <p class="loader-num"><span id="loader-n">0</span><small>°</small></p>
+  <p class="loader-pie">Nunca hervida · Yerba Mate Romance</p>
+</div>
+
+<div class="grano" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#inicio" aria-label="Inicio"><img src="assets/logo.png" alt="Yerba Mate Romance" width="420" height="149"></a>
+  <nav class="nav-links" aria-label="Secciones">
+    <a href="#cuenta">La cuenta</a><a href="#accion">La acción</a><a href="#estudio">Tu postal</a><a href="#yerbas">Las yerbas</a><a href="#juego">Cebá</a><a href="#donde">Dónde</a>
+  </nav>
+  <div class="nav-acc">
+    <button class="nav-ico" id="snd" aria-pressed="false" aria-label="Sonido" title="Sonido">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="m16 9 6 6M22 9l-6 6"/></svg>
+    </button>
+    <button class="nav-deudas" id="btn-deudas" data-cursor="Abrir">Mis deudas <b id="n-deudas">0</b></button>
+    <a class="btn btn-rojo btn-sm nav-cta" href="#estudio">Escribir</a>
+  </div>
+  <i class="nav-prog" id="nav-prog"></i>
 </header>
 
+<main>
+<!-- HERO -->
 <section class="hero" id="inicio">
-  <div class="wrap">
-    <div class="chat" aria-label="Los mensajes de siempre">
-      <div class="burbuja vos">¡Tenemos que vernos! <small>mar. 21:04</small></div>
-      <div class="burbuja yo">Daaale, arreglamos <small>mar. 21:06 ✓✓</small></div>
-      <div class="burbuja vos">¿Este finde? <small>jue. 13:40</small></div>
-      <div class="burbuja yo">Uf, se me complicó. La semana que viene sí o sí <small>dom. 23:58 ✓✓</small></div>
-      <svg class="tachado" viewBox="0 0 500 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9C90 2 180 13 260 6s170 4 236 0"/></svg>
+  <canvas id="yerba" aria-hidden="true"></canvas>
+  <h1 class="sr">Te debo un mate. Hay alguien a quien le debés un poco de tu tiempo.</h1>
+  <div class="hero-meta">
+    <span class="hero-chat" id="hero-chat"><i></i><b id="hero-hora">mar 21:04</b><span id="hero-estado">escribiendo…</span></span>
+  </div>
+  <div class="hero-pie">
+    <p class="hero-sub">Hay alguien a quien le debés <em>un poco de tu tiempo.</em></p>
+    <div class="hero-cta">
+      <a class="btn btn-rojo btn-xl" href="#estudio" data-mag>Escribirle ahora <svg><use href="#i-flecha"/></svg></a>
+      <a class="btn btn-linea" href="#cuenta">Sacar la cuenta</a>
     </div>
-    <div class="col2">
-      <h1 class="titulo"><span>Hay alguien</span><span>a quien le debés</span><span>un mate.</span></h1>
-      <div class="despues">
-        <p class="trio">Para recuperar un poco <b>· el mate que te debo ·</b> de todo el tiempo que nos perdimos</p>
-        <form class="quien" id="f-quien" autocomplete="off">
-          <label for="quien">¿A quién se lo debés?</label>
-          <div class="linea"><span>A</span><input id="quien" name="quien" maxlength="24" placeholder="Mili" enterkeyhint="go" aria-label="Nombre de la persona"></div>
-          <button class="btn btn-rojo" type="submit">Sacar la cuenta
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
-        </form>
-      </div>
-    </div>
+    <p class="hero-tip"><span class="t-mouse">Mové el cursor sobre la yerba</span><span class="t-touch">Tocá la yerba</span> · Campaña «El mate que te debo»</p>
   </div>
 </section>
 
-<!-- ============ LA CUENTA ============ -->
+<!-- MANIFIESTO -->
+<section class="mani" id="manifiesto">
+  <div class="wrap">
+    <p class="kicker">El problema</p>
+    <p class="mani-txt" id="mani-txt">Hablamos todos los días por chat. Pero la juntada siempre queda para la semana que viene. <em>«Te debo unos mates»</em> es la frase con la que postergamos a alguien sin soltarlo. Este año, <b>escribile.</b></p>
+  </div>
+</section>
+
+<div class="cinta" aria-hidden="true"><div class="cinta-in" id="cinta"><span>El mate que te debo <i>✶</i> La deuda más linda de pagar <i>✶</i> Siempre hay tiempo para un mate <i>✶</i> </span><span>El mate que te debo <i>✶</i> La deuda más linda de pagar <i>✶</i> Siempre hay tiempo para un mate <i>✶</i> </span></div></div>
+
+<!-- LA CUENTA -->
 <section class="cuenta" id="cuenta">
-  <div class="wrap grid">
-    <div class="reveal">
-      <p class="kicker">Paso 1 · La cuenta</p>
-      <h2 class="titulo" style="margin-top:10px">¿Hace cuánto no se ven con <span data-nombre>esa persona</span>?</h2>
-      <p class="bajada" style="margin-top:14px">Hablan todos los días por chat. Pero la juntada siempre queda para la semana que viene. Sacá la cuenta.</p>
-      <div class="chips" id="chips" role="group" aria-label="Tiempo sin verse">
-        <button class="chip" data-s="2" data-t="hace dos semanas">2 semanas</button>
-        <button class="chip" data-s="4" data-t="hace un mes">1 mes</button>
-        <button class="chip" data-s="13" data-t="hace tres meses">3 meses</button>
-        <button class="chip" data-s="26" data-t="hace seis meses" aria-pressed="true">6 meses</button>
-        <button class="chip" data-s="52" data-t="hace un año">1 año</button>
-        <button class="chip" data-s="104" data-t="hace más de dos años">2 años o más</button>
+  <div class="wrap cuenta-grid">
+    <div class="cuenta-izq">
+      <p class="kicker">01 · La cuenta</p>
+      <h2 class="titulo">¿Cuánto le <em>debés</em>?</h2>
+      <p class="bajada">Poné el nombre, mové la perilla y mirá cómo se imprime la cuenta de todo lo que se perdieron.</p>
+      <label class="campo-l" for="c-nombre">¿A quién?</label>
+      <input class="in-xl" id="c-nombre" maxlength="22" placeholder="Mili" autocomplete="off">
+      <label class="campo-l" for="c-rango">No se ven desde hace <output id="c-out">seis meses</output></label>
+      <input type="range" id="c-rango" min="0" max="11" step="1" value="5" aria-valuetext="seis meses">
+      <div class="rango-esc" aria-hidden="true"><span>1 semana</span><span>1 año</span><span>5 años</span></div>
+      <div class="fila-btn">
+        <a class="btn btn-rojo" href="#estudio" data-mag>Pagar con una postal</a>
+        <button class="btn btn-linea claro" id="c-compartir">Compartir la cuenta</button>
       </div>
-      <div class="accion"><a class="btn btn-rojo" href="#buzon">Pagar con una carta</a></div>
     </div>
-    <div class="ticket reveal" aria-live="polite">
-      <h3>CUENTA PENDIENTE</h3>
-      <p class="sub">Romance · Mesa para 2 · Cliente: <span data-nombre>vos y alguien</span></p>
-      <hr>
-      <dl>
-        <div><dt>Semanas sin verse</dt><dd id="c-sem">26</dd></div>
-        <div><dt>Rondas salteadas</dt><dd id="c-ron">26</dd></div>
-        <div><dt>Mates sin cebar</dt><dd id="c-mat">312</dd></div>
-        <div><dt>Chismes vencidos</dt><dd id="c-chi">78</dd></div>
-        <div><dt>"Tenemos que vernos"</dt><dd id="c-ten">13</dd></div>
-        <div><dt>Abrazos</dt><dd>1 (largo)</dd></div>
-      </dl>
-      <hr>
-      <div class="total"><span>Total a pagar</span><span>1 mate</span></div>
-      <p class="nota">Te debía mucho más que un mate.<br>Por suerte se paga con uno.</p>
-      <div class="barras" aria-hidden="true"></div>
-      <p class="sub" style="margin-top:8px">Cálculo: 1 ronda por semana · 12 mates por termo</p>
+    <div class="impresora">
+      <div class="imp-ranura"></div>
+      <div class="ticket" id="ticket" aria-live="polite">
+        <h3>CUENTA PENDIENTE</h3>
+        <p class="t-sub">Romance · Mesa para 2 · N° <span id="t-num">0427</span></p>
+        <p class="t-sub">Cliente: <b id="t-cli">vos y alguien</b></p>
+        <hr>
+        <dl>
+          <div><dt>Semanas sin verse</dt><dd data-k="1">26</dd></div>
+          <div><dt>Rondas salteadas</dt><dd data-k="1">26</dd></div>
+          <div><dt>Mates sin cebar</dt><dd data-k="12">312</dd></div>
+          <div><dt>Chismes vencidos</dt><dd data-k="3">78</dd></div>
+          <div><dt>«Tenemos que vernos»</dt><dd data-k="0.5">13</dd></div>
+          <div><dt>Audios de 4 minutos</dt><dd data-k="1.5">39</dd></div>
+          <div><dt>Abrazos</dt><dd>1 (largo)</dd></div>
+        </dl>
+        <hr>
+        <div class="t-total"><span>Total a pagar</span><b>1 MATE</b></div>
+        <p class="t-nota">Te debía mucho más que un mate.<br>Por suerte se paga con uno.</p>
+        <div class="t-barras"></div>
+        <p class="t-sub">1 ronda por semana · 12 mates por termo</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ EL BUZÓN ============ -->
-<section class="buzon" id="buzon">
+<!-- LA ACCIÓN (scroll horizontal) -->
+<section class="accion" id="accion">
+  <div class="accion-pista" id="pista">
+    <article class="panel p-intro">
+      <p class="kicker">02 · La acción</p>
+      <h2 class="titulo">Buzones para las juntadas que quedaron <em>en visto.</em></h2>
+      <p class="bajada">Romance puso buzones en la calle, en el súper y en el stream para que «te debo unos mates» deje de ser una frase.</p>
+      <p class="desliza">Seguí bajando <svg><use href="#i-flecha"/></svg></p>
+    </article>
+    <article class="panel p-paso">
+      <span class="num">01</span>
+      <h3>Escribís la postal</h3>
+      <p>Acá desde el celu, o a mano en un Buzón Romance. Para quién, desde cuándo y cuándo lo pagan.</p>
+      <svg class="ilu" viewBox="0 0 200 140" aria-hidden="true"><rect x="20" y="24" width="160" height="100" rx="6" fill="#FBF7EF" stroke="#1B2A24" stroke-width="3"/><rect x="138" y="36" width="30" height="36" fill="#C41E17"/><path d="M36 56h70M36 74h84M36 92h56" stroke="#006456" stroke-width="5" stroke-linecap="round"/></svg>
+    </article>
+    <article class="panel p-paso v">
+      <span class="num">02</span>
+      <h3>Te llevás la yerba</h3>
+      <p>En las islas y en el Kiosco, quien deja su postal se lleva una muestra de 100 g para pagar la deuda.</p>
+      <img class="ilu-pack" src="assets/pack-tradicional.png" alt="" loading="lazy" width="340" height="494">
+    </article>
+    <article class="panel p-paso r">
+      <span class="num">03</span>
+      <h3>La deuda se paga</h3>
+      <p>Algunas postales las entregamos en persona: alguien la lee y quien la escribió aparece con el mate cebado.</p>
+      <svg class="ilu" viewBox="0 0 200 140" aria-hidden="true"><path d="M70 54h60l-7 56a14 14 0 0 1-14 12H91a14 14 0 0 1-14-12z" fill="#F4F2EA"/><rect x="64" y="46" width="72" height="12" rx="6" fill="#D6C0A0"/><path d="M110 50 138 8" stroke="#D9C300" stroke-width="6" stroke-linecap="round"/><path d="M84 30c-6-8 6-10 0-20M100 28c-6-8 6-10 0-20" stroke="#F4F2EA" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/></svg>
+    </article>
+    <article class="panel p-lugares">
+      <h3>Dónde hay un <em>Buzón Romance</em></h3>
+      <ul>
+        <li><small>En el súper</small><b>Islas en Coto y Jumbo</b><span>Miércoles y jueves, en sucursales del AMBA.</span></li>
+        <li><small>En la calle</small><b>Kiosco itinerante</b><span>Un camión en plazas y universidades. 10 jornadas, de abril a junio.</span></li>
+        <li><small>En el stream</small><b>El Buzón al aire</b><span>Postales reales leídas en vivo en Nadie Dice Nada (Luzu TV) y Paren la Mano (Vorterix).</span></li>
+        <li><small>En tu mano</small><b>Este buzón digital</b><span>Abierto las 24 horas. <a href="#estudio">Escribí la tuya</a>.</span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ESTUDIO DE POSTALES -->
+<section class="estudio" id="estudio">
   <div class="wrap">
-    <header class="reveal">
-      <p class="kicker">Paso 2 · La carta</p>
-      <h2 class="titulo">Escribile<span data-nombre-a></span>.<br>Nosotros hacemos de cartero.</h2>
-      <p class="bajada">Completá la postal del Buzón Romance. Cuando la eches, se convierte en un link que solo abre esa persona.</p>
+    <header class="est-cab">
+      <p class="kicker">03 · Tu postal</p>
+      <h2 class="titulo">Armala en <em>un minuto.</em></h2>
+      <p class="bajada">Elegí a quién, el tono y el diseño. Si no te sale, la escribimos por vos. Cuando la eches al buzón se convierte en un link, un QR y una imagen.</p>
     </header>
 
-    <form class="postal reveal" id="f-postal" autocomplete="off" novalidate>
-      <div class="izq">
-        <div class="postal-top">
-          <div class="marca"><b>El mate<br>que te debo</b><span>Postal · Buzón Romance</span></div>
-          <div class="sello-actual" aria-hidden="true"><svg id="sello-vista"><use href="#s-mate"/></svg></div>
-        </div>
-        <div class="campo">
-          <label for="p-para">Para</label>
-          <input id="p-para" maxlength="24" placeholder="Mili" required>
-        </div>
-        <div class="campo">
-          <label for="p-msg">Te debo un mate porque…</label>
-          <textarea id="p-msg" maxlength="260" rows="5" placeholder="Desde que nos recibimos te estoy prometiendo una juntada…" required></textarea>
-          <div class="ayuda">
-            <button type="button" id="inspirar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg>No sé cómo arrancar</button>
-            <span id="cuenta-car">0 / 260</span>
+    <div class="est-grid">
+      <div class="est-vista">
+        <div class="pc" id="pc" data-tema="crema" data-cursor="Girar">
+          <div class="pc-in" id="pc-in">
+            <div class="pc-cara pc-frente">
+              <div class="pc-top"><span>Buzón Romance · Postal N° <b id="pv-num">0427</b></span><svg class="pc-sello"><use id="pv-sello" href="#s-mate"/></svg></div>
+              <p class="pc-titulo">Te debo<br>un mate,</p>
+              <p class="pc-para" id="pv-para">Mili</p>
+              <div class="pc-pie"><img src="assets/logo.png" alt=""><span id="pv-desde">desde hace seis meses</span></div>
+              <svg class="pc-mata" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="38" fill="none" stroke="currentColor" stroke-width="1.5"/><path id="arc" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0" fill="none"/><text font-family="Montserrat,sans-serif" font-weight="800" font-size="9" letter-spacing="2.5" fill="currentColor"><textPath href="#arc">BUZÓN ROMANCE · LA DEUDA MÁS LINDA DE PAGAR · </textPath></text><text x="60" y="57" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="13" fill="currentColor">AMBA</text><text x="60" y="72" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="9" fill="currentColor">2027</text></svg>
+            </div>
+            <div class="pc-cara pc-dorso">
+              <p class="pc-msg" id="pv-msg">Tu mensaje va a aparecer acá.</p>
+              <dl class="pc-datos">
+                <div id="pv-cuando-f"><dt>¿Cuándo lo pagamos?</dt><dd id="pv-cuando">Vos decime</dd></div>
+                <div id="pv-lugar-f" hidden><dt>¿Dónde?</dt><dd id="pv-lugar"></dd></div>
+              </dl>
+              <p class="pc-firma" id="pv-de">Tu firma</p>
+            </div>
           </div>
         </div>
+        <button class="btn-txt" id="flip" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.700L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.700L3 16M3 21v-5h5"/></svg>Dar vuelta la postal</button>
       </div>
-      <div class="der">
-        <div class="campo">
-          <label for="p-desde">Desde cuándo te lo debo</label>
-          <input id="p-desde" maxlength="40" placeholder="hace seis meses">
-        </div>
-        <div class="campo">
-          <label for="p-cuando">¿Cuándo lo pagamos?</label>
-          <input id="p-cuando" maxlength="40" placeholder="este viernes">
-          <div class="minichips" id="cuandos">
-            <button type="button">este viernes</button><button type="button">el domingo a la tarde</button><button type="button">mañana, sin celulares</button><button type="button">cuando digas</button>
-          </div>
-        </div>
-        <div class="campo">
-          <label for="p-de">Firma</label>
-          <input id="p-de" maxlength="24" placeholder="Sofi" required>
-        </div>
-        <div class="sellos" id="sellos" role="group" aria-label="Elegí la estampilla">
-          <span>Estampilla</span>
-          <button type="button" data-s="mate" aria-pressed="true" aria-label="Mate"><svg viewBox="0 0 60 72"><use href="#s-mate"/></svg></button>
-          <button type="button" data-s="hoja" aria-label="Hoja de yerba"><svg viewBox="0 0 60 72"><use href="#s-hoja"/></svg></button>
-          <button type="button" data-s="termo" aria-label="Termo"><svg viewBox="0 0 60 72"><use href="#s-termo"/></svg></button>
-          <button type="button" data-s="abrazo" aria-label="Abrazo"><svg viewBox="0 0 60 72"><use href="#s-abrazo"/></svg></button>
-        </div>
-      </div>
-    </form>
 
-    <div class="enviar">
-      <p class="error" id="error" role="alert"></p>
-      <button class="btn btn-rojo" id="echar" type="submit" form="f-postal">Echar al buzón
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
-      <small>No guardamos tu carta ni te pedimos datos: viaja escrita dentro del link.</small>
+      <form class="est-panel" id="f-est" autocomplete="off" novalidate>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-tab="0"><i>1</i>Quién</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="1"><i>2</i>Mensaje</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="2"><i>3</i>Diseño</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="3"><i>4</i>Cuándo</button>
+        </div>
+
+        <div class="tab-p on" data-p="0">
+          <label class="campo-l" for="e-para">Para</label>
+          <input class="in" id="e-para" maxlength="22" placeholder="Mili">
+          <span class="campo-l">Es mi…</span>
+          <div class="opc" id="e-rel" role="group" aria-label="Relación">
+            <button type="button" data-v="amigx" aria-pressed="true">Amiga/o</button><button type="button" data-v="abu">Abuela/o</button><button type="button" data-v="pareja">Pareja</button><button type="button" data-v="viejx">Vieja/o</button><button type="button" data-v="hermanx">Hermana/o</button><button type="button" data-v="compa">Compa</button>
+          </div>
+          <label class="campo-l" for="e-de">Firma</label>
+          <input class="in" id="e-de" maxlength="22" placeholder="Sofi">
+          <button type="button" class="btn btn-selva sig" data-ir="1">Seguir <svg><use href="#i-flecha"/></svg></button>
+        </div>
+
+        <div class="tab-p" data-p="1">
+          <span class="campo-l">Tono</span>
+          <div class="opc" id="e-tono" role="group" aria-label="Tono">
+            <button type="button" data-v="tierno" aria-pressed="true">Tierno</button><button type="button" data-v="gracioso">Gracioso</button><button type="button" data-v="directo">Directo</button><button type="button" data-v="nostalgico">Nostálgico</button>
+          </div>
+          <button type="button" class="btn btn-linea magia" id="e-gen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.800 5.400L19 9l-5.200 1.600L12 16l-1.800-5.400L5 9l5.200-1.600zM19 14l.900 2.600L22 17.500l-2.100.900L19 21l-.900-2.600L16 17.500l2.100-.900z"/></svg><span>Escribila por mí</span></button>
+          <label class="campo-l" for="e-msg">Tu mensaje <output id="e-cont">0 / 240</output></label>
+          <textarea class="in ta" id="e-msg" maxlength="240" rows="5" placeholder="Te debo un mate porque…"></textarea>
+          <button type="button" class="btn btn-selva sig" data-ir="2">Seguir <svg><use href="#i-flecha"/></svg></button>
+        </div>
+
+        <div class="tab-p" data-p="2">
+          <span class="campo-l">Color</span>
+          <div class="temas" id="e-tema" role="group" aria-label="Color de la postal">
+            <button type="button" data-v="crema" aria-pressed="true" aria-label="Crema" style="--c:#FBF7EF;--k:#C41E17"></button>
+            <button type="button" data-v="rojo" aria-label="Rojo" style="--c:#C41E17;--k:#D9C300"></button>
+            <button type="button" data-v="selva" aria-label="Verde selva" style="--c:#006456;--k:#D9C300"></button>
+            <button type="button" data-v="noche" aria-label="Noche" style="--c:#14201B;--k:#57B378"></button>
+            <button type="button" data-v="amarillo" aria-label="Amarillo" style="--c:#D9C300;--k:#14532C"></button>
+          </div>
+          <span class="campo-l">Estampilla</span>
+          <div class="sellos" id="e-sello" role="group" aria-label="Estampilla">
+            <button type="button" data-v="mate" aria-pressed="true" aria-label="Mate"><svg viewBox="0 0 60 72"><use href="#s-mate"/></svg></button>
+            <button type="button" data-v="hoja" aria-label="Hoja"><svg viewBox="0 0 60 72"><use href="#s-hoja"/></svg></button>
+            <button type="button" data-v="termo" aria-label="Termo"><svg viewBox="0 0 60 72"><use href="#s-termo"/></svg></button>
+            <button type="button" data-v="abrazo" aria-label="Abrazo"><svg viewBox="0 0 60 72"><use href="#s-abrazo"/></svg></button>
+          </div>
+          <label class="campo-l" for="e-desde">Te lo debo desde…</label>
+          <input class="in" id="e-desde" maxlength="34" placeholder="hace seis meses">
+          <button type="button" class="btn btn-selva sig" data-ir="3">Seguir <svg><use href="#i-flecha"/></svg></button>
+        </div>
+
+        <div class="tab-p" data-p="3">
+          <span class="campo-l">¿Cuándo lo pagamos?</span>
+          <div class="opc" id="e-rapidos" role="group" aria-label="Fechas rápidas"></div>
+          <label class="campo-l" for="e-fecha">O elegí día y hora</label>
+          <input class="in" id="e-fecha" type="datetime-local">
+          <label class="campo-l" for="e-lugar">¿Dónde? <small>(opcional)</small></label>
+          <input class="in" id="e-lugar" maxlength="34" placeholder="En casa, pongo la pava yo">
+          <p class="error" id="e-error" role="alert"></p>
+          <button class="btn btn-rojo btn-xl echar" type="submit" data-mag>Echar al buzón <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+          <p class="mini">No guardamos tu postal ni te pedimos datos: viaja escrita dentro del link.</p>
+        </div>
+      </form>
     </div>
   </div>
 </section>
 
-<!-- ============ CÓMO FUNCIONA ============ -->
-<section class="como" id="accion">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="kicker">La acción</p>
-      <h2 class="titulo" style="margin-top:10px">Buzones para las juntadas que quedaron en visto.</h2>
-      <p class="bajada" style="margin-top:14px">«Te debo unos mates» es la frase con la que postergamos a alguien sin soltarlo. Romance puso buzones para que deje de ser una frase.</p>
-    </div>
-    <div class="pasos">
-      <article class="paso reveal"><div class="n"></div><div><h3>Escribís la carta</h3><p>Acá, desde el celu, o a mano en un Buzón Romance. Para quién, desde cuándo y cuándo lo pagan.</p></div></article>
-      <article class="paso reveal"><div class="n"></div><div><h3>Te llevás la yerba</h3><p>En las islas y en el Kiosco, quien deja su carta se lleva una muestra de 100 g para pagar la deuda.</p></div></article>
-      <article class="paso reveal"><div class="n"></div><div><h3>La deuda se paga</h3><p>Algunas cartas las entregamos en persona: alguien la lee y quien la escribió aparece con el mate cebado.</p></div></article>
-    </div>
-
-    <div class="donde-buzon reveal">
-      <h3>Dónde hay un Buzón Romance</h3>
-      <div class="lugares">
-        <article class="lugar a">
-          <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20h12l10 44h44l8-30H28"/><circle cx="38" cy="80" r="6"/><circle cx="70" cy="80" r="6"/></svg>
-          <small>En el súper</small><h4>Islas en Coto y Jumbo</h4><p>Miércoles y jueves, en sucursales del AMBA. Buscá el buzón rojo al lado de la góndola de yerbas.</p>
-        </article>
-        <article class="lugar b">
-          <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 34h56v36H6zM62 46h18l14 12v12H62"/><circle cx="26" cy="74" r="8"/><circle cx="76" cy="74" r="8"/></svg>
-          <small>En la calle</small><h4>Kiosco itinerante</h4><p>Un camión de Romance en plazas y universidades. 10 jornadas entre abril y junio de 2027.</p>
-        </article>
-        <article class="lugar c">
-          <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="18" width="84" height="54" rx="6"/><path d="M42 34v22l20-11zM34 88h32"/></svg>
-          <small>En el stream</small><h4>El Buzón al aire</h4><p>Cartas reales leídas en vivo en Nadie Dice Nada (Luzu TV) y menciones en Paren la Mano (Vorterix).</p>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ HISTORIAS ============ -->
+<!-- HISTORIAS (mazo) -->
 <section class="historias" id="historias">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="kicker" style="color:var(--rojo-2)">Cartas que ya llegaron</p>
-      <h2 class="titulo" style="margin-top:10px">La deuda más linda de pagar.</h2>
+  <div class="wrap hist-grid">
+    <div>
+      <p class="kicker">Postales que ya llegaron</p>
+      <h2 class="titulo">La deuda <em>más linda</em> de pagar.</h2>
+      <p class="bajada">Tres historias de la campaña. Arrastrá cada postal para ver la siguiente.</p>
+      <div class="mazo-nav"><button id="mazo-ant" aria-label="Anterior"><svg style="transform:scaleX(-1)"><use href="#i-flecha"/></svg></button><span id="mazo-pos">1 / 4</span><button id="mazo-sig" aria-label="Siguiente"><svg><use href="#i-flecha"/></svg></button></div>
     </div>
-    <div class="carril" tabindex="0" aria-label="Cartas de la campaña">
-      <article class="h-postal"><q>Mili, desde que nos recibimos te estoy prometiendo una juntada. ¿Este viernes?</q><footer><b>Sofi → Mili</b><span>Amigas de la facu.<br>Terminó en abrazo.</span></footer></article>
-      <article class="h-postal"><q>Abu, desde que me mudé no tomamos más mates en tu cocina. Esta vez cebo yo.</q><footer><b>Tomi → la abu</b><span>Nieto y abuela.<br>Terminó en llanto.</span></footer></article>
-      <article class="h-postal"><q>Juan, vivimos juntos y te debo un mate. Suena ridículo, pero es así. ¿Mañana a la mañana, sin celulares?</q><footer><b>Cami → Juan</b><span>Conviven hace un año.<br>Terminó en beso.</span></footer></article>
-      <article class="h-postal tuya"><q>La próxima puede ser la tuya.</q><a class="btn" href="#buzon">Escribir mi carta</a></article>
+    <div class="mazo" id="mazo" data-cursor="Arrastrá">
+      <article class="naipe" data-tema="crema"><small>Amigas de la facu · terminó en abrazo</small><q>Mili, desde que nos recibimos te estoy prometiendo una juntada. ¿Este viernes?</q><b>Sofi → Mili</b></article>
+      <article class="naipe" data-tema="selva"><small>Nieto y abuela · terminó en llanto</small><q>Abu, desde que me mudé no tomamos más mates en tu cocina. Esta vez cebo yo.</q><b>Tomi → la abu</b></article>
+      <article class="naipe" data-tema="rojo"><small>Conviven hace un año · terminó en beso</small><q>Juan, vivimos juntos y te debo un mate. Suena ridículo, pero es así. ¿Mañana a la mañana, sin celulares?</q><b>Cami → Juan</b></article>
+      <article class="naipe" data-tema="amarillo"><small>La próxima</small><q>Puede ser la tuya.</q><a class="btn btn-selva btn-sm" href="#estudio">Escribir mi postal</a></article>
     </div>
   </div>
 </section>
 
-<!-- ============ PRODUCTOS ============ -->
-<section class="productos" id="productos">
+<!-- LAS YERBAS -->
+<section class="yerbas" id="yerbas">
   <div class="wrap">
-    <div class="reveal">
-      <p class="kicker">Paso 3 · La yerba</p>
-      <h2 class="titulo" style="margin-top:10px">Elegí con qué le pagás<span data-nombre-a></span>.</h2>
-      <p class="bajada" style="margin-top:14px">Cinco Romance, una para cada tipo de deuda.</p>
+    <p class="kicker">04 · Las yerbas</p>
+    <h2 class="titulo">Elegí con qué <em>le pagás.</em></h2>
+    <div class="y-escena" id="y-escena" data-cursor="Deslizá">
+      <span class="y-fondo" id="y-fondo" aria-hidden="true">TRADICIONAL</span>
+      <button class="y-fl y-ant" id="y-ant" aria-label="Yerba anterior"><svg style="transform:scaleX(-1)"><use href="#i-flecha"/></svg></button>
+      <div class="y-pack" id="y-pack"><img id="y-img" src="assets/pack-tradicional.png" alt="Romance Tradicional" width="340" height="494"></div>
+      <button class="y-fl y-sig" id="y-sig" aria-label="Yerba siguiente"><svg><use href="#i-flecha"/></svg></button>
+      <div class="y-info" aria-live="polite">
+        <small id="y-tag">La de la campaña · 500 g y 1 kg</small>
+        <h3 id="y-nom">Tradicional</h3>
+        <p id="y-desc">Elaborada con palo. La de la ronda de siempre.</p>
+        <p class="y-deuda" id="y-deuda">Para la deuda clásica: «tenemos que vernos».</p>
+      </div>
     </div>
-    <div class="prod-carril" id="prods">
-      <article class="prod t"><span class="tag">La de la campaña</span><img src="assets/pack-tradicional.png" alt="Paquete de Romance Tradicional" loading="lazy" width="340" height="494"><small>500 g y 1 kg</small><h3>Tradicional</h3><p>Elaborada con palo. La de la ronda de siempre.</p><p class="deuda">Para la deuda clásica: «tenemos que vernos».</p></article>
-      <article class="prod s"><img src="assets/pack-suave.png" alt="Paquete de Romance Sabor Suave" loading="lazy" width="340" height="494"><small>Sabor suave</small><h3>Suave</h3><p>Para rondas largas y para el que recién arranca.</p><p class="deuda">Para la deuda con quien «no toma tanto mate».</p></article>
-      <article class="prod e"><img src="assets/pack-especial.png" alt="Paquete de Romance Especial" loading="lazy" width="340" height="494"><small>Molienda especial</small><h3>Especial</h3><p>La del paquete metalizado. Para lucirse cebando.</p><p class="deuda">Para la deuda grande: años sin verse.</p></article>
-      <article class="prod o"><img src="assets/pack-original.png" alt="Paquete de Romance Original" loading="lazy" width="340" height="494"><small>Elaborada con palo</small><h3>Original</h3><p>La receta de la familia, de Misiones a tu mesa.</p><p class="deuda">Para la deuda con la abu o el viejo.</p></article>
-      <article class="prod f"><img src="assets/pack-terere.png" alt="Paquete de Romance Tereré" loading="lazy" width="340" height="494"><small>Molienda para tereré</small><h3>Tereré</h3><p>Frío, con jugo y mucho hielo.</p><p class="deuda">Para la deuda de verano: plaza y reposera.</p></article>
-    </div>
-    <div class="puntos" id="puntos" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-  </div>
-</section>
+    <div class="y-tabs" id="y-tabs" role="tablist" aria-label="Variedades"></div>
 
-<!-- ============ SUPERMERCADOS ============ -->
-<section class="super" id="donde">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="kicker">Dónde conseguirla</p>
-      <h2 class="titulo" style="margin-top:10px">Supermercados adheridos.</h2>
-      <p class="bajada" style="margin-top:14px">Romance está en la góndola de yerbas de 70 supermercados del AMBA. Buscá el cartelito rojo con el QR: ahí también podés dejar tu carta.</p>
-    </div>
-    <div class="cadenas">
-      <article class="cadena reveal">
-        <h3 style="color:#D51E17">Coto</h3>
-        <ul><li>Góndola señalizada todos los días</li><li>Isla «Buzón Romance» miércoles y jueves</li><li>Muestra de 100 g para quien deja su carta</li></ul>
-        <a class="btn btn-linea" href="https://www.cotodigital.com.ar/" target="_blank" rel="noopener">Ir a Coto Digital</a>
-      </article>
-      <article class="cadena reveal">
-        <h3 style="color:#1E8A3C">Jumbo</h3>
-        <ul><li>Góndola señalizada todos los días</li><li>Isla «Buzón Romance» miércoles y jueves</li><li>Muestra de 100 g para quien deja su carta</li></ul>
-        <a class="btn btn-linea" href="https://www.jumbo.com.ar/" target="_blank" rel="noopener">Ir a Jumbo</a>
-      </article>
-    </div>
-    <div class="online reveal">
-      <h3>¿La deuda es urgente? Pedila online</h3>
-      <div class="fila">
-        <a href="https://www.rappi.com.ar/" target="_blank" rel="noopener">Rappi · llega en minutos</a>
-        <a href="https://www.pedidosya.com.ar/" target="_blank" rel="noopener">PedidosYa</a>
-        <a href="https://listado.mercadolibre.com.ar/yerba-mate-romance" target="_blank" rel="noopener">Mercado Libre</a>
+    <div class="ronda">
+      <div>
+        <h3>Armá la ronda</h3>
+        <p>¿Cuánta yerba hace falta para ponerse al día? Cálculo aproximado.</p>
+      </div>
+      <div class="ronda-ctrl">
+        <div class="paso-n"><span>Personas</span><div><button type="button" data-d="-1" data-t="per" aria-label="Menos personas">−</button><b id="r-per">2</b><button type="button" data-d="1" data-t="per" aria-label="Más personas">+</button></div></div>
+        <div class="paso-n"><span>Juntadas por mes</span><div><button type="button" data-d="-1" data-t="jun" aria-label="Menos juntadas">−</button><b id="r-jun">4</b><button type="button" data-d="1" data-t="jun" aria-label="Más juntadas">+</button></div></div>
+      </div>
+      <div class="ronda-res" aria-live="polite">
+        <b id="r-gr">200 g</b>
+        <span id="r-txt"></span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ CIERRE ============ -->
-<section class="cierre">
+<!-- JUEGO -->
+<section class="juego" id="juego">
+  <div class="wrap juego-grid">
+    <div>
+      <p class="kicker">05 · Práctica previa</p>
+      <h2 class="titulo">Cebá el mate <em>perfecto.</em></h2>
+      <p class="bajada">Antes de pagar la deuda, practicá. Primero frená el agua a la temperatura justa. Después mantené apretado para cebar y soltá antes de que se vuelque.</p>
+      <ol class="j-pasos"><li id="j-p1" class="on">Agua entre 70° y 82°</li><li id="j-p2">Cebar hasta la marca</li></ol>
+      <button class="btn btn-rojo btn-xl" id="j-btn" type="button">Empezar</button>
+      <p class="j-res" id="j-res" aria-live="polite"></p>
+      <p class="mini">Mejor racha: <b id="j-racha">0</b> mates perfectos</p>
+    </div>
+    <div class="j-mesa">
+      <div class="termo-m"><i id="j-aguja"></i><span>40°</span><span class="ok">70–82°</span><span>100°</span></div>
+      <svg class="j-mate" viewBox="0 0 200 240" aria-hidden="true">
+        <defs><clipPath id="clip-mate"><path d="M48 72h104l-10 112a30 30 0 0 1-30 26H88a30 30 0 0 1-30-26z"/></clipPath></defs>
+        <path id="j-chorro" d="M100 0v80" stroke="#BFE3E0" stroke-width="7" stroke-linecap="round" opacity="0"/>
+        <path d="M48 72h104l-10 112a30 30 0 0 1-30 26H88a30 30 0 0 1-30-26z" fill="#F4F2EA"/>
+        <g clip-path="url(#clip-mate)">
+          <path d="M40 215V150l120-46v111z" fill="#3F7A3A"/>
+          <path d="M40 150l120-46" stroke="#57B378" stroke-width="6"/>
+          <rect id="j-agua" x="40" y="210" width="120" height="0" fill="#6FAEAC" opacity=".78"/>
+          <path d="M40 92h120" stroke="#C41E17" stroke-width="2" stroke-dasharray="5 4"/><path d="M40 108h120" stroke="#C41E17" stroke-width="2" stroke-dasharray="5 4"/>
+        </g>
+        <rect x="40" y="62" width="120" height="14" rx="7" fill="#D6C0A0"/>
+        <path d="M124 70 168 4" stroke="#D9C300" stroke-width="7" stroke-linecap="round"/>
+        <g id="j-gotas" opacity="0" fill="#6FAEAC"><circle cx="36" cy="96" r="5"/><circle cx="166" cy="110" r="4"/><circle cx="30" cy="124" r="3"/><circle cx="172" cy="136" r="5"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- DÓNDE -->
+<section class="donde" id="donde">
   <div class="wrap">
-    <h2 class="reveal">Siempre hay tiempo para un mate.</h2>
-    <p class="mano reveal">#ElMateQueTeDebo</p>
+    <p class="kicker">06 · Dónde conseguirla</p>
+    <h2 class="titulo">Supermercados <em>adheridos.</em></h2>
+    <div class="estado" id="estado"><i></i><div><b id="est-t">—</b><span id="est-s"></span></div><div class="reloj" id="reloj" aria-hidden="true"></div></div>
+    <div class="cadenas">
+      <article class="cadena">
+        <h3 style="color:#D51E17">Coto</h3>
+        <ul><li>Góndola señalizada todos los días</li><li>Isla «Buzón Romance» miércoles y jueves</li><li>Muestra de 100 g para quien deja su postal</li></ul>
+        <div class="fila-btn"><a class="btn btn-selva btn-sm" href="https://www.google.com/maps/search/Coto+supermercado+cerca+de+mi" target="_blank" rel="noopener">Sucursal más cercana</a><a class="btn btn-linea btn-sm" href="https://www.cotodigital.com.ar/" target="_blank" rel="noopener">Comprar online</a></div>
+      </article>
+      <article class="cadena">
+        <h3 style="color:#1E8A3C">Jumbo</h3>
+        <ul><li>Góndola señalizada todos los días</li><li>Isla «Buzón Romance» miércoles y jueves</li><li>Muestra de 100 g para quien deja su postal</li></ul>
+        <div class="fila-btn"><a class="btn btn-selva btn-sm" href="https://www.google.com/maps/search/Jumbo+supermercado+cerca+de+mi" target="_blank" rel="noopener">Sucursal más cercana</a><a class="btn btn-linea btn-sm" href="https://www.jumbo.com.ar/" target="_blank" rel="noopener">Comprar online</a></div>
+      </article>
+    </div>
+    <div class="online">
+      <h3>¿La deuda es urgente? Pedila online</h3>
+      <div class="fila-btn"><a href="https://www.rappi.com.ar/" target="_blank" rel="noopener">Rappi · llega en minutos</a><a href="https://www.pedidosya.com.ar/" target="_blank" rel="noopener">PedidosYa</a><a href="https://listado.mercadolibre.com.ar/yerba-mate-romance" target="_blank" rel="noopener">Mercado Libre</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="cierre">
+  <div class="cierre-cinta" aria-hidden="true"><div id="cinta2"><span>Siempre hay tiempo para un mate. </span><span>Siempre hay tiempo para un mate. </span></div></div>
+  <div class="wrap cierre-in">
     <img src="assets/logo.png" alt="Yerba Mate Romance" width="420" height="149" loading="lazy">
+    <p class="hash">#ElMateQueTeDebo</p>
+    <a class="btn btn-crema btn-xl" href="#estudio" data-mag>Escribir mi postal</a>
     <p class="legal">Pieza de la campaña «El mate que te debo» (abril a junio de 2027). Proyecto académico: Trabajo Final de Publicidad, UADE. No es un sitio oficial de Yerba Mate Romance ni de Gerula S.A.; las marcas mencionadas pertenecen a sus titulares.</p>
   </div>
-</section>
+</footer>
 
-<div class="fija" id="fija"><a class="btn btn-rojo" href="#buzon">Escribir mi carta</a></div>
+<div class="fija" id="fija"><a class="btn btn-rojo" href="#estudio">Escribir mi postal</a></div>
 <div class="toast" id="toast" role="status"></div>
 
-<!-- ============ CAPA: ENVÍO ============ -->
-<div class="capa" id="capa-envio" role="dialog" aria-modal="true" aria-labelledby="t-listo">
+<!-- CAPA: ENVÍO -->
+<div class="capa" id="ov-envio" role="dialog" aria-modal="true" aria-labelledby="t-listo" data-lenis-prevent>
   <button class="x" data-cerrar aria-label="Cerrar">×</button>
   <div class="escena">
     <div class="envio">
@@ -600,259 +394,96 @@ section{padding-block:clamp(56px,10vw,104px);position:relative}
         <div class="cartita" id="cartita"></div>
         <svg viewBox="0 0 200 290" aria-hidden="true">
           <ellipse cx="100" cy="280" rx="74" ry="8" fill="rgba(27,42,36,.16)"/>
-          <rect x="84" y="206" width="32" height="70" fill="#1B2A24"/>
-          <rect x="62" y="268" width="76" height="12" rx="4" fill="#1B2A24"/>
+          <rect x="84" y="206" width="32" height="70" fill="#1B2A24"/><rect x="62" y="268" width="76" height="12" rx="4" fill="#1B2A24"/>
           <path d="M24 84a76 76 0 0 1 152 0v124a10 10 0 0 1-10 10H34a10 10 0 0 1-10-10z" fill="#C41E17"/>
           <path d="M24 84a76 76 0 0 1 152 0v8H24z" fill="#9E1510" opacity=".55"/>
           <rect x="46" y="70" width="108" height="16" rx="8" fill="#1B2A24"/>
-          <rect x="46" y="70" width="108" height="5" rx="2.5" fill="#000" opacity=".5"/>
           <rect x="36" y="110" width="128" height="74" rx="8" fill="#006456"/>
           <text x="100" y="204" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="11" letter-spacing="2.5" fill="#F4F2EA">BUZÓN</text>
         </svg>
         <img class="logo" src="assets/logo.png" alt="">
-        <div class="matasellos" id="matasellos"><span>Carta<b>recibida</b>Buzón Romance</span></div>
+        <div class="matasellos" id="matasellos"><span>Postal<b>recibida</b>Buzón Romance</span></div>
       </div>
       <div class="listo" id="listo">
-        <h2 class="titulo" id="t-listo">Ya está en el buzón.</h2>
-        <p class="bajada" style="text-align:center">Ahora mandale el sobre a <b id="l-para"></b>. Cuando lo abra, va a encontrar tu carta.</p>
-        <div class="acciones">
-          <a class="btn btn-wa" id="b-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.300-2 1.400-.5.1-1.200.1-1.900-.1-.4-.1-1-.3-1.700-.6-3-1.300-4.900-4.300-5-4.500-.2-.2-1.200-1.600-1.200-3s.8-2.200 1-2.500c.3-.3.6-.4.800-.4h.6c.2 0 .5-.1.7.5.3.7.9 2.200 1 2.400.1.2.1.4 0 .6-.3.6-.7.9-.9 1.200-.1.2-.3.4-.1.700.2.3.9 1.400 1.900 2.300 1.300 1.100 2.300 1.500 2.700 1.600.3.200.5.100.7-.100.2-.2.8-.900 1-1.300.2-.300.4-.300.7-.200.3.1 1.800.9 2.100 1 .3.2.5.2.6.4.1.100.1.700-.1 1.300z"/></svg>Enviar por WhatsApp</a>
-          <div class="dos">
-            <button class="btn btn-linea" id="b-copiar">Copiar link</button>
-            <button class="btn btn-linea" id="b-bajar">Bajar la postal</button>
-          </div>
-          <button class="linkazo" id="b-ver">Ver cómo le va a llegar</button>
+        <h2 class="titulo" id="t-listo">Ya está en <em>el buzón.</em></h2>
+        <p class="bajada">Ahora hacésela llegar a <b id="l-para"></b>. Elegí cómo.</p>
+        <a class="btn btn-wa btn-xl" id="b-wa" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <div class="acc-grid">
+          <button class="acc" id="b-copiar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar link</button>
+          <button class="acc" id="b-qr" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-4M14 20v1"/></svg>Mostrar QR</button>
+          <button class="acc" id="b-bajar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Bajar imagen</button>
+          <button class="acc" id="b-cal" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar</button>
+          <button class="acc" id="b-compartir" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.600 10.600 6.800-4M8.600 13.400l6.800 4"/></svg>Compartir</button>
+          <button class="acc" id="b-ver" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Ver cómo llega</button>
         </div>
+        <div class="qr-caja" id="qr-caja" hidden><div id="qr"></div><p>Que la otra persona lo escanee con la cámara.</p></div>
+        <div class="cal-caja" id="cal-caja" hidden><a class="btn btn-linea btn-sm" id="cal-g" target="_blank" rel="noopener">Google Calendar</a><button class="btn btn-linea btn-sm" id="cal-ics" type="button">Apple / Outlook (.ics)</button></div>
         <div class="muestra">
           <img src="assets/pack-tradicional.png" alt="">
           <div><b>¿Estás en una isla o en el Kiosco Romance?</b><span>Mostrá esta pantalla y llevate tu muestra de 100 g para pagar la deuda.</span></div>
         </div>
-        <a class="linkazo" href="#productos" data-cerrar>Elegir con qué yerba le pago</a>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ============ CAPA: CARTA RECIBIDA ============ -->
-<div class="capa recibida" id="capa-carta" role="dialog" aria-modal="true" aria-labelledby="t-sobre">
+<!-- CAPA: POSTAL RECIBIDA -->
+<div class="capa recibida" id="ov-carta" role="dialog" aria-modal="true" aria-labelledby="t-sobre" data-lenis-prevent>
   <button class="x" data-cerrar aria-label="Cerrar">×</button>
+  <canvas id="confeti" aria-hidden="true"></canvas>
   <div class="escena">
     <div class="sobre-wrap" id="sobre-wrap">
       <p class="k">Buzón Romance · Entrega N° <span id="r-num"></span></p>
-      <h2 id="t-sobre"><span id="r-para-t"></span>,<br>alguien te debe un mate.</h2>
+      <h2 id="t-sobre"><span id="r-para-t"></span>,<br>alguien te debe <em>un mate.</em></h2>
       <div class="sobre" id="sobre">
-        <div class="cuerpo"></div>
-        <div class="para">Para <span id="r-para-s"></span></div>
-        <div class="solapa"></div>
-        <button class="lacre" id="abrir">Abrir</button>
+        <div class="sobre-c"></div>
+        <div class="sobre-para">Para <b id="r-para-s"></b></div>
+        <div class="sobre-s"></div>
+        <button class="lacre" id="abrir" type="button">Abrir</button>
       </div>
     </div>
     <div class="carta-wrap" id="carta-wrap">
-      <article class="carta">
-        <div class="cab"><img src="assets/logo.png" alt="Yerba Mate Romance"><div class="sello-actual"><svg><use id="r-sello" href="#s-mate"/></svg></div></div>
-        <div class="cuerpo-carta" id="r-msg"></div>
-        <div class="datos">
-          <div id="r-desde-f">Te lo debo<b id="r-desde"></b></div>
-          <div id="r-cuando-f">¿Lo pagamos<b id="r-cuando"></b></div>
-        </div>
-        <div class="firma" id="r-de"></div>
+      <article class="carta" id="carta" data-tema="crema">
+        <div class="pc-top"><span>Buzón Romance · Postal N° <b id="r-num2"></b></span><svg class="pc-sello"><use id="r-sello" href="#s-mate"/></svg></div>
+        <p class="pc-titulo">Te debo<br>un mate,</p>
+        <p class="pc-para" id="r-para-c"></p>
+        <p class="pc-msg" id="r-msg"></p>
+        <dl class="pc-datos">
+          <div id="r-desde-f"><dt>Te lo debo</dt><dd id="r-desde"></dd></div>
+          <div id="r-cuando-f"><dt>¿Cuándo lo pagamos?</dt><dd id="r-cuando"></dd></div>
+          <div id="r-lugar-f"><dt>¿Dónde?</dt><dd id="r-lugar"></dd></div>
+        </dl>
+        <p class="pc-firma" id="r-de"></p>
         <div class="aceptada" id="aceptada">Deuda<br>aceptada</div>
       </article>
       <div class="resp" id="resp">
-        <a class="btn btn-rojo" id="b-acepto" target="_blank" rel="noopener">Acepto el mate</a>
-        <button class="btn btn-linea" id="b-yo">Yo también debo uno</button>
-        <p>Toda deuda de mate se paga con Romance. <a href="#productos" data-cerrar style="color:var(--amarillo);font-weight:700">Ver las yerbas</a></p>
+        <a class="btn btn-rojo btn-xl" id="b-acepto" target="_blank" rel="noopener">Acepto el mate</a>
+        <div class="resp-2">
+          <button class="btn btn-linea claro btn-sm" id="b-otro" type="button">Proponer otro día</button>
+          <button class="btn btn-linea claro btn-sm" id="b-agendar" type="button">Agendar</button>
+        </div>
+        <div class="otro-caja" id="otro-caja" hidden><input class="in" type="datetime-local" id="otro-fecha" aria-label="Otro día y hora"><a class="btn btn-crema btn-sm" id="otro-enviar" target="_blank" rel="noopener">Enviar propuesta</a></div>
+        <button class="btn-txt claro" id="b-yo" type="button">Yo también debo uno. Escribir mi postal</button>
       </div>
     </div>
   </div>
 </div>
 
-<script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const nf = new Intl.NumberFormat('es-AR');
-  const limpio = (v, n) => String(v ?? '').replace(/[\u0000-\u0009\u000B-\u001F]/g, '').trim().slice(0, n);
-  const SELLOS = ['mate', 'hoja', 'termo', 'abrazo'];
+<!-- LIBRETA DE DEUDAS -->
+<aside class="libreta" id="libreta" aria-labelledby="lib-t" data-lenis-prevent>
+  <div class="lib-cab"><h2 id="lib-t">Mis deudas</h2><button class="x2" data-cerrar-lib aria-label="Cerrar" type="button">×</button></div>
+  <p class="lib-res" id="lib-res"></p>
+  <ul class="lib-lista" id="lib-lista"></ul>
+  <p class="lib-vacio" id="lib-vacio">Todavía no echaste ninguna postal al buzón. Cuando lo hagas, queda anotada acá para que no se te pase pagarla.</p>
+  <a class="btn btn-rojo" href="#estudio" data-cerrar-lib>Anotar una deuda nueva</a>
+  <p class="mini">Se guardan solo en este dispositivo.</p>
+</aside>
+<div class="velo" id="velo" data-cerrar-lib></div>
 
-  /* ---- carta <-> link (sin servidor: la carta viaja en el hash) ---- */
-  const codificar = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  const decodificar = s => {
-    try {
-      const o = JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))));
-      const c = { p: limpio(o.p, 24), d: limpio(o.d, 24), m: limpio(o.m, 260), s: limpio(o.s, 40), c: limpio(o.c, 40), e: SELLOS.includes(o.e) ? o.e : 'mate' };
-      return c.p && c.d && c.m ? c : null;
-    } catch { return null; }
-  };
-  const linkDe = c => location.href.split('#')[0] + '#carta=' + codificar(c);
-
-  /* ---- toast ---- */
-  let tt; const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2200); };
-
-  /* ---- nombre que personaliza toda la página ---- */
-  const ponerNombre = n => {
-    n = limpio(n, 24);
-    $$('[data-nombre]').forEach(el => { el.dataset.def ??= el.textContent; el.textContent = n || el.dataset.def; });
-    $$('[data-nombre-a]').forEach(el => el.textContent = n ? ' a ' + n : '');
-    if (n && !$('#p-para').value) $('#p-para').value = n;
-  };
-  const quien = $('#quien');
-  const ejemplos = ['Mili', 'la abu', 'Juan', 'mi viejo', 'los pibes', 'Cami']; let ej = 0;
-  setInterval(() => { if (!quien.value && document.activeElement !== quien) quien.placeholder = ejemplos[++ej % ejemplos.length]; }, 1800);
-  quien.addEventListener('input', () => ponerNombre(quien.value));
-  $('#f-quien').addEventListener('submit', e => { e.preventDefault(); quien.blur(); $('#cuenta').scrollIntoView(); });
-  // tocar el hero saltea la intro
-  const hero = $('.hero'); const saltar = () => hero.classList.add('rapido');
-  hero.addEventListener('pointerdown', saltar, { once: true }); addEventListener('scroll', saltar, { once: true, passive: true });
-
-  /* ---- la cuenta ---- */
-  const animar = (el, hasta) => {
-    if (reduce) return el.textContent = nf.format(hasta);
-    const desde = +el.dataset.v || 0, t0 = performance.now();
-    el.dataset.v = hasta;
-    const paso = t => { const k = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - k, 3); el.textContent = nf.format(Math.round(desde + (hasta - desde) * e)); if (k < 1) requestAnimationFrame(paso); };
-    requestAnimationFrame(paso);
-  };
-  let desdeTxt = 'hace seis meses';
-  const calcular = s => { animar($('#c-sem'), s); animar($('#c-ron'), s); animar($('#c-mat'), s * 12); animar($('#c-chi'), s * 3); animar($('#c-ten'), Math.max(2, Math.round(s / 2))); };
-  $('#chips').addEventListener('click', e => {
-    const b = e.target.closest('.chip'); if (!b) return;
-    $$('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
-    desdeTxt = b.dataset.t; calcular(+b.dataset.s);
-    const d = $('#p-desde'); if (!d.dataset.tocado) d.value = desdeTxt;
-  });
-  $('#p-desde').addEventListener('input', e => e.target.dataset.tocado = 1);
-
-  /* ---- la postal ---- */
-  const msg = $('#p-msg'), car = $('#cuenta-car');
-  const contar = () => car.textContent = msg.value.length + ' / 260';
-  msg.addEventListener('input', contar);
-  const arranques = [
-    n => `${n}, desde que nos recibimos te estoy prometiendo una juntada. Ya fue: pongo la pava yo.`,
-    n => `${n}, hablamos todos los días y no nos vemos nunca. Te debo un mate y como tres horas de charla.`,
-    n => `${n}, te clavé el visto más veces de las que me gustaría admitir. Lo arreglo cebando.`,
-    n => `${n}, la última vez dijimos «la semana que viene». Fue hace bastante. Esta vez va en serio.`,
-    n => `${n}, te debo un mate, un abrazo y un par de explicaciones. Arranquemos por el mate.`,
-    n => `${n}, te extraño. Listo, lo dije. ¿Mates?`,
-  ]; let ia = -1;
-  $('#inspirar').addEventListener('click', () => { ia = (ia + 1) % arranques.length; msg.value = arranques[ia]($('#p-para').value.trim() || 'Che'); contar(); msg.focus(); });
-  $('#cuandos').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') $('#p-cuando').value = e.target.textContent; });
-  let sello = 'mate';
-  $('#sellos').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    sello = b.dataset.s; $$('#sellos button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    $('#sello-vista use').setAttribute('href', '#s-' + sello);
-  });
-
-  /* ---- capas ---- */
-  const abrirCapa = c => { c.classList.add('on'); c.scrollTop = 0; document.body.style.overflow = 'hidden'; $('.x', c).focus({ preventScroll: true }); };
-  const cerrarCapas = () => { $$('.capa').forEach(c => c.classList.remove('on')); document.body.style.overflow = ''; if (location.hash.startsWith('#carta=')) history.replaceState(null, '', location.pathname + location.search); };
-  $$('[data-cerrar]').forEach(b => b.addEventListener('click', cerrarCapas));
-  addEventListener('keydown', e => e.key === 'Escape' && cerrarCapas());
-
-  /* ---- echar al buzón ---- */
-  let carta = null;
-  $('#f-postal').addEventListener('submit', e => {
-    e.preventDefault();
-    const c = { p: limpio($('#p-para').value, 24), d: limpio($('#p-de').value, 24), m: limpio(msg.value, 260), s: limpio($('#p-desde').value, 40), c: limpio($('#p-cuando').value, 40), e: sello };
-    const falta = !c.p ? ['#p-para', '¿Para quién es? Falta el nombre.'] : !c.m ? ['#p-msg', 'La postal está en blanco. Dos líneas alcanzan.'] : !c.d ? ['#p-de', 'Falta tu firma, así sabe quién le debe el mate.'] : null;
-    if (falta) { $('#error').textContent = falta[1]; $(falta[0]).focus(); return; }
-    $('#error').textContent = ''; carta = c;
-    const link = linkDe(c);
-    $('#l-para').textContent = c.p;
-    $('#b-wa').href = 'https://wa.me/?text=' + encodeURIComponent(`${c.p}, te debo un mate. Te dejé una carta en el Buzón Romance, abrila acá:\n${link}`);
-    // reinicia la animación
-    const fig = $('#buzon-fig'), ct = $('#cartita'), ms = $('#matasellos'), li = $('#listo');
-    [fig, ms, li].forEach(x => x.classList.remove('salta', 'on')); ct.style.animation = 'none';
-    abrirCapa($('#capa-envio')); void fig.offsetWidth;
-    ct.style.animation = ''; fig.classList.add('salta'); ms.classList.add('on'); li.classList.add('on');
-  });
-  $('#b-copiar').addEventListener('click', async () => {
-    const link = linkDe(carta);
-    try { await navigator.clipboard.writeText(link); toast('Link copiado. Pegáselo donde quieras.'); }
-    catch { prompt('Copiá el link de tu carta:', link); }
-  });
-  $('#b-ver').addEventListener('click', () => { $('#capa-envio').classList.remove('on'); mostrarCarta(carta, true); });
-
-  /* ---- bajar la postal (PNG 1080x1350) ---- */
-  const envolver = (x, t, ancho) => { const out = []; for (const par of t.split('\n')) { let l = ''; for (const w of par.split(' ')) { const p = l ? l + ' ' + w : w; if (x.measureText(p).width > ancho && l) { out.push(l); l = w; } else l = p; } out.push(l); } return out; };
-  const dibujar = async (c, conLogo) => {
-    await document.fonts.ready;
-    const W = 1080, H = 1350, cv = Object.assign(document.createElement('canvas'), { width: W, height: H }), x = cv.getContext('2d');
-    x.fillStyle = '#EDE6DE'; x.fillRect(0, 0, W, H);
-    x.fillStyle = '#FBF7EF'; x.shadowColor = 'rgba(27,42,36,.25)'; x.shadowBlur = 50; x.shadowOffsetY = 20; x.fillRect(70, 70, W - 140, H - 140); x.shadowColor = 'transparent';
-    x.strokeStyle = 'rgba(0,100,86,.35)'; x.lineWidth = 3; x.strokeRect(92, 92, W - 184, H - 184);
-    x.fillStyle = '#C41E17'; x.font = '900 54px Montserrat, sans-serif'; x.fillText('EL MATE', 140, 200); x.fillText('QUE TE DEBO', 140, 258);
-    x.fillStyle = '#0F8B7A'; x.font = '700 22px Montserrat, sans-serif'; x.fillText('P O S T A L   ·   B U Z Ó N   R O M A N C E', 140, 304);
-    x.fillStyle = '#C41E17'; x.fillRect(800, 140, 140, 168); x.fillStyle = '#F4F2EA'; x.beginPath(); x.moveTo(836, 216); x.lineTo(904, 216); x.lineTo(896, 270); x.quadraticCurveTo(894, 284, 880, 284); x.lineTo(860, 284); x.quadraticCurveTo(846, 284, 844, 270); x.closePath(); x.fill();
-    x.strokeStyle = '#D9C300'; x.lineWidth = 7; x.lineCap = 'round'; x.beginPath(); x.moveTo(880, 214); x.lineTo(908, 162); x.stroke();
-    x.fillStyle = '#006456'; x.font = '800 22px Montserrat, sans-serif'; x.fillText('PARA', 140, 400);
-    x.fillStyle = '#1F3A8A'; x.font = '700 84px Caveat, cursive'; x.fillText(c.p, 230, 408);
-    x.font = '600 64px Caveat, cursive'; let y = 520;
-    const lineas = envolver(x, c.m, W - 280).slice(0, 8);
-    for (const l of lineas) { x.fillStyle = '#1F3A8A'; x.fillText(l, 140, y); x.fillStyle = 'rgba(0,100,86,.28)'; x.fillRect(140, y + 16, W - 280, 2.5); y += 78; }
-    y = Math.max(y + 20, 1010);
-    x.font = '800 22px Montserrat, sans-serif'; x.fillStyle = '#006456';
-    if (c.s) { x.fillText('TE LO DEBO', 140, y); x.font = '700 54px Caveat, cursive'; x.fillStyle = '#1F3A8A'; x.fillText(c.s, 300, y + 6); y += 64; }
-    if (c.c) { x.font = '800 22px Montserrat, sans-serif'; x.fillStyle = '#006456'; x.fillText('¿LO PAGAMOS', 140, y); x.font = '700 54px Caveat, cursive'; x.fillStyle = '#1F3A8A'; x.fillText(c.c + '?', 320, y + 6); }
-    x.save(); x.translate(W - 150, 1150); x.rotate(-.06); x.textAlign = 'right'; x.font = '700 92px Caveat, cursive'; x.fillStyle = '#1F3A8A'; x.fillText(c.d, 0, 0); x.restore();
-    x.fillStyle = '#006456'; x.fillRect(70, H - 150, W - 140, 80);
-    x.fillStyle = '#F4F2EA'; x.font = '800 26px Montserrat, sans-serif'; x.textAlign = 'center'; x.fillText('SIEMPRE HAY TIEMPO PARA UN MATE  ·  #ElMateQueTeDebo', W / 2, H - 100);
-    if (conLogo) { const im = $('.barra img'); x.drawImage(im, 560, 150, 210, 210 * im.naturalHeight / im.naturalWidth); }
-    return new Promise((ok, mal) => { try { cv.toBlob(b => b ? ok(b) : mal(), 'image/png'); } catch (e) { mal(e); } });
-  };
-  $('#b-bajar').addEventListener('click', async () => {
-    let blob; try { blob = await dibujar(carta, true); } catch { blob = await dibujar(carta, false); }
-    const archivo = new File([blob], 'el-mate-que-te-debo.png', { type: 'image/png' });
-    if (navigator.canShare?.({ files: [archivo] }) && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ files: [archivo], text: '#ElMateQueTeDebo' }); return; } catch {} }
-    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: archivo.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    toast('Postal descargada');
-  });
-
-  /* ---- carta recibida ---- */
-  let escribiendo;
-  const mostrarCarta = (c, demo) => {
-    clearInterval(escribiendo);
-    const capa = $('#capa-carta'), sobre = $('#sobre'), sw = $('#sobre-wrap'), cw = $('#carta-wrap');
-    sobre.classList.remove('abierto'); sw.classList.remove('fuera'); cw.classList.remove('on'); $('#resp').classList.remove('on'); $('#aceptada').classList.remove('on');
-    $('#r-para-t').textContent = c.p; $('#r-para-s').textContent = c.p; $('#r-de').textContent = c.d;
-    $('#r-num').textContent = String([...c.m].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 9000, 7) + 1000);
-    $('#r-sello').setAttribute('href', '#s-' + c.e);
-    $('#r-desde-f').hidden = !c.s; $('#r-desde').textContent = c.s;
-    $('#r-cuando-f').hidden = !c.c; $('#r-cuando').textContent = c.c + '?';
-    $('#r-msg').textContent = '';
-    $('#b-acepto').href = 'https://wa.me/?text=' + encodeURIComponent(`${c.d}, leí tu carta. Acepto el mate${c.c ? ': ' + c.c : ''}. Vos ponés la yerba (Romance), yo la pava. #ElMateQueTeDebo`);
-    $('#b-acepto').textContent = demo ? 'Acepto el mate (así responde)' : 'Acepto el mate';
-    abrirCapa(capa);
-    $('#abrir').onclick = () => {
-      sobre.classList.add('abierto');
-      setTimeout(() => {
-        sw.classList.add('fuera'); cw.classList.add('on');
-        const out = $('#r-msg'), fin = () => { out.textContent = c.m; $('#resp').classList.add('on'); };
-        if (reduce) return fin();
-        let i = 0; const cur = Object.assign(document.createElement('span'), { className: 'cursor' });
-        escribiendo = setInterval(() => { i += 2; out.textContent = c.m.slice(0, i); out.append(cur); if (i >= c.m.length) { clearInterval(escribiendo); fin(); } }, 34);
-      }, reduce ? 0 : 750);
-    };
-  };
-  const lluvia = () => { if (reduce) return; for (let i = 0; i < 26; i++) { const h = document.createElement('i'); h.className = 'hoja'; h.style.left = Math.random() * 100 + 'vw'; h.style.animationDuration = 1.8 + Math.random() * 2 + 's'; h.style.animationDelay = Math.random() * .6 + 's'; h.style.background = ['#14532C', '#57B378', '#006456', '#D9C300'][i % 4]; h.style.scale = .6 + Math.random() * .9; document.body.append(h); setTimeout(() => h.remove(), 4600); } };
-  $('#b-acepto').addEventListener('click', () => { $('#aceptada').classList.add('on'); lluvia(); });
-  $('#b-yo').addEventListener('click', () => { cerrarCapas(); $('#buzon').scrollIntoView(); });
-
-  const leerHash = () => { const m = location.hash.match(/^#carta=([\w-]+)$/); if (!m) return; const c = decodificar(m[1]); if (c) { saltar(); mostrarCarta(c, false); } };
-  addEventListener('hashchange', leerHash); leerHash();
-
-  /* ---- scroll: reveals, CTA fija, carrusel ---- */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
-  $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
-  const fija = $('#fija');
-  const ioF = new IntersectionObserver(es => es.forEach(e => { e.target.dataset.v = e.isIntersecting ? 1 : ''; fija.classList.toggle('on', !$('#inicio').dataset.v && !$('#buzon').dataset.v && scrollY > 200); }), { threshold: .05 });
-  ioF.observe($('#inicio')); ioF.observe($('#buzon'));
-  const prods = $('#prods'), puntos = $$('#puntos i'), cards = $$('.prod');
-  const ioP = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = cards.indexOf(e.target); puntos.forEach((p, j) => p.classList.toggle('on', i === j)); cards.forEach(c => c.classList.toggle('activo', c === e.target)); } }), { root: prods, threshold: .7 });
-  if (matchMedia('(max-width: 819px)').matches) cards.forEach(c => ioP.observe(c));
-})();
-</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/vendor/qrcode.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>

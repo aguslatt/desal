@@ -1,14 +1,45 @@
-# El mate que te debo · landing del QR (Yerba Mate Romance)
+# El mate que te debo · landing del QR
 
-Landing de la campaña (TIF Publicidad, UADE). Es a donde lleva el QR de los streamings, el Kiosco itinerante y las islas "Buzón Romance".
+Landing de la campaña «El mate que te debo» (Yerba Mate Romance, TIF Publicidad UADE). Es el destino del QR de los streamings, las islas BTL y el Kiosco Romance.
 
-- `index.html`: todo el sitio (HTML + CSS + JS, sin dependencias ni build).
-- `assets/`: logo, paquetes y tipografías (Montserrat, Caveat).
+Sitio estático, sin backend ni build: se sirve la carpeta tal cual (Vercel, Netlify, GitHub Pages).
 
-## Cómo funciona la carta
-No hay servidor. La postal se guarda dentro del link (`#carta=...`): quien la recibe abre el link y ve el sobre con su nombre. Por eso el QR y los links solo sirven con la página publicada (GitHub Pages, Vercel, etc.).
+## Qué tiene
 
-## Para editar
-- Supermercados y links de compra: sección `#donde` de `index.html`.
-- Productos: sección `#productos`.
-- Frases de "No sé cómo arrancar": array `arranques` en el script.
+- **Hero interactivo**: partículas de yerba que escriben las excusas de siempre y terminan en «Te debo un mate». Reaccionan al cursor y al toque.
+- **La cuenta**: nombre + tiempo sin verse imprimen un ticket con todo lo que se perdieron. Se comparte como imagen.
+- **La acción**: recorrido horizontal por la mecánica (postal, muestra de 100 g, entrega) y dónde hay un Buzón Romance.
+- **Estudio de postales**: postal 3D con vista previa en vivo, 5 diseños, 4 estampillas, redactor automático por vínculo y tono, fecha y lugar.
+- **Envío**: link por WhatsApp, copiar link, QR, imagen para historias, agendar (Google Calendar / .ics), compartir nativo.
+- **Recepción**: quien abre el link ve el sobre, lee la postal y responde (acepta, propone otro día, agenda).
+- **Mis deudas**: libreta local (localStorage) para marcar deudas pagadas.
+- **Yerbas**: las 5 variedades con selector animado y calculadora de ronda.
+- **Juego**: cebá el mate perfecto (temperatura + nivel), con racha guardada.
+- **Dónde conseguirla**: estado de las islas (cuenta regresiva al 5/4/2027, miércoles y jueves), Coto, Jumbo y compra online.
+- Sonido opcional, cursor propio en desktop, scroll suave, respeto de `prefers-reduced-motion`.
+
+## Cómo funciona la postal
+
+La postal viaja codificada en el hash de la URL (`#carta=...`), así que no se guarda nada en ningún servidor.
+
+## Estructura
+
+- `index.html`: contenido y estructura.
+- `assets/style.css`: estilos.
+- `assets/app.js`: toda la interacción.
+- `assets/vendor/`: GSAP + ScrollTrigger, Lenis, qrcode-generator.
+- `assets/fonts/`: Montserrat, Instrument Serif, DM Mono (locales).
+
+## Probar
+
+```bash
+python3 -m http.server 8765
+```
+
+## Pendiente de datos reales
+
+- Listado de las 70 sucursales adheridas (hoy: Coto y Jumbo con link a la más cercana).
+- Links de producto definitivos en Rappi, PedidosYa y Mercado Libre.
+- Textos de cada variedad validados por la marca.
+
+Proyecto académico. No es un sitio oficial de Yerba Mate Romance ni de Gerula S.A.
