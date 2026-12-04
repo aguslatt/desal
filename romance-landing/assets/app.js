@@ -15,11 +15,11 @@
 
   const SELLOS = ['mate', 'hoja', 'termo', 'abrazo'];
   const TEMAS = {
-    crema: { bg: '#FBF7EF', ink: '#1B2A24', ac: '#C41E17', mu: '#51615A' },
-    rojo: { bg: '#C41E17', ink: '#FFFFFF', ac: '#D9C300', mu: '#FFD9D6' },
-    selva: { bg: '#006456', ink: '#FFFFFF', ac: '#D9C300', mu: '#CFE6E1' },
-    noche: { bg: '#14201B', ink: '#F4F2EA', ac: '#57B378', mu: '#A5B4AA' },
-    amarillo: { bg: '#D9C300', ink: '#14201B', ac: '#14532C', mu: '#3D3A12' },
+    crema: { bg: '#FBF6F1', ink: '#2A1F1B', ac: '#A81414', ac2: '#17806F', mu: '#6A5A52' },
+    rojo: { bg: '#A81414', ink: '#FFF1E7', ac: '#FFF1E7', ac2: '#FFD9CD', mu: '#FFD9CD' },
+    selva: { bg: '#17806F', ink: '#FFF1E7', ac: '#FFF1E7', ac2: '#CDEBE4', mu: '#CDEBE4' },
+    noche: { bg: '#3A2219', ink: '#FFF1E7', ac: '#F0B49E', ac2: '#D9C7B4', mu: '#D9C7B4' },
+    amarillo: { bg: '#E8DED6', ink: '#2A1F1B', ac: '#17806F', ac2: '#A81414', mu: '#6A5A52' },
   };
 
   /* ================= sonido (WebAudio, apagado por defecto) ================= */
@@ -121,86 +121,28 @@
     });
   });
 
-  /* ================= hero: yerba que escribe ================= */
+  /* ================= hero: el sillón que se llena ================= */
   const hero = { arrancar() {}, pausar() {} };
   seguro('hero', () => {
-    const cv = $('#yerba'), ctx = cv.getContext('2d'), sec = $('#inicio');
-    const FASES = [
-      { l: ['TENEMOS', 'QUE VERNOS'], hora: 'mar 21:04', est: 'escribiendo…', pal: 0 },
-      { l: ['DALE,', 'ARREGLAMOS'], hora: 'mar 21:06', est: 'visto ✓✓', pal: 0 },
-      { l: ['LA SEMANA', 'QUE VIENE'], hora: 'dom 23:58', est: 'visto ✓✓', pal: 0 },
-      { l: ['TE DEBO', 'UN MATE'], hora: 'hoy', est: 'Es momento de pagarlo', pal: 1 },
-    ];
-    const PAL = [['#3F7A3A', '#57B378', '#14532C', '#8A9A5B'], ['#C41E17', '#D8271F', '#9E1510', '#C41E17']];
-    let W = 0, H = 0, dpr = 1, P = [], fase = 0, pal = 0, visible = true, corriendo = false, raf = 0, mx = -9999, my = -9999;
-    const off = document.createElement('canvas'), octx = off.getContext('2d', { willReadFrequently: true });
-
-    const muestrear = lineas => {
-      off.width = W; off.height = H; octx.clearRect(0, 0, W, H);
-      octx.font = '900 100px Montserrat, sans-serif';
-      const ancho = Math.max(...lineas.map(l => octx.measureText(l).width));
-      let fs = 100 * (W * (W < 700 ? .9 : .74)) / ancho;
-      fs = Math.min(fs, (H * .4) / (lineas.length * .9));
-      octx.font = `900 ${fs}px Montserrat, sans-serif`; octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.fillStyle = '#000';
-      const cy = H * .43, lh = fs * .9;
-      lineas.forEach((l, i) => octx.fillText(l, W / 2, cy + (i - (lineas.length - 1) / 2) * lh));
-      const d = octx.getImageData(0, 0, W, H).data, pts = [];
-      for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (d[(y * W + x) * 4 + 3] > 128) pts.push(x, y);
-      return pts;
+    const sec = $('#inicio'), caja = $('#hero-fotos'), fotos = $$('img', caja), dots = $$('#hero-dots button'), tip = $('#hero-tip');
+    const pilas = ['#hero-h', '#hero-l', '#hero-r'].map(q => $$(q + ' > *')), N = fotos.length;
+    let f = 0, st = null, auto = 0;
+    const ir = i => {
+      i = Math.max(0, Math.min(N - 1, i)); if (i === f) return; f = i;
+      fotos.forEach((el, k) => el.classList.toggle('on', k === i));
+      pilas.forEach(p => p.forEach((el, k) => el.classList.toggle('on', k === i)));
+      dots.forEach((d, k) => d.setAttribute('aria-current', k === i));
+      tip.textContent = i === N - 1 ? 'Ahora te toca a vos' : 'Seguí bajando: el sillón se llena';
     };
-    const apuntar = () => {
-      const pts = muestrear(FASES[fase].l), n = pts.length / 2;
-      if (!n) return;
-      const orden = P.map((_, i) => i).sort(() => Math.random() - .5);
-      const paso = Math.max(1, n / P.length);
-      orden.forEach((pi, k) => { const j = Math.floor((k * paso) % n) * 2; P[pi].tx = pts[j] + Math.random() * 1.6; P[pi].ty = pts[j + 1] + Math.random() * 1.6; });
-      pal = FASES[fase].pal;
-      $('#hero-hora').textContent = FASES[fase].hora; $('#hero-estado').textContent = FASES[fase].est;
-      $('#hero-chat').classList.toggle('fin', fase === FASES.length - 1);
-    };
-    const medir = () => {
-      const r = sec.getBoundingClientRect(); W = Math.round(r.width); H = Math.round(r.height); dpr = Math.min(devicePixelRatio || 1, 2);
-      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const N = W < 700 ? 1900 : 3600;
-      if (P.length !== N) P = Array.from({ length: N }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, tx: W / 2, ty: H / 2, c: i % 4, s: (W < 700 ? 1.9 : 2.3) + Math.random() * 1.3 }));
-      apuntar();
-    };
-    const dibujar = () => {
-      ctx.clearRect(0, 0, W, H);
-      const cols = PAL[pal];
-      for (let k = 0; k < 4; k++) { ctx.fillStyle = cols[k]; for (let i = k; i < P.length; i += 4) { const p = P[i]; ctx.fillRect(p.x, p.y, p.s, p.s); } }
-    };
-    const cuadro = () => {
-      const R = W < 700 ? 70 : 110, R2 = R * R;
-      for (let i = 0; i < P.length; i++) {
-        const p = P[i];
-        p.vx = (p.vx + (p.tx - p.x) * .05) * .84; p.vy = (p.vy + (p.ty - p.y) * .05) * .84;
-        const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
-        if (d2 < R2 && d2 > .01) { const d = Math.sqrt(d2), f = (1 - d / R) * 5; p.vx += dx / d * f; p.vy += dy / d * f; }
-        p.x += p.vx; p.y += p.vy;
-      }
-      dibujar();
-      raf = corriendo && visible ? requestAnimationFrame(cuadro) : 0;
-    };
-    const mover = () => { if (corriendo && visible && !raf) raf = requestAnimationFrame(cuadro); };
-    const local = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    cv.addEventListener('pointermove', e => { [mx, my] = local(e); });
-    cv.addEventListener('pointerleave', () => { mx = my = -9999; });
-    cv.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') mx = my = -9999; });
-    cv.addEventListener('pointerdown', e => {
-      const [x, y] = local(e); sfx('pop');
-      for (const p of P) { const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1; if (d < 190) { const f = (1 - d / 190) * (14 + Math.random() * 18); p.vx += dx / d * f; p.vy += dy / d * f; } }
-    });
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; mover(); }).observe(sec);
-    let tr; addEventListener('resize', () => { clearTimeout(tr); tr = setTimeout(() => { const w = Math.round(sec.getBoundingClientRect().width); if (w !== W || !('ontouchstart' in window)) { medir(); if (reduce) fijar(); } }, 200); });
-    const fijar = () => { P.forEach(p => { p.x = p.tx; p.y = p.ty; }); dibujar(); };
-    hero.pausar = si => { corriendo = !si; mover(); };
-    hero.arrancar = rapido => {
-      if (reduce || rapido) { fase = FASES.length - 1; medir(); if (reduce) return fijar(); corriendo = true; return mover(); }
-      fase = 0; medir(); corriendo = true; mover();
-      const sig = () => { if (fase >= FASES.length - 1) return; fase++; apuntar(); setTimeout(sig, fase === FASES.length - 1 ? 0 : 2100); };
-      setTimeout(sig, 2100);
-    };
+    if (hasGsap && !reduce) st = ScrollTrigger.create({ trigger: sec, start: 'top top', end: () => '+=' + Math.round(innerHeight * .75 * (N - 1)), pin: true, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: t => ir(Math.round(t.progress * (N - 1))) });
+    else { tip.textContent = 'Tocá los puntos para ver las historias'; hero.arrancar = () => { auto = setInterval(() => ir((f + 1) % N), 4200); }; }
+    dots.forEach((d, k) => d.addEventListener('click', () => {
+      sfx('tic');
+      if (!st) { clearInterval(auto); return ir(k); }
+      const y = st.start + (st.end - st.start) * (k / (N - 1)) + 2;
+      lenis ? lenis.scrollTo(y, { duration: 1 }) : scrollTo({ top: y, behavior: 'smooth' });
+    }));
+    if (fino && !reduce) sec.addEventListener('pointermove', e => caja.style.setProperty('--px', ((e.clientX / innerWidth - .5) * -16).toFixed(1) + 'px'));
   });
 
   /* ================= loader ================= */
@@ -221,7 +163,7 @@
     if (!hasGsap) return;
     const nav = $('#nav');
     gsap.to('#nav-prog', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
-    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { nav.classList.toggle('solida', s.scroll() > 40); nav.classList.toggle('oculta', s.direction === 1 && s.scroll() > innerHeight); } });
+    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { nav.classList.toggle('solida', s.scroll() > 40); nav.classList.toggle('oculta', s.direction === 1 && s.scroll() > innerHeight * 3.4); } });
 
     // manifiesto: las palabras se encienden
     const mt = $('#mani-txt');
@@ -261,7 +203,7 @@
     // CTA fija en mobile
     const fija = $('#fija'); let enEstudio = false;
     new IntersectionObserver(es => { enEstudio = es[0].isIntersecting; }, { threshold: .05 }).observe($('#estudio'));
-    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => fija.classList.toggle('on', s.scroll() > innerHeight * .9 && !enEstudio) });
+    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => fija.classList.toggle('on', s.scroll() > innerHeight * 3.4 && !enEstudio) });
   });
 
   /* ================= la cuenta ================= */
@@ -292,19 +234,21 @@
   });
   const dibujarTicket = async () => {
     if (document.fonts) await document.fonts.ready;
-    const W = 1080, H = 1350, cv = Object.assign(document.createElement('canvas'), { width: W, height: H }), x = cv.getContext('2d');
-    x.fillStyle = '#006456'; x.fillRect(0, 0, W, H);
-    x.fillStyle = '#FFFDF6'; x.fillRect(150, 110, 780, 1130);
-    x.fillStyle = '#C41E17'; x.textAlign = 'center'; x.font = '900 58px Montserrat, sans-serif'; x.fillText('CUENTA PENDIENTE', W / 2, 220);
-    x.fillStyle = '#666'; x.font = '400 28px "DM Mono", monospace'; x.fillText('Romance · Mesa para 2 · N° ' + $('#t-num').textContent, W / 2, 270); x.fillText('Cliente: ' + $('#t-cli').textContent, W / 2, 310);
-    const linea = y => { x.strokeStyle = '#999'; x.setLineDash([10, 8]); x.lineWidth = 2; x.beginPath(); x.moveTo(200, y); x.lineTo(880, y); x.stroke(); x.setLineDash([]); };
+    const W = 1080, H = 1350, cv = Object.assign(document.createElement('canvas'), { width: W, height: H }), x = cv.getContext('2d'), F = 'Montserrat, sans-serif';
+    x.fillStyle = '#E8DED6'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#FFFFFF'; x.fillRect(150, 110, 780, 1120);
+    x.fillStyle = '#A81414'; x.textAlign = 'center'; x.font = '900 60px ' + F; x.fillText('CUENTA PENDIENTE', W / 2, 220);
+    x.fillStyle = '#6A5A52'; x.font = '500 24px ' + F; x.fillText('ROMANCE · MESA PARA 2 · N° ' + $('#t-num').textContent, W / 2, 268);
+    x.fillStyle = '#17806F'; x.font = '800 26px ' + F; x.fillText(('Cliente: ' + $('#t-cli').textContent).toUpperCase(), W / 2, 310);
+    const linea = y => { x.strokeStyle = 'rgba(58,34,25,.4)'; x.setLineDash([8, 8]); x.lineWidth = 2; x.beginPath(); x.moveTo(200, y); x.lineTo(880, y); x.stroke(); x.setLineDash([]); };
     linea(350); let y = 420;
-    $$('#ticket dl div').forEach(d => { x.fillStyle = '#222'; x.font = '400 32px "DM Mono", monospace'; x.textAlign = 'left'; x.fillText($('dt', d).textContent, 200, y); x.textAlign = 'right'; x.font = '500 32px "DM Mono", monospace'; const dd = $('dd', d); x.fillText(dd.dataset.k ? nf.format(Math.max(1, Math.round(semanas * +dd.dataset.k))) : dd.textContent, 880, y); y += 62; });
-    linea(y - 14); y += 70;
-    x.fillStyle = '#222'; x.textAlign = 'left'; x.font = '900 32px Montserrat, sans-serif'; x.fillText('TOTAL A PAGAR', 200, y); x.fillStyle = '#C41E17'; x.textAlign = 'right'; x.font = '900 92px Montserrat, sans-serif'; x.fillText('1 MATE', 880, y + 10);
-    x.fillStyle = '#222'; x.textAlign = 'center'; x.font = 'italic 400 50px "Instrument Serif", serif'; x.fillText('Te debía mucho más que un mate.', W / 2, y + 120); x.fillText('Por suerte se paga con uno.', W / 2, y + 178);
-    for (let i = 200; i < 880; i += 9) { x.fillStyle = '#222'; x.fillRect(i, y + 230, (i * 7) % 5 + 2, 60); }
-    x.fillStyle = '#D9C300'; x.font = '500 28px "DM Mono", monospace'; x.fillText('EL MATE QUE TE DEBO · YERBA MATE ROMANCE', W / 2, H - 50);
+    $$('#ticket dl div').forEach(d => { x.fillStyle = '#2A1F1B'; x.font = '500 30px ' + F; x.textAlign = 'left'; x.fillText($('dt', d).textContent, 200, y); x.textAlign = 'right'; x.fillStyle = '#17806F'; x.font = '800 30px ' + F; const dd = $('dd', d); x.fillText(dd.dataset.k ? nf.format(Math.max(1, Math.round(semanas * +dd.dataset.k))) : dd.textContent, 880, y); y += 62; });
+    linea(y - 14); y += 76;
+    x.fillStyle = '#2A1F1B'; x.textAlign = 'left'; x.font = '900 26px ' + F; x.fillText('TOTAL A PAGAR', 200, y); x.fillStyle = '#A81414'; x.textAlign = 'right'; x.font = '900 96px ' + F; x.fillText('1 MATE', 880, y + 12);
+    x.textAlign = 'center'; x.fillStyle = '#A81414'; x.font = '900 36px ' + F; x.fillText('TE DEBÍA MUCHO MÁS QUE UN MATE.', W / 2, y + 120);
+    x.fillStyle = '#17806F'; x.font = '300 32px ' + F; x.fillText('POR SUERTE SE PAGA CON UNO.', W / 2, y + 168);
+    for (let i = 200; i < 880; i += 9) { x.fillStyle = '#2A1F1B'; x.fillRect(i, y + 214, (i * 7) % 5 + 2, 56); }
+    x.fillStyle = '#17806F'; x.font = '800 30px ' + F; x.fillText('EL MATE QUE TE DEBO', W / 2, H - 62); x.font = '300 22px ' + F; x.fillText('YERBA MATE ROMANCE', W / 2, H - 30);
     return new Promise(ok => cv.toBlob(ok, 'image/png'));
   };
 
@@ -488,24 +432,21 @@
   const partir = (x, t, ancho) => { const out = []; for (const par of t.split('\n')) { let l = ''; for (const w of par.split(' ')) { const p = l ? l + ' ' + w : w; if (x.measureText(p).width > ancho && l) { out.push(l); l = w; } else l = p; } out.push(l); } return out; };
   async function dibujarPostal(c, conLogo) {
     if (document.fonts) await document.fonts.ready;
-    const W = 1080, H = 1920, tm = TEMAS[c.t], cv = Object.assign(document.createElement('canvas'), { width: W, height: H }), x = cv.getContext('2d'), M = 90;
+    const W = 1080, H = 1920, tm = TEMAS[c.t], cv = Object.assign(document.createElement('canvas'), { width: W, height: H }), x = cv.getContext('2d'), M = 96, F = 'Montserrat, sans-serif';
     x.fillStyle = tm.bg; x.fillRect(0, 0, W, H);
-    x.strokeStyle = tm.ac; x.globalAlpha = .35; x.lineWidth = 4; x.beginPath(); x.arc(W - 120, 1330, 250, 0, 7); x.stroke(); x.beginPath(); x.arc(W - 120, 1330, 180, 0, 7); x.stroke(); x.globalAlpha = 1;
-    x.fillStyle = tm.mu; x.font = '500 28px "DM Mono", monospace'; x.fillText('BUZÓN ROMANCE · POSTAL N° ' + hashNum(c.p + c.d), M, 170);
-    x.fillStyle = '#fff'; x.fillRect(W - M - 168, 96, 168, 200); x.fillStyle = '#C41E17'; x.fillRect(W - M - 156, 108, 144, 176);
-    x.fillStyle = '#F4F2EA'; x.beginPath(); x.moveTo(W - M - 120, 190); x.lineTo(W - M - 48, 190); x.lineTo(W - M - 58, 250); x.quadraticCurveTo(W - M - 60, 264, W - M - 74, 264); x.lineTo(W - M - 94, 264); x.quadraticCurveTo(W - M - 108, 264, W - M - 110, 250); x.closePath(); x.fill();
-    x.strokeStyle = '#D9C300'; x.lineWidth = 8; x.lineCap = 'round'; x.beginPath(); x.moveTo(W - M - 76, 188); x.lineTo(W - M - 44, 132); x.stroke();
-    x.fillStyle = tm.ac; x.font = '900 170px Montserrat, sans-serif'; x.fillText('TE DEBO', M - 8, 480); x.fillText('UN MATE,', M - 8, 630);
-    let fs = 280; x.font = `italic 400 ${fs}px "Instrument Serif", serif`; while (x.measureText(c.p).width > W - 2 * M && fs > 90) { fs -= 10; x.font = `italic 400 ${fs}px "Instrument Serif", serif`; }
-    x.fillStyle = tm.ink; x.fillText(c.p, M, 880);
-    x.font = '400 66px "Instrument Serif", serif'; let y = 1030;
-    for (const l of partir(x, c.m, W - 2 * M).slice(0, 8)) { x.fillText(l, M, y); y += 80; }
-    y = Math.max(y + 30, 1500); x.globalAlpha = .3; x.fillRect(M, y - 44, W - 2 * M, 2); x.globalAlpha = 1;
-    const dato = (k, v) => { if (!v) return; x.fillStyle = tm.mu; x.font = '500 26px "DM Mono", monospace'; x.fillText(k, M, y); x.fillStyle = tm.ink; x.font = '800 40px Montserrat, sans-serif'; x.fillText(v, M, y + 50); y += 112; };
+    x.textAlign = 'center';
+    if (conLogo) { const im = $(c.t === 'crema' || c.t === 'amarillo' ? '.hero-logo' : '.cierre-in img'), lw = 250; x.drawImage(im, W / 2 - lw / 2, 150, lw, lw * im.naturalHeight / im.naturalWidth); }
+    else { x.fillStyle = tm.ac2; x.font = '800 44px ' + F; x.fillText('YERBA MATE ROMANCE', W / 2, 210); }
+    x.fillStyle = tm.ac; x.font = '900 128px ' + F; x.fillText('TE DEBO', W / 2, 420); x.fillText('UN MATE,', W / 2, 540);
+    let fs = 120; const nom = c.p.toUpperCase(); x.font = `300 ${fs}px ${F}`; while (x.measureText(nom).width > W - 2 * M && fs > 60) { fs -= 6; x.font = `300 ${fs}px ${F}`; }
+    x.fillStyle = tm.ac2; x.fillText(nom, W / 2, 680);
+    x.fillStyle = tm.ink; x.font = '500 46px ' + F; let y = 840;
+    for (const l of partir(x, c.m, W - 2 * M).slice(0, 9)) { x.fillText(l, W / 2, y); y += 66; }
+    x.fillStyle = tm.ac; x.font = '900 46px ' + F; x.fillText('— ' + c.d.toUpperCase(), W / 2, y + 40);
+    y = Math.max(y + 130, 1400); x.fillStyle = tm.ink; x.globalAlpha = .25; x.fillRect(M, y - 60, W - 2 * M, 2); x.globalAlpha = 1;
+    const dato = (k, v) => { if (!v) return; x.fillStyle = tm.mu; x.font = '700 22px ' + F; x.fillText(k, W / 2, y); x.fillStyle = tm.ink; x.font = '800 38px ' + F; x.fillText(v, W / 2, y + 48); y += 112; };
     dato('TE LO DEBO', c.s); dato('¿CUÁNDO LO PAGAMOS?', fecha(c.w) || 'Vos decime'); dato('¿DÓNDE?', c.l);
-    x.fillStyle = tm.ac; x.textAlign = 'right'; x.font = 'italic 400 130px "Instrument Serif", serif'; x.fillText(c.d, W - M, 1740);
-    x.textAlign = 'left'; x.fillStyle = tm.mu; x.font = '500 26px "DM Mono", monospace'; x.fillText('SIEMPRE HAY TIEMPO PARA UN MATE · #ElMateQueTeDebo', M, H - 70);
-    if (conLogo) { const im = $('.nav-logo img'); x.drawImage(im, M, 230, 230, 230 * im.naturalHeight / im.naturalWidth); }
+    x.fillStyle = tm.ac2; x.font = '800 34px ' + F; x.fillText('EL MATE QUE TE DEBO', W / 2, H - 96); x.font = '300 24px ' + F; x.fillText('SIEMPRE HAY TIEMPO PARA UN MATE', W / 2, H - 56);
     return new Promise((ok, mal) => { try { cv.toBlob(b => b ? ok(b) : mal(new Error('sin blob')), 'image/png'); } catch (e) { mal(e); } });
   }
 
@@ -544,7 +485,7 @@
   }
   const confeti = () => {
     if (reduce) return;
-    const cv = $('#confeti'), x = cv.getContext('2d'), W = cv.width = innerWidth, H = cv.height = innerHeight, cols = ['#14532C', '#57B378', '#D9C300', '#F4F2EA', '#C41E17'];
+    const cv = $('#confeti'), x = cv.getContext('2d'), W = cv.width = innerWidth, H = cv.height = innerHeight, cols = ['#17806F', '#7CC4A6', '#A81414', '#FFFFFF', '#D9A79A'];
     const h = Array.from({ length: 130 }, (_, i) => ({ x: Math.random() * W, y: -20 - Math.random() * H * .6, vx: (Math.random() - .5) * 2.4, vy: 2.5 + Math.random() * 4, r: Math.random() * 6, vr: (Math.random() - .5) * .3, s: 8 + Math.random() * 12, c: cols[i % 5] }));
     const t0 = performance.now();
     const paso = t => {
@@ -622,11 +563,11 @@
   /* ================= yerbas ================= */
   seguro('yerbas', () => {
     const Y = [
-      { id: 'tradicional', nom: 'Tradicional', tag: 'La de la campaña · 500 g y 1 kg', desc: 'Elaborada con palo. La de la ronda de siempre.', deuda: 'Para la deuda clásica: «tenemos que vernos».', col: '#C41E17' },
-      { id: 'suave', nom: 'Suave', tag: 'Sabor suave', desc: 'Para rondas largas y para quien recién arranca.', deuda: 'Para la deuda con quien «no toma tanto mate».', col: '#14532C' },
+      { id: 'tradicional', nom: 'Tradicional', tag: 'La de la campaña · 500 g y 1 kg', desc: 'Elaborada con palo. La de la ronda de siempre.', deuda: 'Para la deuda clásica: «tenemos que vernos».', col: '#A81414' },
+      { id: 'suave', nom: 'Suave', tag: 'Sabor suave', desc: 'Para rondas largas y para quien recién arranca.', deuda: 'Para la deuda con quien «no toma tanto mate».', col: '#1F6B3A' },
       { id: 'especial', nom: 'Especial', tag: 'Molienda especial', desc: 'La del paquete metalizado. Para lucirse cebando.', deuda: 'Para la deuda grande: años sin verse.', col: '#8C1D2A' },
       { id: 'original', nom: 'Original', tag: 'Elaborada con palo', desc: 'La receta de la familia, de Misiones a tu mesa.', deuda: 'Para la deuda con la abu o el viejo.', col: '#7A4A2A' },
-      { id: 'terere', nom: 'Tereré', tag: 'Molienda para tereré', desc: 'Frío, con jugo y mucho hielo.', deuda: 'Para la deuda de verano: plaza y reposera.', col: '#2F7F7C' },
+      { id: 'terere', nom: 'Tereré', tag: 'Molienda para tereré', desc: 'Frío, con jugo y mucho hielo.', deuda: 'Para la deuda de verano: plaza y reposera.', col: '#2B8C8A' },
     ];
     const sec = $('#yerbas'), img = $('#y-img'), pack = $('#y-pack'), tabs = $('#y-tabs'), esc = $('#y-escena'); let i = 0, ocupado = false;
     Y.forEach((y, k) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', k === 0); const im = Object.assign(new Image(), { src: `assets/pack-${y.id}.png`, alt: '' }); b.append(im, y.nom); b.onclick = () => ir(k, k > i ? 1 : -1); tabs.append(b); });

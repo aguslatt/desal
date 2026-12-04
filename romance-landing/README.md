@@ -6,7 +6,7 @@ Sitio estático, sin backend ni build: se sirve la carpeta tal cual (Vercel, Net
 
 ## Qué tiene
 
-- **Hero interactivo**: partículas de yerba que escriben las excusas de siempre y terminan en «Te debo un mate». Reaccionan al cursor y al toque.
+- **Hero**: el sillón de las gráficas, vacío; al bajar se llena con las parejas de la campaña y cambian titular y bajadas (textos del key visual).
 - **La cuenta**: nombre + tiempo sin verse imprimen un ticket con todo lo que se perdieron. Se comparte como imagen.
 - **La acción**: recorrido horizontal por la mecánica (postal, muestra de 100 g, entrega) y dónde hay un Buzón Romance.
 - **Estudio de postales**: postal 3D con vista previa en vivo, 5 diseños, 4 estampillas, redactor automático por vínculo y tono, fecha y lugar.
@@ -28,13 +28,19 @@ La postal viaja codificada en el hash de la URL (`#carta=...`), así que no se g
 - `assets/style.css`: estilos.
 - `assets/app.js`: toda la interacción.
 - `assets/vendor/`: GSAP + ScrollTrigger, Lenis, qrcode-generator.
-- `assets/fonts/`: Montserrat, Instrument Serif, DM Mono (locales).
+- `assets/fonts/`: Montserrat (local). Es la única tipografía en uso.
+- `assets/sillon-*.jpg`, `assets/kiosco.jpg`: fotos de las gráficas de la campaña (sin los textos encima).
+- `assets/logo-verde.png`, `assets/logo-blanco.png`: logotipo en los colores del key visual.
 
 ## Probar
 
 ```bash
 python3 -m http.server 8765
 ```
+
+## Look
+
+Sigue el key visual: fondo cálido de estudio, titulares en rojo (Montserrat Black), bajadas en verde (Montserrat Light), fotos del sillón y rojo pleno para la acción de calle.
 
 ## Pendiente de datos reales
 
