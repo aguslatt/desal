@@ -23,7 +23,7 @@
   };
 
   /* ================= sonido (WebAudio, apagado por defecto) ================= */
-  let actx = null, sonido = false, chorro = null;
+  let actx = null, sonido = false;
   const tono = (f0, f1, dur, tipo = 'sine', vol = .12) => {
     const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
     o.type = tipo; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
@@ -50,8 +50,6 @@
       if (tipo === 'mal') tono(180, 90, .3, 'sawtooth', .08);
     });
   };
-  const chorroOn = () => { if (sonido && actx && !chorro) chorro = ruido(1, 1400, .1, true); };
-  const chorroOff = () => { if (chorro) { try { chorro.s.stop(); } catch {} chorro = null; } };
   seguro('sonido', () => {
     const b = $('#snd');
     b.addEventListener('click', () => {
@@ -78,6 +76,17 @@
     if (!fino && navigator.canShare?.({ files: [archivo] })) { try { await navigator.share({ files: [archivo], text: '#ElMateQueTeDebo' }); return; } catch (e) { if (e.name === 'AbortError') return; } }
     bajar(blob, nombre); toast('Imagen descargada');
   };
+
+  const chispa = (x, y, n = 10) => {
+    if (reduce || !hasGsap) return;
+    const cols = ['#17806F', '#7CC4A6', '#A81414', '#F0B49E'];
+    for (let i = 0; i < n; i++) {
+      const h = document.createElement('i'); h.className = 'hojita'; h.style.cssText = `left:${x}px;top:${y}px;background:${cols[i % 4]}`; document.body.append(h);
+      gsap.to(h, { x: (Math.random() - .5) * 170, y: -30 - Math.random() * 120, rotation: Math.random() * 360, scale: .3, opacity: 0, duration: .7 + Math.random() * .5, ease: 'power2.out', onComplete: () => h.remove() });
+    }
+  };
+  const chispaEn = (el, n) => { const r = el.getBoundingClientRect(); chispa(r.left + r.width / 2, r.top + r.height / 2, n); };
+  document.addEventListener('click', e => { const b = e.target.closest('.btn-rojo, .btn-wa'); if (b) e.clientX ? chispa(e.clientX, e.clientY) : chispaEn(b); });
 
   /* ================= scroll suave ================= */
   let lenis = null;
@@ -136,12 +145,16 @@
     };
     if (hasGsap && !reduce) st = ScrollTrigger.create({ trigger: sec, start: 'top top', end: () => '+=' + Math.round(innerHeight * .75 * (N - 1)), pin: true, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: t => ir(Math.round(t.progress * (N - 1))) });
     else { tip.textContent = 'Tocá los puntos para ver las historias'; hero.arrancar = () => { auto = setInterval(() => ir((f + 1) % N), 4200); }; }
-    dots.forEach((d, k) => d.addEventListener('click', () => {
-      sfx('tic');
+    const saltar = k => {
+      k = Math.max(0, Math.min(N - 1, k)); sfx('tic');
       if (!st) { clearInterval(auto); return ir(k); }
       const y = st.start + (st.end - st.start) * (k / (N - 1)) + 2;
       lenis ? lenis.scrollTo(y, { duration: 1 }) : scrollTo({ top: y, behavior: 'smooth' });
-    }));
+    };
+    dots.forEach((d, k) => d.addEventListener('click', () => saltar(k)));
+    let tx = null, ty = 0;
+    sec.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+    sec.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) saltar(f + (dx < 0 ? 1 : -1)); }, { passive: true });
     if (fino && !reduce) sec.addEventListener('pointermove', e => caja.style.setProperty('--px', ((e.clientX / innerWidth - .5) * -16).toFixed(1) + 'px'));
   });
 
@@ -193,9 +206,14 @@
 
     // reveals
     if (!reduce) {
-      const rev = $$('main section:not(.hero):not(.accion) :is(.kicker,.titulo,.bajada), .cadena, .estado, .ronda, .est-panel, .est-vista, .online, .mazo, .impresora, .j-mesa, .cierre-in > *');
+      const rev = $$('main section:not(.hero):not(.accion) :is(.kicker,.bajada), .cadena, .estado, .ronda, .est-panel, .est-vista, .online, .mazo, .impresora, .traga, .exc-muro, .y-quien, .cierre-in > *');
       rev.forEach(el => el.classList.add('rev'));
       ScrollTrigger.batch(rev, { start: 'top 90%', once: true, onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: .09, overwrite: true }) });
+      const mascara = nodo => [...nodo.childNodes].forEach(h => {
+        if (h.nodeType === 3) { const f = document.createDocumentFragment(); h.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) return f.append(' '); const o = document.createElement('span'), i = document.createElement('span'); o.className = 'tw'; i.textContent = t; o.append(i); f.append(o); }); h.replaceWith(f); }
+        else if (h.nodeType === 1 && h.tagName !== 'BR') mascara(h);
+      });
+      $$('main section:not(.hero):not(.accion) .titulo').forEach(t => { mascara(t); gsap.from($$('.tw > span', t), { yPercent: 118, duration: .95, ease: 'power4.out', stagger: .07, scrollTrigger: { trigger: t, start: 'top 90%', once: true } }); });
       gsap.from('#ticket', { yPercent: -102, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: '.impresora', start: 'top 72%', once: true }, onStart: () => sfx('papel') });
     }
     $('.impresora').style.clipPath = 'inset(0 -30px -60px -30px)';
@@ -575,16 +593,18 @@
     const ir = (k, dir) => {
       k = (k + Y.length) % Y.length; if (k === i || ocupado) return; i = k; const y = Y[k];
       $$('button', tabs).forEach((b, j) => { b.setAttribute('aria-selected', j === k); if (j === k) tabs.scrollTo({ left: b.offsetLeft - tabs.clientWidth / 2 + b.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' }); });
+      $$('#y-quien button').forEach((b, j) => b.setAttribute('aria-pressed', j === k));
       sec.style.setProperty('--yb', y.col); sfx('pop');
       if (!hasGsap || reduce) return textos(y);
       ocupado = true;
       gsap.timeline({ onComplete: () => { ocupado = false; } })
         .to(pack, { x: -dir * 160, rotation: -dir * 18, opacity: 0, duration: .28, ease: 'power2.in' })
-        .to('.y-info > *, #y-fondo', { opacity: 0, y: 14, duration: .2, stagger: .02 }, 0)
+        .to('.y-info > *', { opacity: 0, y: 14, duration: .2, stagger: .02 }, 0).to('#y-fondo', { opacity: 0, duration: .2 }, 0)
         .add(() => textos(y))
         .fromTo(pack, { x: dir * 180, rotation: dir * 18, opacity: 0 }, { x: 0, rotation: 0, opacity: 1, duration: .6, ease: 'back.out(1.5)' })
-        .to('.y-info > *, #y-fondo', { opacity: 1, y: 0, duration: .45, stagger: .05, ease: 'power3.out' }, '<.05');
+        .to('.y-info > *', { opacity: 1, y: 0, duration: .45, stagger: .05, ease: 'power3.out' }, '<.05').to('#y-fondo', { opacity: .1, duration: .45 }, '<');
     };
+    ['A una amiga de siempre', 'A alguien que casi no toma', 'A quien no veo hace años', 'A mi vieja o a mi abuelo', 'A la banda del verano'].forEach((t, k) => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: t }); b.setAttribute('aria-pressed', 'false'); b.onclick = () => { if (k === i) { b.setAttribute('aria-pressed', 'true'); chispaEn(pack, 8); } else ir(k, k > i ? 1 : -1); }; $('#y-quien').append(b); });
     $('#y-sig').addEventListener('click', () => ir(i + 1, 1)); $('#y-ant').addEventListener('click', () => ir(i - 1, -1));
     let sx = null; esc.addEventListener('pointerdown', e => { if (!e.target.closest('button')) sx = e.clientX; });
     addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) ir(i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
@@ -602,43 +622,71 @@
     calc();
   });
 
-  /* ================= juego: cebá el mate perfecto ================= */
-  seguro('juego', () => {
-    const btn = $('#j-btn'), aguja = $('#j-aguja'), agua = $('#j-agua'), res = $('#j-res'), p1 = $('#j-p1'), p2 = $('#j-p2'), mate = $('.j-mate');
-    let est = 'idle', temp = 40, nivel = 0, okT = false, raf = 0, t0 = 0, tAnt = 0, cebando = false, esperarSoltar = false, racha = 0;
-    let mejor = 0; try { mejor = +localStorage.getItem('romance.racha') || 0; } catch {} $('#j-racha').textContent = mejor;
-    const pintarAgua = () => { const h = Math.min(nivel, 1.08) * 138; agua.setAttribute('y', 210 - h); agua.setAttribute('height', h); };
-    const reiniciar = () => { nivel = 0; pintarAgua(); res.textContent = ''; p1.className = 'on'; p2.className = ''; $('#j-gotas').setAttribute('opacity', 0); mate.classList.remove('tiembla'); };
-    const cicloTemp = t => { if (est !== 'temp') return; temp = 70 + 30 * Math.sin((t - t0) / 330); aguja.style.left = ((temp - 40) / 60 * 100) + '%'; raf = requestAnimationFrame(cicloTemp); };
-    const cicloCebar = t => {
-      if (!cebando) return; const dt = Math.min(.05, (t - tAnt) / 1000); tAnt = t;
-      nivel += dt * .34 * (1 + nivel * 1.3); pintarAgua();
-      if (nivel >= 1.06) return terminar();
-      raf = requestAnimationFrame(cicloCebar);
+  /* ================= excusas vencidas ================= */
+  seguro('excusas', () => {
+    const E = ['«Esta semana estoy a full»', '«Cuando afloje el laburo»', '«Pasan las fiestas y nos vemos»', '«Te escribo y arreglamos»', '«El finde seguro»', '«Cuando haga menos frío»', '«Apenas rinda el final»', '«Nos debemos una juntada»'];
+    const muro = $('#exc-muro'), n = $('#exc-n'), msg = $('#exc-msg'), cta = $('#exc-cta'); let quedan = E.length;
+    const M = { 7: 'Una menos. Seguí.', 5: 'Vas bien. Esa la usamos todos.', 3: 'Ya casi no te queda con qué zafar.', 1: 'Queda una sola. Animate.' };
+    E.forEach((t, k) => {
+      const b = document.createElement('button'), s = document.createElement('i'); b.type = 'button'; b.className = 'exc'; b.textContent = t; s.textContent = 'Vencida'; s.setAttribute('aria-hidden', 'true'); b.append(s);
+      b.style.setProperty('--r', ((k * 37) % 9 - 4) * .9 + 'deg'); b.style.setProperty('--d', -(k * .7) + 's');
+      b.addEventListener('click', e => {
+        if (b.classList.contains('tachada')) return;
+        b.classList.add('tachada'); b.setAttribute('aria-disabled', 'true'); quedan--; n.textContent = quedan; sfx('sello');
+        e.clientX ? chispa(e.clientX, e.clientY, 8) : chispaEn(b, 8);
+        if (hasGsap && !reduce) gsap.fromTo(n, { scale: 1.6 }, { scale: 1, duration: .5, ease: 'back.out(3)' });
+        if (M[quedan]) msg.textContent = M[quedan];
+        if (!quedan) { msg.innerHTML = 'Te quedaste sin excusas.'; msg.classList.add('fin'); cta.hidden = false; sfx('ok'); chispaEn(msg, 26); const pie = msg.parentElement; setTimeout(() => { lenis ? lenis.scrollTo(pie, { offset: -innerHeight * .4, duration: 1 }) : pie.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); }, 350); if (hasGsap && !reduce) gsap.from(cta, { scale: .6, opacity: 0, duration: .6, ease: 'back.out(2)' }); }
+      });
+      muro.append(b);
+    });
+  });
+
+  /* ================= el plan: tragamonedas ================= */
+  seguro('plan', () => {
+    const R = [
+      [['Viernes 18 h', 5, 18], ['Sábado 10 h', 6, 10], ['Sábado 17 h', 6, 17], ['Domingo 11 h', 0, 11], ['Domingo 17 h', 0, 17], ['Miércoles 19 h', 3, 19]],
+      [['En la plaza'], ['En mi balcón'], ['En tu casa'], ['En la costanera'], ['En el parque'], ['En la facu']],
+      [['Bizcochitos'], ['Facturas'], ['Chipá'], ['Tortas fritas'], ['Medialunas'], ['Budín']],
+    ];
+    const sec = $('#plan'), rods = $$('.rodillo', sec), res = $('#plan-res'), btn = $('#plan-btn'), usar = $('#plan-usar');
+    const tiras = rods.map(r => $('.rod-t', r)), trabas = rods.map(r => $('.rod-traba', r)), idx = [0, 0, 0]; let girando = false, tirado = false;
+    tiras.forEach((t, j) => { for (let v = 0; v < 4; v++) R[j].forEach(o => { const s = document.createElement('span'); s.textContent = o[0]; t.append(s); }); });
+    const alto = j => tiras[j].parentElement.offsetHeight;
+    const poner = (j, k) => { hasGsap ? gsap.set(tiras[j], { y: -k * alto(j) }) : (tiras[j].style.transform = `translateY(${-k * alto(j)}px)`); };
+    const listo = () => {
+      girando = false; tirado = true; usar.disabled = false; btn.textContent = 'Tirar de nuevo';
+      res.innerHTML = ''; res.append(Object.assign(document.createElement('b'), { textContent: R[0][idx[0]][0] }), ` · ${R[1][idx[1]][0].toLowerCase()}, con ${R[2][idx[2]][0].toLowerCase()}.`);
+      res.classList.add('on'); sfx('ok'); chispaEn($('#traga'), 16);
     };
-    const terminar = () => {
-      cebando = false; chorroOff(); $('#j-chorro').setAttribute('opacity', 0); est = 'fin';
-      const okN = nivel >= .735 && nivel <= .86, volco = nivel >= 1.06; let m;
-      p2.className = okN ? 'ok' : 'mal';
-      if (volco) { $('#j-gotas').setAttribute('opacity', 1); mate.classList.add('tiembla'); }
-      if (okT && okN) m = 'Mate perfecto. Ya podés pagar la deuda.';
-      else if (!okT) m = temp > 82 ? `Agua a ${Math.round(temp)}°: quemaste la yerba.` : `Agua a ${Math.round(temp)}°: mate lavado antes de empezar.`;
-      else m = volco ? 'Se volcó. Pedí un repasador.' : nivel < .735 ? 'Quedó corto: eso es medio mate.' : 'Al ras: se toma, pero con cuidado.';
-      res.textContent = m; btn.textContent = 'Otra vez';
-      if (okT && okN) { racha++; sfx('ok'); if (racha > mejor) { mejor = racha; try { localStorage.setItem('romance.racha', mejor); } catch {} $('#j-racha').textContent = mejor; } } else { racha = 0; sfx('mal'); }
+    const tirar = () => {
+      if (girando) return;
+      const libres = [0, 1, 2].filter(j => trabas[j].getAttribute('aria-pressed') !== 'true');
+      if (!libres.length) return toast('Destrabá al menos uno para tirar');
+      girando = true; res.classList.remove('on'); sfx('pop'); let pend = libres.length;
+      libres.forEach((j, o) => {
+        const N = R[j].length; let k; do k = Math.floor(Math.random() * N); while (k === idx[j]);
+        const fin = () => { idx[j] = k; poner(j, k); rods[j].classList.remove('gira'); rods[j].classList.add('cae'); setTimeout(() => rods[j].classList.remove('cae'), 420); sfx('tic'); if (!--pend) listo(); };
+        if (!hasGsap || reduce) return fin();
+        rods[j].classList.add('gira'); const h = alto(j);
+        gsap.fromTo(tiras[j], { y: -idx[j] * h }, { y: -(N * 3 + k) * h, duration: 1.2 + o * .5, ease: 'power3.out', onComplete: fin });
+      });
     };
-    const apretar = () => {
-      if (esperarSoltar) return;
-      if (est === 'idle' || est === 'fin') { reiniciar(); est = 'temp'; t0 = performance.now(); btn.textContent = 'Frenar el agua'; esperarSoltar = true; raf = requestAnimationFrame(cicloTemp); return sfx('tic'); }
-      if (est === 'temp') { est = 'cebar'; cancelAnimationFrame(raf); okT = temp >= 70 && temp <= 82; p1.className = okT ? 'ok' : 'mal'; p2.className = 'on'; btn.textContent = 'Mantené apretado para cebar'; esperarSoltar = true; return sfx(okT ? 'ok' : 'mal'); }
-      if (est === 'cebar' && !cebando) { cebando = true; tAnt = performance.now(); $('#j-chorro').setAttribute('opacity', 1); chorroOn(); raf = requestAnimationFrame(cicloCebar); }
-    };
-    const soltar = () => { if (esperarSoltar) { esperarSoltar = false; return; } if (cebando) { cancelAnimationFrame(raf); terminar(); } };
-    btn.addEventListener('pointerdown', e => { e.preventDefault(); apretar(); });
-    addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
-    btn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); apretar(); } });
-    btn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') soltar(); });
-    btn.addEventListener('contextmenu', e => e.preventDefault());
+    btn.addEventListener('click', tirar);
+    trabas.forEach((t, j) => t.addEventListener('click', () => { if (!tirado) return toast('Primero tirá una vez'); const si = t.getAttribute('aria-pressed') !== 'true'; t.setAttribute('aria-pressed', si); t.textContent = si ? 'Trabado' : 'Trabar'; sfx('tic'); }));
+    usar.addEventListener('click', () => {
+      const [, dia, hora] = R[0][idx[0]], d = new Date(); let n = (dia - d.getDay() + 7) % 7; if (n === 0) n = 7; d.setDate(d.getDate() + n); d.setHours(hora, 0, 0, 0);
+      const fe = $('#e-fecha'), lu = $('#e-lugar'); fe.value = aLocal(d); fe.dispatchEvent(new Event('input', { bubbles: true }));
+      lu.value = `${R[1][idx[1]][0]}, con ${R[2][idx[2]][0].toLowerCase()}`.slice(0, 34); lu.dispatchEvent(new Event('input', { bubbles: true }));
+      irTab(3); voltear(true); irA($('#estudio')); toast('Plan cargado en tu postal');
+    });
+    addEventListener('resize', () => { if (!girando) idx.forEach((k, j) => poner(j, k)); });
+    let visto = false, visible = false;
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !visto) { visto = true; setTimeout(tirar, 350); } }, { threshold: .55 }).observe($('#traga'));
+    if (!fino && 'DeviceMotionEvent' in window && typeof DeviceMotionEvent.requestPermission !== 'function') {
+      let ult = 0; $('#plan-agita').hidden = false;
+      addEventListener('devicemotion', e => { const a = e.accelerationIncludingGravity; if (!a || !visible) return; if (Math.abs(a.x) + Math.abs(a.y) + Math.abs(a.z) > 40 && Date.now() - ult > 1600) { ult = Date.now(); tirar(); } });
+    }
   });
 
   /* ================= estado de las islas + cuenta regresiva ================= */

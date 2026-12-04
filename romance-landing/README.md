@@ -14,7 +14,8 @@ Sitio estático, sin backend ni build: se sirve la carpeta tal cual (Vercel, Net
 - **Recepción**: quien abre el link ve el sobre, lee la postal y responde (acepta, propone otro día, agenda).
 - **Mis deudas**: libreta local (localStorage) para marcar deudas pagadas.
 - **Yerbas**: las 5 variedades con selector animado y calculadora de ronda.
-- **Juego**: cebá el mate perfecto (temperatura + nivel), con racha guardada.
+- **Excusas vencidas**: un muro de excusas para tachar con un toque hasta quedarse sin ninguna.
+- **El plan**: tragamonedas que sortea cuándo, dónde y con qué; se puede trabar cada rodillo y cargar el plan en la postal.
 - **Dónde conseguirla**: estado de las islas (cuenta regresiva al 5/4/2027, miércoles y jueves), Coto, Jumbo y compra online.
 - Sonido opcional, cursor propio en desktop, scroll suave, respeto de `prefers-reduced-motion`.
 

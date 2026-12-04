@@ -37,7 +37,7 @@
 <header class="nav" id="nav">
   <a class="nav-logo" href="#inicio" aria-label="Inicio"><img src="assets/logo-verde.png" alt="Yerba Mate Romance" width="589" height="215"></a>
   <nav class="nav-links" aria-label="Secciones">
-    <a href="#cuenta">La cuenta</a><a href="#accion">La acción</a><a href="#estudio">Tu postal</a><a href="#yerbas">Las yerbas</a><a href="#juego">Cebá</a><a href="#donde">Dónde</a>
+    <a href="#cuenta">La cuenta</a><a href="#accion">La acción</a><a href="#estudio">Tu postal</a><a href="#yerbas">Las yerbas</a><a href="#plan">El plan</a><a href="#donde">Dónde</a>
   </nav>
   <div class="nav-acc">
     <button class="nav-ico" id="snd" aria-pressed="false" aria-label="Sonido" title="Sonido">
@@ -94,6 +94,20 @@
 </section>
 
 <div class="cinta" aria-hidden="true"><div class="cinta-in" id="cinta"><span><b>El mate que te debo</b> <i>·</i> La deuda más linda de pagar <i>·</i> <b>Siempre hay tiempo para un mate</b> <i>·</i> Te debía mucho más que un mate <i>·</i> </span><span><b>El mate que te debo</b> <i>·</i> La deuda más linda de pagar <i>·</i> <b>Siempre hay tiempo para un mate</b> <i>·</i> Te debía mucho más que un mate <i>·</i> </span></div></div>
+
+<!-- EXCUSAS -->
+<section class="excusas" id="excusas">
+  <div class="wrap">
+    <p class="kicker">Antes de seguir · <b>excusas vencidas</b></p>
+    <h2 class="titulo">Tachá la que <em>más usás.</em></h2>
+    <p class="exc-cont">Te quedan <b id="exc-n">8</b> excusas</p>
+    <div class="exc-muro" id="exc-muro"></div>
+    <div class="exc-pie">
+      <p id="exc-msg" aria-live="polite">Tocá una excusa para darla por vencida.</p>
+      <a class="btn btn-rojo btn-xl" id="exc-cta" href="#estudio" hidden>Escribirle ahora</a>
+    </div>
+  </div>
+</section>
 
 <!-- LA CUENTA -->
 <section class="cuenta" id="cuenta">
@@ -311,6 +325,8 @@
   <div class="wrap">
     <header class="centro"><p class="kicker">Las yerbas · <b>Romance</b></p>
     <h2 class="titulo">Elegí con qué <em>le pagás.</em></h2></header>
+    <p class="y-preg">¿A quién le debés el mate?</p>
+    <div class="opc y-quien" id="y-quien" role="group" aria-label="¿A quién le debés el mate?"></div>
     <div class="y-escena" id="y-escena" data-cursor="Deslizá">
       <span class="y-fondo" id="y-fondo" aria-hidden="true">TRADICIONAL</span>
       <button class="y-fl y-ant" id="y-ant" aria-label="Yerba anterior"><svg style="transform:scaleX(-1)"><use href="#i-flecha"/></svg></button>
@@ -342,39 +358,28 @@
   </div>
 </section>
 
-<!-- JUEGO -->
-<section class="juego" id="juego">
-  <div class="wrap juego-grid">
-    <div>
-      <p class="kicker">Práctica previa · <b>antes de pagar</b></p>
-      <h2 class="titulo">Cebá el mate <em>perfecto.</em></h2>
-      <p class="bajada">Antes de pagar la deuda, practicá. Primero frená el agua a la temperatura justa. Después mantené apretado para cebar y soltá antes de que se vuelque.</p>
-      <ol class="j-pasos"><li id="j-p1" class="on">Agua entre 70° y 82°</li><li id="j-p2">Cebar hasta la marca</li></ol>
-      <button class="btn btn-rojo btn-xl" id="j-btn" type="button">Empezar</button>
-      <p class="j-res" id="j-res" aria-live="polite"></p>
-      <p class="mini">Mejor racha: <b id="j-racha">0</b> mates perfectos</p>
+<!-- EL PLAN -->
+<section class="plan" id="plan">
+  <div class="wrap">
+    <p class="kicker">Sin vueltas · <b>el plan lo arma el azar</b></p>
+    <h2 class="titulo">Tirá y que salga <em>la juntada.</em></h2>
+    <p class="bajada">Si no se ponen de acuerdo con el día, que decida la máquina. Trabá lo que te guste y volvé a tirar el resto.</p>
+    <div class="traga" id="traga">
+      <div class="traga-in">
+        <div class="rodillo"><small>¿Cuándo?</small><div class="rod-v"><div class="rod-t"></div></div><button type="button" class="rod-traba" aria-pressed="false">Trabar</button></div>
+        <div class="rodillo"><small>¿Dónde?</small><div class="rod-v"><div class="rod-t"></div></div><button type="button" class="rod-traba" aria-pressed="false">Trabar</button></div>
+        <div class="rodillo"><small>¿Con qué?</small><div class="rod-v"><div class="rod-t"></div></div><button type="button" class="rod-traba" aria-pressed="false">Trabar</button></div>
+      </div>
     </div>
-    <div class="j-mesa">
-      <div class="termo-m"><i id="j-aguja"></i><span>40°</span><span class="ok">70–82°</span><span>100°</span></div>
-      <svg class="j-mate" viewBox="0 0 200 240" aria-hidden="true">
-        <defs><clipPath id="clip-mate"><path d="M48 72h104l-10 112a30 30 0 0 1-30 26H88a30 30 0 0 1-30-26z"/></clipPath></defs>
-        <path id="j-chorro" d="M100 0v80" stroke="#9CCFC6" stroke-width="7" stroke-linecap="round" opacity="0"/>
-        <path d="M48 72h104l-10 112a30 30 0 0 1-30 26H88a30 30 0 0 1-30-26z" fill="#5A2E22"/>
-        <g clip-path="url(#clip-mate)">
-          <path d="M40 215V150l120-46v111z" fill="#3F7A3A"/>
-          <path d="M40 150l120-46" stroke="#57B378" stroke-width="6"/>
-          <rect id="j-agua" x="40" y="210" width="120" height="0" fill="#6FAEAC" opacity=".78"/>
-          <path d="M40 92h120" stroke="#FFF1E7" stroke-width="2" stroke-dasharray="5 4"/><path d="M40 108h120" stroke="#FFF1E7" stroke-width="2" stroke-dasharray="5 4"/>
-        </g>
-        <rect x="40" y="62" width="120" height="14" rx="7" fill="#D8D2CA"/>
-        <path d="M124 70 168 4" stroke="#C9C2B8" stroke-width="7" stroke-linecap="round"/>
-        <g id="j-gotas" opacity="0" fill="#6FAEAC"><circle cx="36" cy="96" r="5"/><circle cx="166" cy="110" r="4"/><circle cx="30" cy="124" r="3"/><circle cx="172" cy="136" r="5"/></g>
-      </svg>
+    <p class="plan-res" id="plan-res" aria-live="polite">&nbsp;</p>
+    <div class="plan-acc">
+      <button class="btn btn-rojo btn-xl" id="plan-btn" type="button">Tirar</button>
+      <button class="btn btn-linea btn-xl" id="plan-usar" type="button" disabled>Usar este plan en mi postal</button>
     </div>
+    <p class="mini" id="plan-agita" hidden>También podés agitar el celular para tirar.</p>
   </div>
 </section>
 
-<!-- DÓNDE -->
 <section class="donde" id="donde">
   <div class="wrap">
     <p class="kicker">Dónde conseguirla · <b>Romance</b></p>
