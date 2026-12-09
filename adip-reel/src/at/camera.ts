@@ -7,9 +7,9 @@ import {clamp, easeIO, easeOut, easeSoft, lerp, prog} from '../ui';
 export type Rect = {x: number; y: number; w: number; h: number; rt: number; rb: number};
 export const FULL: Rect = {x: 0, y: 0, w: 1080, h: 1920, rt: 0, rb: 0};
 export const ARC: Rect = {x: 500, y: 590, w: 510, h: 770, rt: 255, rb: 0};
-export const PANEL: Rect = {x: 0, y: 760, w: 1080, h: 1160, rt: 64, rb: 0};
-export const CIRC: Rect = {x: 470, y: 262, w: 540, h: 540, rt: 270, rb: 270};
-export const PANEL2: Rect = {x: 0, y: 880, w: 1080, h: 1040, rt: 64, rb: 0};
+export const PANEL: Rect = {x: 0, y: 0, w: 1080, h: 730, rt: 0, rb: 64};
+export const CIRC: Rect = {x: 560, y: 290, w: 420, h: 420, rt: 210, rb: 210};
+export const PANEL2: Rect = {x: 0, y: 0, w: 1080, h: 640, rt: 0, rb: 64};
 
 // ---- scene clock ----
 export const HOOK_END = CUTS[0]; // 2.233
@@ -24,8 +24,6 @@ export const CTA_IN = T('quedan') - 0.1;
 type Kind = 'full' | 'arc' | 'panel' | 'circ' | 'panel2';
 type Lay = {from: number; rect: Rect; morph: number; kind: Kind};
 const LAYOUTS: Lay[] = [
-  {from: HOOK_END, rect: ARC, morph: 0.01, kind: 'arc'},
-  {from: DATE_OUT, rect: FULL, morph: 0.6, kind: 'full'},
   {from: ROLE_IN, rect: PANEL, morph: 0.55, kind: 'panel'},
   {from: COURSE_IN, rect: CIRC, morph: 0.01, kind: 'circ'},
   {from: CERT_IN, rect: FULL, morph: 0.6, kind: 'full'},
@@ -33,7 +31,7 @@ const LAYOUTS: Lay[] = [
   {from: JOB_IN, rect: FULL, morph: 0.55, kind: 'full'},
 ];
 /** The course block sits lower until the live-classes card comes in, then rises to make room. */
-export const courseShift = (t: number) => 250 * (1 - prog(t, T('clases') - 0.4, 0.65, easeIO));
+export const courseShift = (t: number) => 150 * (1 - prog(t, T('clases') - 0.4, 0.65, easeIO));
 
 const lr = (a: Rect, b: Rect, k: number): Rect => ({
   x: lerp(a.x, b.x, k),
@@ -68,21 +66,21 @@ export const SHOTS: Shot[] = [
   // hook: fast push-in, type lives on the wall behind her
   S(0, HOOK_END, {s: 1.3, ax: 540, ay: 770}, {s: 1.48, ax: 540, ay: 790}),
   // date: inside the arc
-  S(HOOK_END, DATE_OUT, {s: 1.22, ax: 255, ay: 330}, {s: 1.32, ax: 255, ay: 330}),
+  S(HOOK_END, DATE_OUT, {s: 1.22, ax: 560, ay: 905}, {s: 1.34, ax: 560, ay: 905}),
   // "es tu momento": back to full frame, close
   S(DATE_OUT, ROLE_IN, {s: 1.42, ax: 540, ay: 800}, {s: 1.56, ax: 540, ay: 810}, 0.6),
   // role of the AT: footage under the black panel
-  S(ROLE_IN, COURSE_IN, {s: 1.3, ax: 540, ay: 400}, {s: 1.4, ax: 540, ay: 400}, 0.55),
+  S(ROLE_IN, COURSE_IN, {s: 1.3, ax: 540, ay: 450}, {s: 1.4, ax: 540, ay: 450}, 0.55),
   // course: inside the circle
-  S(COURSE_IN, CERT_IN, {s: 1.12, ax: 270, ay: 262}, {s: 1.2, ax: 270, ay: 262}),
+  S(COURSE_IN, CERT_IN, {s: 1.0, ax: 210, ay: 205}, {s: 1.08, ax: 210, ay: 205}),
   // certificate: face first, then reframe so the diploma she lifts is in frame
   S(CERT_IN, tCert, {s: 1.3, ax: 540, ay: 800}, {s: 1.36, ax: 540, ay: 800}, 0.6),
   S(tCert, HOURS_IN, {s: 1.46, ax: 540, ay: 800, ox: -175, oy: 110}, {s: 1.56, ax: 540, ay: 800, ox: -175, oy: 110}, 0.7),
   // 180 hours: under the second panel
-  S(HOURS_IN, JOB_IN, {s: 1.34, ax: 540, ay: 330}, {s: 1.42, ax: 540, ay: 330}, 0.55),
+  S(HOURS_IN, JOB_IN, {s: 1.24, ax: 540, ay: 430}, {s: 1.32, ax: 540, ay: 430}, 0.55),
   // job board + CTA: the source is already a close-up
-  S(JOB_IN, CTA_IN, {s: 1.6, ax: 540, ay: 990}, {s: 1.7, ax: 540, ay: 990}, 0.55),
-  S(CTA_IN, 40, {s: 1.7, ax: 540, ay: 990}, {s: 1.82, ax: 540, ay: 990}, 0.5),
+  S(JOB_IN, CTA_IN, {s: 1.32, ax: 540, ay: 880}, {s: 1.4, ax: 540, ay: 880}, 0.55),
+  S(CTA_IN, 40, {s: 1.4, ax: 540, ay: 875}, {s: 1.5, ax: 540, ay: 875}, 0.5),
 ];
 
 const mix = (a: Pose, b: Pose, k: number): Pose => ({

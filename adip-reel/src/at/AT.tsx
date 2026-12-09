@@ -4,7 +4,7 @@ import {easeOut, prog} from '../ui';
 import {FONT, K} from '../charla/kit';
 import {COURSE_IN, HOOK_END, layoutAt, poseAt, videoTransform} from './camera';
 import {CHUNKS, OUTRO_AT, VOICE_END} from './data';
-import {Backing, CertBehind, Course, CourseBack, Cta, DateBack, DateFront, HookBehind, HookTop, Hours, Job, MomentBehind, Outro, Role, Sweep} from './scenes';
+import {Backing, CertBehind, Course, CourseBack, Cta, DateFront, HookBehind, HookTop, Hours, Job, MomentBehind, Outro, Role, Sweep} from './scenes';
 
 const fontCss = [300, 400, 500, 600, 700, 800, 900]
   .map(
@@ -26,10 +26,10 @@ const Captions: React.FC<{t: number}> = ({t}) => {
     <div
       style={{
         position: 'absolute',
-        left: 70,
-        right: 70,
-        top: 1372,
-        height: 160,
+        left: 80,
+        right: 80,
+        top: 1090,
+        height: 150,
         display: 'flex',
         alignItems: 'flex-end',
         justifyContent: 'center',
@@ -39,7 +39,7 @@ const Captions: React.FC<{t: number}> = ({t}) => {
         transform: `translateY(${(1 - inP) * 16}px)`,
       }}
     >
-      <div style={{fontSize: 50, lineHeight: 1.5, fontWeight: 700, letterSpacing: '-0.01em'}}>
+      <div style={{fontSize: 46, lineHeight: 1.5, fontWeight: 700, letterSpacing: '-0.01em'}}>
         <span style={{background: K.ink, padding: '8px 20px', borderRadius: 14, WebkitBoxDecorationBreak: 'clone', boxDecorationBreak: 'clone'}}>
           {chunk.words.map((w, i) => {
             const said = t >= w.s - 0.03;
@@ -73,7 +73,6 @@ export const AT: React.FC = () => {
       <style>{fontCss}</style>
       {live && (
         <>
-          <DateBack t={t} />
           <CourseBack t={t} />
           {/* footage container: morphs between full frame, arc, panel and circle */}
           <div

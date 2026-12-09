@@ -85,7 +85,7 @@ export const HookBehind: React.FC<P> = ({t}) => {
           ¿Estás
         </Rise>
       </div>
-      <div style={abs(66, 460, {fontSize: 224, fontWeight: 900, color: K.violet, letterSpacing: '-0.055em', lineHeight: 1})}>
+      <div style={abs(70, 474, {fontSize: 200, fontWeight: 900, color: K.violet, letterSpacing: '-0.055em', lineHeight: 1})}>
         <Rise t={t} t0={T('dudando') - 0.1} dur={0.5}>
           dudando
         </Rise>
@@ -95,9 +95,9 @@ export const HookBehind: React.FC<P> = ({t}) => {
 };
 export const HookTop: React.FC<P> = ({t}) => {
   if (t > HOOK_END + 0.05) return null;
-  const big: React.CSSProperties = {fontSize: 88, fontWeight: 900, letterSpacing: '-0.035em', lineHeight: 1.12};
+  const big: React.CSSProperties = {fontSize: 82, fontWeight: 900, letterSpacing: '-0.035em', lineHeight: 1.12};
   return (
-    <div style={abs(72, 1150, {transform: 'rotate(-2.5deg)', transformOrigin: '0 50%'})}>
+    <div style={abs(72, 946, {transform: 'rotate(-2.5deg)', transformOrigin: '0 50%'})}>
       <div>
         <Marker t={t} t0={T('en') - 0.06} color={K.ink} textColor={K.white} pad={[22, 8]}>
           <span style={{fontSize: 42, fontWeight: 600}}>en estudiar</span>
@@ -120,54 +120,63 @@ export const HookTop: React.FC<P> = ({t}) => {
 // =====================================================================================
 // 2 · THE OPPORTUNITY — "Este sábado 12 de diciembre arranca la nueva y última comisión…"
 // =====================================================================================
-const dateIn = HOOK_END + 0.12;
-const dateOut = DATE_OUT - 0.18;
-export const DateBack: React.FC<P> = ({t}) => {
-  if (t < HOOK_END - 0.02 || t > DATE_OUT + 0.5) return null;
-  const tn = T('12') - 0.28;
-  const n = Math.round(lerp(1, 12, prog(t, tn, 0.5, easeOut)));
-  return (
-    <>
-      <Disc t={t} t0={dateIn} t1={dateOut} cx={880} cy={640} r={400} color={K.violet} />
-      <div style={abs(58, 300, {fontSize: 440, fontWeight: 900, color: K.white, letterSpacing: '-0.07em', lineHeight: 1})}>
-        <Rise t={t} t0={tn} t1={dateOut} dur={0.55}>
-          {n}
-        </Rise>
-      </div>
-    </>
-  );
-};
+const dateIn = HOOK_END + 0.18;
+const dateOut = DATE_OUT - 0.1;
 export const DateFront: React.FC<P> = ({t}) => {
   if (t < HOOK_END - 0.02 || t > DATE_OUT + 0.5) return null;
+  const p = prog(t, dateIn, 0.6, easeOut);
+  const q = prog(t, dateOut, 0.3, easeIn);
+  const tn = T('12') - 0.26;
+  const roll = prog(t, tn, 0.5, easeOut);
+  const n = Math.round(lerp(1, 12, roll));
+  const land = prog(t, tn + 0.42, 0.45, easeOut);
+  const blk: React.CSSProperties = {fontSize: 72, fontWeight: 900, letterSpacing: '-0.035em', lineHeight: 1.12};
   return (
     <>
-      <Label t={t} t0={dateIn + 0.05} t1={dateOut} left={80} top={278} text="ESTE SÁBADO" color={K.white} rule={K.yellow} />
-      <div style={abs(80, 762, {fontSize: 52, fontWeight: 800, color: K.yellow, letterSpacing: '-0.01em'})}>
-        <Rise t={t} t0={T('diciembre') - 0.12} t1={dateOut}>
-          DE DICIEMBRE
-        </Rise>
-      </div>
-      <div style={abs(80, 850, {fontSize: 44, fontWeight: 300, color: K.white})}>
-        <Rise t={t} t0={T('arranca') - 0.05} t1={dateOut}>
-          arranca la
-        </Rise>
-      </div>
-      <div style={abs(72, 922, {transform: 'rotate(-2.5deg)', transformOrigin: '0 50%'})}>
+      {/* calendar page: flips down from its top edge, the day rolls up to 12 */}
+      {p > 0 && q < 1 && (
+        <div style={{position: 'absolute', left: 80, top: 290, width: 300, height: 340, perspective: 1200, opacity: Math.min(1, p * 2.5) * (1 - q)}}>
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              borderRadius: 32,
+              overflow: 'hidden',
+              background: K.white,
+              transformOrigin: '50% 0%',
+              transform: `rotateX(${(1 - p) * -88}deg) translateY(${q * -50}px) scale(${1 + 0.05 * Math.sin(Math.PI * land)})`,
+              fontFamily: "'Montserrat', sans-serif",
+              textAlign: 'center',
+              color: K.ink,
+            }}
+          >
+            <div style={{height: 86, background: K.violet, color: K.white, fontSize: 34, fontWeight: 800, letterSpacing: '0.12em', lineHeight: '86px'}}>DICIEMBRE</div>
+            <div style={{fontSize: 190, fontWeight: 900, letterSpacing: '-0.06em', lineHeight: '186px', fontVariantNumeric: 'tabular-nums', transform: `translateY(${(1 - roll) * 14}px)`}}>{n}</div>
+            <div style={{fontSize: 32, fontWeight: 800, letterSpacing: '0.18em', lineHeight: '44px'}}>SÁBADO</div>
+          </div>
+        </div>
+      )}
+      <div style={abs(410, 300, {transform: 'rotate(-2.5deg)', transformOrigin: '0 50%'})}>
         <div>
-          <Marker t={t} t0={T('última') - 0.08} t1={dateOut} color={K.yellow} textColor={K.ink} pad={[22, 6]}>
-            <span style={{fontSize: 76, fontWeight: 900, letterSpacing: '-0.03em'}}>ÚLTIMA</span>
+          <Marker t={t} t0={T('arranca') - 0.06} t1={dateOut} color={K.ink} textColor={K.white} pad={[20, 8]}>
+            <span style={{fontSize: 38, fontWeight: 600}}>arranca la</span>
           </Marker>
         </div>
         <div style={{marginTop: 8}}>
-          <Marker t={t} t0={T('comisión') - 0.08} t1={dateOut} color={K.yellow} textColor={K.ink} pad={[22, 6]}>
-            <span style={{fontSize: 76, fontWeight: 900, letterSpacing: '-0.03em'}}>COMISIÓN</span>
+          <Marker t={t} t0={T('última') - 0.08} t1={dateOut} color={K.yellow} textColor={K.ink} pad={[22, 4]}>
+            <span style={blk}>ÚLTIMA</span>
           </Marker>
         </div>
-      </div>
-      <div style={abs(80, 1170, {fontSize: 150, fontWeight: 900, color: 'transparent', WebkitTextStroke: `4px ${K.white}`, letterSpacing: '-0.03em', lineHeight: 1})}>
-        <Rise t={t} t0={T('2026') - 0.1} t1={dateOut}>
-          2026
-        </Rise>
+        <div style={{marginTop: 8}}>
+          <Marker t={t} t0={T('comisión') - 0.08} t1={dateOut} color={K.yellow} textColor={K.ink} pad={[22, 4]}>
+            <span style={blk}>COMISIÓN</span>
+          </Marker>
+        </div>
+        <div style={{marginTop: 8}}>
+          <Marker t={t} t0={T('2026') - 0.1} t1={dateOut} color={K.violet} textColor={K.white} pad={[22, 4]}>
+            <span style={blk}>2026</span>
+          </Marker>
+        </div>
       </div>
     </>
   );
@@ -226,19 +235,19 @@ export const Role: React.FC<P> = ({t}) => {
   const line = prog(t, tTeam + 0.1, 0.7, easeIO);
   return (
     <>
-      <Label t={t} t0={t0} t1={t1} left={80} top={278} text="EL ROL DEL AT" color={K.white} rule={K.yellow} />
-      <div style={abs(80, 340, {fontSize: 66, fontWeight: 300, color: K.white, letterSpacing: '-0.015em'})}>
+      <Disc t={t} t0={t0 - 0.1} t1={t1} cx={1010} cy={1760} r={400} color={K.violet} />
+      <div style={abs(80, 762, {fontSize: 62, fontWeight: 300, color: K.white, letterSpacing: '-0.015em'})}>
         <Rise t={t} t0={T('acompaña') - 0.1} t1={t1}>
           Acompaña a una persona
         </Rise>
       </div>
-      <div style={abs(76, 420, {fontSize: 126, fontWeight: 900, color: K.white, letterSpacing: '-0.04em', lineHeight: 1.05})}>
+      <div style={abs(76, 836, {fontSize: 120, fontWeight: 900, color: K.white, letterSpacing: '-0.04em', lineHeight: 1.05})}>
         <Rise t={t} t0={T("persona") + 0.12} t1={t1}>
           en su <span style={{color: K.yellow}}>día a día</span>
         </Rise>
       </div>
       {/* dentro / fuera de casa */}
-      <div style={abs(80, 610, {display: 'flex', gap: 16})}>
+      <div style={abs(80, 1000, {display: 'flex', gap: 16})}>
         <Pop t={t} t0={T('dentro') - 0.1} t1={tTeam - 0.05} origin="0% 50%">
           <Pill bg={K.white} color={K.ink} size={36}>
             <Duo kind="home" size={50} /> DENTRO DE CASA
@@ -252,13 +261,13 @@ export const Role: React.FC<P> = ({t}) => {
       </div>
       {/* junto a un equipo tratante: heads joined by one line, like the ADIP mark */}
       {t > tTeam - 0.05 && t < t1 + 0.4 && (
-        <div style={{...abs(80, 600), opacity: 1 - prog(t, t1, 0.3, easeIn)}}>
-          <div style={{position: 'absolute', left: 30, top: 45, height: 10, width: 330 * line, background: K.white, borderRadius: 10, opacity: 0.9}} />
+        <div style={{...abs(80, 992), opacity: 1 - prog(t, t1, 0.3, easeIn)}}>
+          <div style={{position: 'absolute', left: 30, top: 41, height: 10, width: 300 * line, background: K.white, borderRadius: 10, opacity: 0.9}} />
           {heads.map((c, i) => {
             const p = prog(t, tTeam + i * 0.09, 0.45, easeOut);
-            return <div key={i} style={{position: 'absolute', left: i * 104, top: 0, width: 100, height: 100, borderRadius: '50%', background: c, border: `6px solid ${K.ink}`, transform: `scale(${p})`}} />;
+            return <div key={i} style={{position: 'absolute', left: i * 96, top: 0, width: 92, height: 92, borderRadius: '50%', background: c, border: `6px solid ${K.ink}`, transform: `scale(${p})`}} />;
           })}
-          <div style={{position: 'absolute', left: 446, top: -4, fontSize: 48, fontWeight: 800, color: K.white, lineHeight: 1.08, letterSpacing: '-0.01em'}}>
+          <div style={{position: 'absolute', left: 410, top: -8, fontSize: 46, fontWeight: 800, color: K.white, lineHeight: 1.08, letterSpacing: '-0.01em'}}>
             <Rise t={t} t0={tTeam + 0.2}>
               junto a un
             </Rise>
@@ -280,13 +289,18 @@ const courseIn = COURSE_IN + 0.12;
 const courseOut = CERT_IN - 0.2;
 export const CourseBack: React.FC<P> = ({t}) => {
   if (t < COURSE_IN - 0.02 || t > CERT_IN + 0.45) return null;
-  return <Disc t={t} t0={courseIn} t1={courseOut} cx={820} cy={470 + courseShift(t)} r={360} color={K.violet} />;
+  return (
+    <>
+      <Disc t={t} t0={courseIn} t1={courseOut} cx={830} cy={470 + courseShift(t)} r={290} color={K.violet} />
+      <Disc t={t} t0={courseIn + 0.1} t1={courseOut} cx={70} cy={1760} r={400} color={K.violet} />
+    </>
+  );
 };
 const Tile: React.FC<{p: number; host?: boolean}> = ({p, host}) => (
   <div
     style={{
-      width: 122,
-      height: 100,
+      width: 112,
+      height: 88,
       borderRadius: 18,
       background: host ? K.violet : GRAY,
       position: 'relative',
@@ -295,8 +309,8 @@ const Tile: React.FC<{p: number; host?: boolean}> = ({p, host}) => (
       boxShadow: host ? `0 0 0 5px ${K.yellow}` : 'none',
     }}
   >
-    <div style={{position: 'absolute', left: 44, top: 20, width: 34, height: 34, borderRadius: '50%', background: host ? K.yellow : K.ink}} />
-    <div style={{position: 'absolute', left: 26, top: 62, width: 70, height: 70, borderRadius: '50%', background: host ? K.yellow : K.ink}} />
+    <div style={{position: 'absolute', left: 40, top: 16, width: 32, height: 32, borderRadius: '50%', background: host ? K.yellow : K.ink}} />
+    <div style={{position: 'absolute', left: 23, top: 54, width: 66, height: 66, borderRadius: '50%', background: host ? K.yellow : K.ink}} />
   </div>
 );
 export const Course: React.FC<P> = ({t}) => {
@@ -311,20 +325,19 @@ export const Course: React.FC<P> = ({t}) => {
   const cq = prog(t, courseOut - 0.05, 0.32, easeIn);
   const tSat = T('sábados') - 0.08;
   const live = 0.55 + 0.45 * Math.sin(Math.max(0, t - tCard) * 9);
-  const R = 292;
+  const R = 226;
   return (
     <>
       {/* duration ring: fills while she says "una duración de 6 meses" */}
-      <svg width={640} height={640} style={{position: 'absolute', left: 740 - 320, top: 532 - 320 + dy, opacity: 1 - ringOut}}>
+      <svg width={640} height={640} style={{position: 'absolute', left: 770 - 320, top: 500 - 320 + dy, opacity: 1 - ringOut}}>
         <circle cx={320} cy={320} r={R} fill="none" stroke={K.yellow} strokeWidth={12} strokeLinecap="round" pathLength={1} strokeDasharray={`${ring} 2`} transform="rotate(-90 320 320)" />
       </svg>
-      <Label t={t} t0={courseIn} t1={courseOut} left={80} top={278 + dy} text="LA CURSADA" color={K.white} rule={K.yellow} />
-      <div style={abs(60, 300 + dy, {fontSize: 470, fontWeight: 900, color: K.white, letterSpacing: '-0.06em', lineHeight: 1})}>
+      <div style={abs(64, 250 + dy, {fontSize: 390, fontWeight: 900, color: K.white, letterSpacing: '-0.06em', lineHeight: 1})}>
         <Rise t={t} t0={t6} t1={courseOut} dur={0.5}>
           {n}
         </Rise>
       </div>
-      <div style={abs(80, 742 + dy, {fontSize: 104, fontWeight: 900, color: K.yellow, letterSpacing: '-0.035em', lineHeight: 1})}>
+      <div style={abs(80, 612 + dy, {fontSize: 88, fontWeight: 900, color: K.yellow, letterSpacing: '-0.035em', lineHeight: 1})}>
         <Rise t={t} t0={T('meses') - 0.1} t1={courseOut}>
           MESES
         </Rise>
@@ -336,9 +349,9 @@ export const Course: React.FC<P> = ({t}) => {
           style={{
             position: 'absolute',
             left: 80,
-            top: 900,
+            top: 728,
             width: 920,
-            height: 420,
+            height: 352,
             borderRadius: 32,
             background: K.white,
             opacity: Math.min(1, cp * 2) * (1 - cq),
@@ -346,35 +359,35 @@ export const Course: React.FC<P> = ({t}) => {
             fontFamily: "'Montserrat', sans-serif",
           }}
         >
-          <div style={{position: 'absolute', left: 36, top: 40, width: 394, display: 'flex', flexWrap: 'wrap', gap: 14}}>
+          <div style={{position: 'absolute', left: 36, top: 34, width: 370, display: 'flex', flexWrap: 'wrap', gap: 14}}>
             {[0, 1, 2, 3, 4, 5].map((i) => (
               <Tile key={i} p={prog(t, tCard + 0.18 + i * 0.07, 0.4, easeOut)} host={i === 0} />
             ))}
           </div>
-          <div style={{position: 'absolute', left: 36, top: 300}}>
+          <div style={{position: 'absolute', left: 36, top: 254}}>
             <Pill bg={K.ink} color={K.white} size={30} style={{transform: `scale(${prog(t, T('vivo') - 0.12, 0.4, easeOut)})`, transformOrigin: '0 50%'}}>
               <span style={{width: 20, height: 20, borderRadius: '50%', background: K.yellow, opacity: live}} /> EN VIVO
             </Pill>
           </div>
-          <div style={{position: 'absolute', left: 470, top: 36, color: K.ink, lineHeight: 1}}>
-            <div style={{fontSize: 50, fontWeight: 300}}>
+          <div style={{position: 'absolute', left: 450, top: 28, color: K.ink, lineHeight: 1}}>
+            <div style={{fontSize: 44, fontWeight: 300}}>
               <Rise t={t} t0={tCard + 0.2}>
                 Clases
               </Rise>
             </div>
-            <div style={{fontSize: 92, fontWeight: 900, color: K.violet, letterSpacing: '-0.04em', marginTop: 2}}>
+            <div style={{fontSize: 84, fontWeight: 900, color: K.violet, letterSpacing: '-0.04em', marginTop: 0}}>
               <Rise t={t} t0={T('vivo') - 0.18}>
                 en vivo
               </Rise>
             </div>
-            <div style={{fontSize: 38, fontWeight: 600, marginTop: 8}}>
+            <div style={{fontSize: 36, fontWeight: 600, marginTop: 4}}>
               <Rise t={t} t0={T('vivo') + 0.02}>
                 por Zoom
               </Rise>
             </div>
           </div>
           {/* the week: Saturday lights up */}
-          <div style={{position: 'absolute', left: 470, top: 262, display: 'flex', gap: 9}}>
+          <div style={{position: 'absolute', left: 450, top: 222, display: 'flex', gap: 9}}>
             {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => {
               const p = prog(t, T('todos') - 0.1 + i * 0.04, 0.35, easeOut);
               const on = i === 5 ? prog(t, tSat, 0.35, easeOut) : 0;
@@ -400,7 +413,7 @@ export const Course: React.FC<P> = ({t}) => {
               );
             })}
           </div>
-          <div style={{position: 'absolute', left: 470, top: 334, fontSize: 32, fontWeight: 700, color: K.ink}}>
+          <div style={{position: 'absolute', left: 450, top: 290, fontSize: 32, fontWeight: 700, color: K.ink}}>
             <Rise t={t} t0={tSat + 0.05}>
               Una clase por semana
             </Rise>
@@ -483,10 +496,10 @@ export const Hours: React.FC<P> = ({t}) => {
   const q = prog(t, t1, 0.3, easeIn);
   return (
     <>
-      <Label t={t} t0={t0 - 0.1} t1={t1} left={80} top={278} text="CERTIFICACIÓN" color={K.white} rule={K.yellow} />
+      <Disc t={t} t0={t0 - 0.1} t1={t1} cx={1010} cy={1760} r={400} color={K.violet} />
       <div
-        style={abs(56, 300, {
-          fontSize: 400,
+        style={abs(60, 632, {
+          fontSize: 300,
           fontWeight: 900,
           color: K.white,
           letterSpacing: '-0.065em',
@@ -500,19 +513,19 @@ export const Hours: React.FC<P> = ({t}) => {
           {n}
         </Rise>
       </div>
-      <div style={abs(80, 660, {fontSize: 84, fontWeight: 900, color: K.yellow, letterSpacing: '-0.035em', lineHeight: 1})}>
+      <div style={abs(80, 900, {fontSize: 74, fontWeight: 900, color: K.yellow, letterSpacing: '-0.035em', lineHeight: 1})}>
         <Rise t={t} t0={T('horas') - 0.1} t1={t1}>
           HORAS CÁTEDRA
         </Rise>
       </div>
       {pv > 0 && q < 1 && (
-        <div style={{...abs(80, 756), opacity: Math.min(1, pv * 2) * (1 - q), transform: `translateX(${(1 - pv) * -60}px)`}}>
-          <Pill bg={K.white} color={K.ink} size={32}>
-            <Duo kind="out" size={42} /> VÁLIDO EN TODO EL PAÍS
+        <div style={{...abs(80, 990), opacity: Math.min(1, pv * 2) * (1 - q), transform: `translateX(${(1 - pv) * -60}px)`}}>
+          <Pill bg={K.white} color={K.ink} size={30}>
+            <Duo kind="out" size={40} /> VÁLIDO EN TODO EL PAÍS
           </Pill>
         </div>
       )}
-      <div style={abs(80, 838, {fontSize: 24, fontWeight: 500, color: K.white, opacity: 0.8 * prog(t, t0 + 0.6, 0.5) * (1 - q)})}>
+      <div style={abs(80, 1062, {fontSize: 24, fontWeight: 500, color: K.white, opacity: 0.8 * prog(t, t0 + 0.6, 0.5) * (1 - q)})}>
         Certificación sujeta al cumplimiento de los requisitos de aprobación.
       </div>
     </>
@@ -526,10 +539,10 @@ export const Job: React.FC<P> = ({t}) => {
   const t0 = JOB_IN + 0.3;
   const t1 = CTA_IN - 0.12;
   if (t < t0 - 0.05 || t > CTA_IN + 0.4) return null;
-  const big: React.CSSProperties = {fontSize: 128, fontWeight: 900, letterSpacing: '-0.045em', lineHeight: 1.1};
+  const big: React.CSSProperties = {fontSize: 112, fontWeight: 900, letterSpacing: '-0.045em', lineHeight: 1.1};
   return (
     <>
-      <Pop t={t} t0={t0} t1={t1} style={abs(80, 268)} origin="0% 50%">
+      <Pop t={t} t0={t0} t1={t1} style={abs(80, 280)} origin="0% 50%">
         <Pill bg={K.yellow} color={K.ink} size={30}>
           ADEMÁS
         </Pill>
@@ -577,7 +590,7 @@ export const Cta: React.FC<P> = ({t}) => {
         </div>
         <div style={{marginTop: 8}}>
           <Marker t={t} t0={T('días') - 0.1} t1={tC} color={K.violet} textColor={K.yellow} pad={[28, 0]}>
-            <span style={{fontSize: 220, fontWeight: 900, letterSpacing: '-0.05em', lineHeight: 1.08}}>DÍAS</span>
+            <span style={{fontSize: 190, fontWeight: 900, letterSpacing: '-0.05em', lineHeight: 1.08}}>DÍAS</span>
           </Marker>
         </div>
       </div>
@@ -650,82 +663,68 @@ export const Outro: React.FC<P> = ({t}) => {
   const card = prog(t, s, 0.7, easeOut);
   const btn = prog(t, s + 1.45, 0.6, easeOut);
   const pulse = t > s + 2.2 ? 0.025 * Math.sin((t - s - 2.2) * 5.2) : 0;
-  const chips = ['6 MESES', '180 HS', 'EN VIVO · ZOOM'];
   return (
     <>
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, background: K.violet, transform: `translateY(${(1 - a) * 1920}px)`}} />
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, background: K.ink, transform: `translateY(${(1 - b) * 1920}px)`}} />
       {b >= 0.6 && (
         <>
-          <Disc t={t} t0={s - 0.1} cx={1010} cy={1730} r={430} color={K.violet} />
+          <Disc t={t} t0={s - 0.1} cx={1010} cy={1760} r={400} color={K.violet} />
           {/* both official logos on one white card */}
           <div
             style={{
               position: 'absolute',
               left: 80,
-              top: 262,
+              top: 272,
               width: 920,
-              height: 236,
+              height: 204,
               borderRadius: 32,
               background: K.white,
               opacity: Math.min(1, card * 2),
               transform: `translateY(${(1 - card) * 60}px)`,
             }}
           >
-            <Img src={staticFile('brand/logo-color.png')} style={{position: 'absolute', left: 58, top: 38, width: 359, height: 160}} />
-            <div style={{position: 'absolute', left: 459, top: 44, width: 2, height: 148, background: '#D9D9D9'}} />
-            <Img src={staticFile('brand/cpsa.png')} style={{position: 'absolute', left: 508, top: 37, width: 353, height: 162}} />
+            <Img src={staticFile('brand/logo-color.png')} style={{position: 'absolute', left: 78, top: 30, width: 323, height: 144}} />
+            <div style={{position: 'absolute', left: 459, top: 36, width: 2, height: 132, background: '#D9D9D9'}} />
+            <Img src={staticFile('brand/cpsa.png')} style={{position: 'absolute', left: 532, top: 30, width: 314, height: 144}} />
           </div>
 
-          <div style={abs(80, 572, {fontSize: 38, fontWeight: 800, letterSpacing: '0.24em', color: K.yellow})}>
+          <div style={abs(80, 512, {fontSize: 36, fontWeight: 800, letterSpacing: '0.24em', color: K.yellow})}>
             <Rise t={t} t0={s + 0.3}>
               FORMACIÓN DE
             </Rise>
           </div>
-          <div style={abs(74, 628, {fontSize: 116, fontWeight: 900, letterSpacing: '-0.045em', color: K.white, lineHeight: 1.08})}>
+          <div style={abs(74, 558, {fontSize: 108, fontWeight: 900, letterSpacing: '-0.045em', color: K.white, lineHeight: 1.08})}>
             <Rise t={t} t0={s + 0.42}>
               ACOMPAÑANTE
             </Rise>
           </div>
-          <div style={abs(74, 752, {fontSize: 116, fontWeight: 900, letterSpacing: '-0.045em', color: K.white, lineHeight: 1.08})}>
+          <div style={abs(74, 668, {fontSize: 108, fontWeight: 900, letterSpacing: '-0.045em', color: K.white, lineHeight: 1.08})}>
             <Rise t={t} t0={s + 0.54}>
               TERAPÉUTICO
             </Rise>
           </div>
-          <div style={abs(80, 936, {fontSize: 37, fontWeight: 600, color: K.white})}>
+          <div style={abs(80, 800, {fontSize: 37, fontWeight: 600, color: K.white})}>
             <Wipe t={t} t0={s + 0.8} dur={0.6}>
               Equipo ADIP <span style={{color: K.yellow, fontWeight: 800}}>+</span> Centro PsicoSocial Argentino
             </Wipe>
           </div>
-          <div style={abs(80, 1018, {display: 'flex', gap: 14})}>
-            {chips.map((c, i) => {
-              const p = prog(t, s + 1.0 + i * 0.08, 0.45, easeOut);
-              return (
-                <div key={c} style={{opacity: p, transform: `translateY(${(1 - p) * 24}px)`}}>
-                  <Pill bg="transparent" color={K.white} size={30} style={{boxShadow: `inset 0 0 0 3px ${K.white}`}}>
-                    {c}
-                  </Pill>
-                </div>
-              );
-            })}
-          </div>
-
-          <div style={abs(72, 1146, {transform: 'rotate(-2.5deg)', transformOrigin: '0 50%'})}>
+          <div style={abs(72, 880, {transform: 'rotate(-2.5deg)', transformOrigin: '0 50%'})}>
             <div>
               <Marker t={t} t0={s + 1.2} color={K.yellow} textColor={K.ink} pad={[24, 2]}>
-                <span style={{fontSize: 96, fontWeight: 900, letterSpacing: '-0.045em', lineHeight: 1.1}}>INSCRIPCIONES</span>
+                <span style={{fontSize: 88, fontWeight: 900, letterSpacing: '-0.045em', lineHeight: 1.1}}>INSCRIPCIONES</span>
               </Marker>
             </div>
             <div style={{marginTop: 8}}>
               <Marker t={t} t0={s + 1.32} color={K.yellow} textColor={K.ink} pad={[24, 2]}>
-                <span style={{fontSize: 96, fontWeight: 900, letterSpacing: '-0.045em', lineHeight: 1.1}}>ABIERTAS</span>
+                <span style={{fontSize: 88, fontWeight: 900, letterSpacing: '-0.045em', lineHeight: 1.1}}>ABIERTAS</span>
               </Marker>
             </div>
           </div>
 
           <div
-            style={abs(80, 1412, {
-              height: 116,
+            style={abs(80, 1124, {
+              height: 108,
               padding: '0 20px 0 52px',
               borderRadius: 58,
               background: K.white,
