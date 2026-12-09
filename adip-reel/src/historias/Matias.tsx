@@ -256,7 +256,7 @@ const Scenes: React.FC<{t: number}> = ({t}) => (
     <Badge t={t} t0={25.7} t1={28.04} cx={540} cy={490} label="Tortugas" tilt={3}>
       <IcoTortuga t={t} />
     </Badge>
-    <Badge t={t} t0={27.5} t1={28.06} cx={880} cy={500} label="Un lorito" tilt={7}>
+    <Badge t={t} t0={26.9} t1={28.06} cx={880} cy={500} label="Un lorito" tilt={7}>
       <IcoLorito t={t} />
     </Badge>
 
@@ -291,7 +291,7 @@ const Scenes: React.FC<{t: number}> = ({t}) => (
     <Strip t={t} t0={39.9} t1={41.14} x={80} y={284} size={72} pad={[24, 12]}>
       Recomiendo mucho
     </Strip>
-    <Strip t={t} t0={40.72} t1={41.16} x={80} y={400} size={104} impact bg={K.orange} rot={-2}>
+    <Strip t={t} t0={40.5} t1={41.16} x={80} y={400} size={104} impact bg={K.orange} rot={-2}>
       a ADIP
     </Strip>
     <Strip t={t} t0={41.22} t1={42.02} x={76} y={300} size={120} impact bg={K.orange} rot={-3}>

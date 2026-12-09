@@ -95,8 +95,8 @@ SL=np.zeros(N,np.float32); SRr=np.zeros(N,np.float32)
 def fx(t,x,g,pan=0.0): add(SL,t,x,g*(1-max(0,pan))); add(SRr,t,x,g*(1+min(0,pan)))
 for t in (2.72,8.62,13.27,20.55,27.95,42.9): fx(t,whoosh(0.5),0.30)
 for t in (4.62,22.98,29.56): fx(t,whoosh(0.34,False),0.22)            # salida de las tarjetas de pregunta
-for t,f,p in ((2.0,640,-.4),(9.86,700,.4),(11.0,820,-.4),(24.62,620,.4),(25.7,700,0),(27.5,800,-.4),(36.5,660,-.4)): fx(t,popfx(f),0.30,p)
-for t in (1.26,4.9,9.6,10.68,12.86,15.16,16.2,16.9,20.18,30.4,32.04,35.96,37.56,38.44,38.68,40.72,41.22,42.4): fx(t,thump(),0.30)
+for t,f,p in ((2.0,640,-.4),(9.86,700,.4),(11.0,820,-.4),(24.62,620,.4),(25.7,700,0),(26.9,800,-.4),(36.5,660,-.4)): fx(t,popfx(f),0.30,p)
+for t in (1.26,4.9,9.6,10.68,12.86,15.16,16.2,16.9,20.18,30.4,32.04,35.96,37.56,38.44,38.68,40.5,41.22,42.4): fx(t,thump(),0.30)
 for t in (37.9,38.08): fx(t,tick(),0.18,-.4)                               # terrones de azucar
 for i in range(6): fx(33.3+i*0.11,popfx(520+i*60),0.12,.3)                 # cabezas
 sfx=np.stack([SL,SRr],1)
@@ -106,9 +106,9 @@ env=np.abs(v); k=int(0.03*SR); env=np.convolve(env,np.ones(k)/k,'same')
 rel=np.empty(N,np.float32); s=0.0; a_up=1-np.exp(-1/(0.04*SR)); a_dn=1-np.exp(-1/(0.45*SR))
 for i in range(N):
     e=env[i]; s+=(a_up if e>s else a_dn)*(e-s); rel[i]=s
-duck=1-0.62*np.clip(rel/0.05,0,1)          # hasta ~ -8 dB bajo la voz
+duck=1-0.72*np.clip(rel/0.05,0,1)          # hasta ~ -8 dB bajo la voz
 fade=np.minimum(1,np.arange(N)/(0.05*SR))*np.minimum(1,(N-np.arange(N))/(1.2*SR))
-mix=np.stack([v,v],1)*0.9 + mus*(0.20*duck*fade)[:,None] + sfx*0.5
+mix=np.stack([v,v],1)*0.9 + mus*(0.10*duck*fade)[:,None] + sfx*0.36
 wr(os.path.join(H,'_premix.wav'),mix/ max(1,np.abs(mix).max()))
 wr(os.path.join(H,'music.wav'),mus*0.5)
 subprocess.check_call(['ffmpeg','-v','error','-y','-i',os.path.join(H,'_premix.wav'),'-af','loudnorm=I=-14:TP=-1.0:LRA=9,alimiter=limit=0.89','-ar','48000',os.path.join(H,'mix.wav')])
