@@ -1,362 +1,267 @@
 import React from 'react';
-import {AbsoluteFill, Freeze, Img, OffthreadVideo, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Freeze, Img, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
 import {easeIn, easeIO, easeOut, lerp, prog} from '../ui';
-import {ARCH_A, ARCH_B, CAPS, FPS, OUTRO, SHOTS, VIDEO_END} from './data';
-import {Badge, FONT, IcoLorito, IcoMate, IcoMusica, IcoPez, IcoPulsera, IcoTortuga, K, Strip, Trazo, pop} from './kit';
+import {CAPS, FPS, OUTRO, SHOTS, VIDEO_END} from './data';
+import {FONT, IcoLorito, IcoMate, IcoPez, IcoTortuga, K, TRAZO} from './kit';
 
-const fontCss = [300, 400, 500, 600, 700, 800, 900]
-  .map((w) => `@font-face{font-family:'Montserrat';font-weight:${w};font-style:normal;src:url('${staticFile(`fonts/montserrat-latin-${w}-normal.woff2`)}') format('woff2');}`)
-  .join('\n');
+// v2 · Direccion limpia y editorial: video siempre a pantalla completa, tipografia blanca directa
+// sobre la imagen (sin cajas), un solo acento naranja, preguntas escritas sobre el plano de Matias.
 
-// ---------- Video: camara + marco ----------
-type Clip = {t: number; l: number; r: number; b: number; rad: number};
-const FULL: Clip = {t: 0, l: 0, r: 0, b: 0, rad: 0};
-const ARCH: Clip = {t: 540, l: 60, r: 60, b: 0, rad: 480};
-const END: Clip = {t: 560, l: 170, r: 170, b: 650, rad: 370};
-const mix = (a: Clip, b: Clip, k: number): Clip => ({t: lerp(a.t, b.t, k), l: lerp(a.l, b.l, k), r: lerp(a.r, b.r, k), b: lerp(a.b, b.b, k), rad: lerp(a.rad, b.rad, k)});
+const fontCss =
+  [300, 400, 500, 600, 700, 800, 900]
+    .map((w) => `@font-face{font-family:'Montserrat';font-weight:${w};font-style:normal;src:url('${staticFile(`fonts/montserrat-latin-${w}-normal.woff2`)}') format('woff2');}`)
+    .join('\n') + '\n.mono *{stroke:#fff !important;fill:none !important}';
 
-const clipAt = (t: number): Clip => {
-  if (t >= OUTRO) return mix(FULL, END, prog(t, OUTRO, 0.7, easeIO));
-  if (t >= ARCH_A && t < ARCH_B) return mix({...FULL, t: 380}, ARCH, prog(t, ARCH_A, 0.5, easeOut));
-  return FULL;
+const SHADOW = '0 2px 22px rgba(0,0,0,0.38), 0 1px 3px rgba(0,0,0,0.25)';
+
+// Preguntas de la entrevistadora: [inicio, fin]
+const QS: {a: number; b: number; lines: [string, number][][]}[] = [
+  {a: 2.867, b: 4.84, lines: [[['¿Hace ', 300], ['cuántos años', 800]], [['estás acá en el CET?', 300]]]},
+  {a: 20.7, b: 23.2, lines: [[['Nos estás contando', 300]], [['que te encantan', 300]], [['los animales.', 800]]]},
+  {a: 28.1, b: 29.78, lines: [[['¿Qué es lo que ', 300], ['más', 800]], [['te gusta hacer', 800]], [['acá en el CET?', 300]]]},
+];
+/** 0..1: cuanto se atenua el video (preguntas y cierre). */
+const dimAt = (t: number) => {
+  let d = prog(t, OUTRO, 0.6, easeIO);
+  for (const q of QS) d = Math.max(d, prog(t, q.a, 0.28, easeOut) * (1 - prog(t, q.b - 0.22, 0.3, easeIO)));
+  return d;
 };
 
 const VideoLayer: React.FC<{t: number; frame: number}> = ({t, frame}) => {
   const s = SHOTS.find((x) => t >= x.a && t < x.b) ?? SHOTS[SHOTS.length - 1];
   const k = Math.min(1, (t - s.a) / Math.min(s.b - s.a, 5));
   const z = lerp(s.z[0], s.z[1], k);
-  const [dx, dy] = s.d ?? [0, 0];
-  const c = clipAt(t);
+  const d = dimAt(t);
   const last = Math.round(VIDEO_END * FPS) - 1;
   return (
-    <AbsoluteFill style={{clipPath: `inset(${c.t}px ${c.r}px ${c.b}px ${c.l}px round ${c.rad}px ${c.rad}px 0px 0px)`}}>
-      <AbsoluteFill style={{transform: `translate(${dx}px, ${dy}px) scale(${z})`, transformOrigin: `${s.o[0]}% ${s.o[1]}%`, filter: 'contrast(1.04) saturate(1.08)'}}>
+    <AbsoluteFill style={{background: '#000'}}>
+      <AbsoluteFill style={{transform: `scale(${z + d * 0.03})`, transformOrigin: `${s.o[0]}% ${s.o[1]}%`, filter: `contrast(1.04) saturate(1.06) brightness(${1 - d * 0.5}) blur(${d * 9}px)`}}>
         <Freeze frame={Math.min(frame, last)}>
           <OffthreadVideo src={staticFile('historias/base.mp4')} muted style={{width: 1080, height: 1920}} />
         </Freeze>
       </AbsoluteFill>
+      {/* velos suaves para que la tipografia blanca se lea sobre la pared clara */}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 820, background: 'linear-gradient(180deg, rgba(20,10,0,0.50) 0%, rgba(20,10,0,0.34) 45%, rgba(20,10,0,0) 100%)'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 900, background: 'linear-gradient(0deg, rgba(10,5,0,0.62) 0%, rgba(10,5,0,0.40) 42%, rgba(10,5,0,0) 100%)'}} />
     </AbsoluteFill>
   );
 };
 
-
-// ---------- Preguntas a pantalla completa (la voz de la entrevistadora es violeta) ----------
-type Q = {a: number; b: number; lines: string[]; hot: string[]};
-const QS: Q[] = [
-  {a: 2.867, b: 4.84, lines: ['¿Hace', 'cuántos años', 'estás acá', 'en el CET?'], hot: ['cuántos', 'años']},
-  {a: 20.7, b: 23.2, lines: ['Nos estás', 'contando que', 'te encantan', 'los animales.'], hot: ['animales.']},
-  {a: 28.1, b: 29.78, lines: ['¿Qué es lo', 'que más', 'te gusta hacer', 'acá en el CET?'], hot: ['más', 'te', 'gusta']},
-];
-const QuestionCard: React.FC<Q & {t: number; n: number}> = ({t, a, b, lines, hot: keys, n}) => {
-  if (t < a || t >= b + 0.3) return null;
-  const out = prog(t, b - 0.24, 0.32, easeIO);
-  const total = lines.join(' ').split(' ').length;
-  const span = (b - a) * 0.62;
-  let idx = 0;
-  const circle = prog(t, a, 0.9, easeOut);
+// ---------- Tipografia ----------
+type Seg = [string, number, string?]; // texto, peso, color
+type Line = {segs: Seg[]; size: number; at?: number; gap?: number; upper?: boolean; ls?: number};
+/** Bloque de lineas que suben desde una mascara; sale con un fundido corto. */
+const Type: React.FC<{t: number; t0: number; t1: number; x?: number; y: number; lines: Line[]; center?: boolean}> = ({t, t0, t1, x = 80, y, lines, center}) => {
+  if (t < t0 || t > t1 + 0.25) return null;
+  const q = prog(t, t1, 0.22, easeIn);
   return (
-    <AbsoluteFill style={{background: K.violet, transform: `translateY(${-out * 100}%)`, overflow: 'hidden'}}>
-      <div style={{position: 'absolute', left: 620 + (1 - circle) * 300, top: 1180 + (1 - circle) * 300, width: 900, height: 900, borderRadius: '50%', background: K.orange}} />
-      <div style={{position: 'absolute', left: 90, top: 486, display: 'flex', alignItems: 'center', gap: 18, fontFamily: FONT, fontWeight: 800, fontSize: 32, letterSpacing: '0.08em', color: K.white, opacity: prog(t, a, 0.3)}}>
-        <span style={{background: K.white, color: K.violet, borderRadius: 40, padding: '8px 20px'}}>PREGUNTA {n}/3</span>
-      </div>
-      <div style={{position: 'absolute', left: 86, top: 590, fontFamily: FONT, fontWeight: 900, fontSize: 122, lineHeight: 1.06, letterSpacing: '-0.02em', color: K.white}}>
-        {lines.map((l, li) => (
-          <div key={li} style={{whiteSpace: 'nowrap'}}>
-            {l.split(' ').map((w, wi) => {
-              const t0 = a + 0.06 + (idx++ / total) * span;
-              const p = prog(t, t0, 0.34, easeOut);
-              return (
-                <span key={wi} style={{display: 'inline-block', overflow: 'hidden', padding: '0.08em 0.02em 0.2em', margin: '-0.08em -0.02em -0.2em', marginRight: '0.24em'}}>
-                  <span style={{display: 'inline-block', transform: `translateY(${(1 - p) * 110}%)`, color: keys.includes(w) ? K.yellow : K.white}}>{w}</span>
+    <div style={{position: 'absolute', left: center ? 0 : x, right: center ? 0 : undefined, top: y, textAlign: center ? 'center' : 'left', fontFamily: FONT, color: K.white, opacity: 1 - q, transform: `translateY(${-q * 14}px)`, textShadow: SHADOW}}>
+      {lines.map((l, i) => {
+        const p = prog(t, l.at ?? t0 + i * 0.1, 0.5, easeOut);
+        return (
+          <div key={i} style={{overflow: 'hidden', padding: '0.06em 0.1em 0.2em', margin: `${l.gap ?? 0}px -0.1em -0.2em`, whiteSpace: 'nowrap', fontSize: l.size, lineHeight: 1.04, letterSpacing: `${l.ls ?? -0.02}em`, textTransform: l.upper ? 'uppercase' : 'none'}}>
+            <div style={{transform: `translateY(${(1 - p) * 112}%)`, opacity: p > 0 ? 1 : 0}}>
+              {l.segs.map(([txt, w, c], j) => (
+                <span key={j} style={{fontWeight: w, color: c ?? K.white}}>
+                  {txt}
                 </span>
-              );
-            })}
+              ))}
+            </div>
           </div>
-        ))}
-      </div>
-      <Trazo t={t} t0={a + span * 0.8} t1={99} x={90} y={590 + lines.length * 129 + 70} w={420} color={K.orange} />
-    </AbsoluteFill>
-  );
-};
-
-// ---------- Subtitulos accesibles ----------
-const Captions: React.FC<{t: number}> = ({t}) => {
-  const c = CAPS.find((x) => x.who === 'M' && t >= x.s - 0.04 && t < x.e + 0.12);
-  if (!c || t >= OUTRO || QS.some((q) => t >= q.a && t < q.b)) return null;
-  const words = c.text.split(' ');
-  const starts = c.w ?? words.map((_, i) => c.s + ((c.e - c.s) * i) / words.length);
-  const inP = prog(t, c.s - 0.04, 0.16, easeOut);
-  const E = c.who === 'E';
-  return (
-    <div style={{position: 'absolute', left: 70, right: 130, top: 1300, height: 190, display: 'flex', alignItems: 'flex-end', justifyContent: 'center'}}>
-      <div
-        style={{
-          background: E ? K.violet : K.ink,
-          borderRadius: 22,
-          padding: '18px 30px 20px',
-          fontFamily: FONT,
-          fontWeight: 700,
-          fontStyle: E ? 'italic' : 'normal',
-          fontSize: 48,
-          lineHeight: 1.22,
-          textAlign: 'center',
-          color: K.white,
-          opacity: inP,
-          transform: `translateY(${(1 - inP) * 14}px)`,
-          maxWidth: 880,
-          textWrap: 'balance' as any,
-        }}
-      >
-        {words.map((w, i) => {
-          const on = t >= starts[i] - 0.03;
-          const cur = on && (i === words.length - 1 || t < starts[i + 1] - 0.03);
-          return (
-            <span key={i} style={{color: E ? K.white : cur ? K.orange : K.white, opacity: on ? 1 : 0.5}}>
-              {w}
-              {i < words.length - 1 ? ' ' : ''}
-            </span>
-          );
-        })}
-      </div>
-    </div>
-  );
-};
-
-// ---------- Recursos de serie ----------
-/** Pestaña vertical de la serie, pegada al borde izquierdo. */
-const SeriesTab: React.FC<{t: number}> = ({t}) => {
-  const p = prog(t, 2.95, 0.5, easeOut) * (1 - prog(t, OUTRO - 0.1, 0.25, easeIn));
-  if (p <= 0) return null;
-  return (
-    <div style={{position: 'absolute', left: -58 + p * 58, top: 760, width: 58, height: 500, background: K.orange, borderRadius: '0 18px 18px 0', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-      <div style={{transform: 'rotate(-90deg)', whiteSpace: 'nowrap', fontFamily: FONT, fontWeight: 800, fontSize: 26, letterSpacing: '0.08em', color: K.ink}}>
-        HISTORIAS DEL CET <span style={{color: K.white}}>·</span> EP. 02
-      </div>
-    </div>
-  );
-};
-
-/** Barrido de color que tapa el corte entre capitulos. */
-const Sweep: React.FC<{t: number; at: number; color: string}> = ({t, at, color}) => {
-  const p = interpolate(t, [at - 0.2, at + 0.22], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  if (p <= 0 || p >= 1) return null;
-  const x = lerp(-135, 135, easeIO(p));
-  return <div style={{position: 'absolute', left: -200, top: -100, width: 1480, height: 2120, background: color, transform: `translateX(${x}%) skewX(-12deg)`}} />;
-};
-
-const Dots: React.FC<{t: number; t0: number; t1: number; x: number; y: number}> = ({t, t0, t1, x, y}) => {
-  if (t < t0 || t > t1) return null;
-  return (
-    <div style={{position: 'absolute', left: x, top: y, display: 'flex', gap: 16}}>
-      {[0, 1, 2].map((i) => {
-        const s = pop(t, t0 + i * 0.3);
-        const b = Math.sin((t - t0) * 6 - i * 0.9) * 8;
-        return <div key={i} style={{width: 30, height: 30, borderRadius: '50%', background: [K.orange, K.white, K.violet][i], transform: `translateY(${b}px) scale(${s})`}} />;
+        );
       })}
     </div>
   );
 };
 
-/** Fila de "cabezas" unidas: compartir con todos. */
-const Cabezas: React.FC<{t: number; t0: number; t1: number; x: number; y: number}> = ({t, t0, t1, x, y}) => {
-  if (t < t0 || t > t1 + 0.2) return null;
-  const q = 1 - prog(t, t1, 0.16, easeIn);
-  const cols = [K.orange, K.violet, K.yellow, K.pink, K.green, K.white];
+/** El trazo de ADIP, fino, como unico subrayado de acento. */
+const Trazo: React.FC<{t: number; t0: number; t1: number; x: number; y: number; w: number; color?: string}> = ({t, t0, t1, x, y, w, color = K.orange}) => {
+  if (t < t0 || t > t1 + 0.25) return null;
+  const p = prog(t, t0, 0.7, easeIO);
+  const q = prog(t, t1, 0.22, easeIn);
   return (
-    <div style={{position: 'absolute', left: x, top: y, display: 'flex'}}>
-      {cols.map((c, i) => (
-        <div key={i} style={{width: 64, height: 64, marginLeft: i ? -12 : 0, borderRadius: '50%', background: c, border: `5px solid ${K.ink}`, boxSizing: 'border-box', transform: `scale(${pop(t, t0 + i * 0.11) * q})`}} />
+    <svg viewBox="0 0 400 120" width={w} height={(w * 120) / 400} style={{position: 'absolute', left: x, top: y, overflow: 'visible', opacity: 1 - q}}>
+      <path d={TRAZO} fill="none" stroke={color} strokeWidth={11} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} />
+    </svg>
+  );
+};
+
+/** Ilustracion de linea blanca (sin circulo ni relleno) con su palabra debajo. */
+const Item: React.FC<{t: number; t0: number; t1: number; x: number; y: number; word: string; children: React.ReactNode}> = ({t, t0, t1, x, y, word, children}) => {
+  if (t < t0 || t > t1 + 0.25) return null;
+  const p = prog(t, t0, 0.5, easeOut);
+  const q = prog(t, t1, 0.22, easeIn);
+  return (
+    <div style={{position: 'absolute', left: x, top: y, opacity: p * (1 - q), transform: `translateY(${(1 - p) * 26}px)`, fontFamily: FONT, color: K.white, textShadow: SHADOW}}>
+      <svg className="mono" viewBox="0 0 100 100" width={150} height={150} style={{overflow: 'visible', display: 'block', marginLeft: -6, filter: 'drop-shadow(0 2px 10px rgba(0,0,0,0.3))'}}>
+        {children}
+      </svg>
+      <div style={{fontWeight: 800, fontSize: 50, letterSpacing: '-0.02em', marginTop: 8}}>{word}</div>
+    </div>
+  );
+};
+
+const Dots: React.FC<{t: number; t0: number; t1: number; x: number; y: number}> = ({t, t0, t1, x, y}) => {
+  if (t < t0 || t > t1) return null;
+  return (
+    <div style={{position: 'absolute', left: x, top: y, display: 'flex', gap: 14}}>
+      {[0, 1, 2].map((i) => (
+        <div key={i} style={{width: 16, height: 16, borderRadius: '50%', background: K.white, opacity: 0.35 + 0.65 * Math.max(0, Math.sin((t - t0) * 5 - i * 0.9)), transform: `scale(${prog(t, t0 + i * 0.25, 0.3)})`}} />
       ))}
     </div>
   );
 };
 
-// ---------- Escenas ----------
-const Scenes: React.FC<{t: number}> = ({t}) => (
-  <>
-    {/* 1 · Apertura de serie sobre el saludo */}
-    <Strip t={t} t0={0.08} t1={2.8} x={80} y={272} size={36} weight={800} bg={K.orange} ls={0.06} pad={[20, 12]}>
-      Historias del CET
-    </Strip>
-    <Strip t={t} t0={0.26} t1={2.8} x={512} y={272} size={36} weight={800} bg={K.violet} fg={K.white} ls={0.06} pad={[20, 12]}>
-      Ep. 02
-    </Strip>
-    <Strip t={t} t0={1.26} t1={2.82} x={70} y={372} size={168} impact rot={-3} pad={[34, 8]}>
-      Matías
-    </Strip>
-    <Trazo t={t} t0={1.5} t1={2.75} x={430} y={512} w={330} rot={-3} />
-    <Badge t={t} t0={2.0} t1={2.8} cx={905} cy={690} r={112} bg={K.orange} tilt={8}>
-      <text x="50" y="58" textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize="58" fill={K.ink}>24</text>
-      <text x="50" y="84" textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize="21" letterSpacing="1.5" fill={K.ink}>AÑOS</text>
-    </Badge>
-
-    {/* 2 · ¿Hace cuánto? */}
-    <Strip t={t} t0={4.9} t1={6.78} x={70} y={286} size={118} impact bg={K.orange} rot={-3}>
-      Hace mucho.
-    </Strip>
-    <Strip t={t} t0={5.72} t1={6.8} x={150} y={452} size={50} weight={600} upper={false} rot={-3} pad={[22, 12]}>
-      desde que era chiquito
-    </Strip>
-
-    {/* 3 · Contexto institucional mientras cuenta que le gusta venir */}
-    <Context t={t} t0={6.9} t1={8.76} />
-
-    {/* 4 · Lo que hace (bloque arco, fondo crema) */}
-    <Strip t={t} t0={8.92} t1={11.86} x={80} y={270} size={54} weight={500} upper={false} bg="transparent" pad={[0, 4]}>
-      Me gusta mucho
-    </Strip>
-    <Strip t={t} t0={9.6} t1={10.6} x={76} y={346} size={112} impact bg={K.orange} rot={-2}>
-      hacer música
-    </Strip>
-    <Badge t={t} t0={9.86} t1={11.86} cx={160} cy={610} r={100} bg={K.white} tilt={-8}>
-      <IcoMusica t={t} />
-    </Badge>
-    <Strip t={t} t0={10.68} t1={11.86} x={76} y={346} size={98} impact bg={K.ink} fg={K.white} rot={-2}>
-      vendo pulseras
-    </Strip>
-    <Badge t={t} t0={11.0} t1={11.86} cx={920} cy={610} r={100} bg={K.white} tilt={8}>
-      <IcoPulsera t={t} />
-    </Badge>
-    <Strip t={t} t0={12.04} t1={13.42} x={80} y={284} size={84} bg="transparent" pad={[0, 4]}>
-      Me divierto
-    </Strip>
-    <Strip t={t} t0={12.86} t1={13.42} x={76} y={392} size={124} impact bg={K.orange} rot={-3}>
-      mucho.
-    </Strip>
-
-    {/* 5 · La meta */}
-    <Strip t={t} t0={13.52} t1={16.12} x={80} y={282} size={40} weight={800} ls={0.06} pad={[20, 12]}>
-      El año que viene
-    </Strip>
-    <Strip t={t} t0={15.16} t1={16.14} x={74} y={362} size={112} impact bg={K.orange} rot={-2}>
-      secundaria
-    </Strip>
-    <Strip t={t} t0={16.2} t1={17.78} x={80} y={286} size={124} impact rot={-3}>
-      Una meta.
-    </Strip>
-    <Strip t={t} t0={16.9} t1={17.8} x={130} y={440} size={96} impact bg={K.violet} fg={K.white} rot={-3}>
-      Un objetivo.
-    </Strip>
-    <Strip t={t} t0={17.9} t1={20.16} x={80} y={292} size={62} weight={500} upper={false} pad={[24, 14]}>
-      vamos a ver
-    </Strip>
-    <Dots t={t} t0={18.5} t1={20.16} x={520} y={318} />
-    <Strip t={t} t0={20.18} t1={20.68} x={76} y={286} size={140} impact bg={K.orange} rot={-3}>
-      qué onda.
-    </Strip>
-
-    {/* 6 · Los animales */}
-    <Strip t={t} t0={23.32} t1={28.02} x={80} y={278} size={64} bg={K.orange} pad={[24, 12]}>
-      Tengo mascotas
-    </Strip>
-    <Badge t={t} t0={24.62} t1={28.02} cx={200} cy={500} label="Peces" tilt={-6}>
-      <IcoPez t={t} />
-    </Badge>
-    <Badge t={t} t0={25.7} t1={28.04} cx={540} cy={490} label="Tortugas" tilt={3}>
-      <IcoTortuga t={t} />
-    </Badge>
-    <Badge t={t} t0={26.9} t1={28.06} cx={880} cy={500} label="Un lorito" tilt={7}>
-      <IcoLorito t={t} />
-    </Badge>
-
-    {/* 7 · Lo que más le gusta */}
-    <Strip t={t} t0={30.4} t1={31.5} x={76} y={292} size={132} impact bg={K.orange} rot={-3}>
-      Aprender
-    </Strip>
-    <Strip t={t} t0={32.04} t1={35.44} x={76} y={284} size={118} impact rot={-2}>
-      Compartir
-    </Strip>
-    <Cabezas t={t} t0={33.3} t1={35.44} x={88} y={528} />
-    <Strip t={t} t0={34.06} t1={35.46} x={84} y={430} size={46} weight={700} upper={false} bg={K.violet} fg={K.white} rot={-2} pad={[22, 12]}>
-      con todos los profesionales
-    </Strip>
-    <Strip t={t} t0={35.96} t1={38.32} x={80} y={278} size={84} impact pad={[26, 10]}>
-      Tomo mate
-    </Strip>
-    <Strip t={t} t0={37.56} t1={38.32} x={120} y={396} size={74} impact bg={K.orange} rot={-3}>
-      con azúcar
-    </Strip>
-    <Badge t={t} t0={36.5} t1={38.32} cx={905} cy={640} r={104} tilt={6}>
-      <IcoMate t={t} sugarAt={37.6} />
-    </Badge>
-
-    {/* 8 · Buena onda / recomienda / chau */}
-    <Strip t={t} t0={38.44} t1={39.82} x={76} y={280} size={128} impact rot={-4}>
-      Buena
-    </Strip>
-    <Strip t={t} t0={38.68} t1={39.84} x={300} y={410} size={128} impact bg={K.orange} rot={-4}>
-      onda
-    </Strip>
-    <Strip t={t} t0={39.9} t1={41.14} x={80} y={284} size={72} pad={[24, 12]}>
-      Recomiendo mucho
-    </Strip>
-    <Strip t={t} t0={40.5} t1={41.16} x={80} y={400} size={104} impact bg={K.orange} rot={-2}>
-      a ADIP
-    </Strip>
-    <Strip t={t} t0={41.22} t1={42.02} x={76} y={300} size={120} impact bg={K.orange} rot={-3}>
-      Buena onda.
-    </Strip>
-    <Strip t={t} t0={42.4} t1={OUTRO - 0.05} x={76} y={300} size={124} impact rot={-3}>
-      ¡Chau, chau!
-    </Strip>
-  </>
-);
-
-/** Apoyo narrativo: la voz de ADIP, en tarjeta crema. */
-const Context: React.FC<{t: number; t0: number; t1: number}> = ({t, t0, t1}) => {
-  if (t < t0 || t > t1 + 0.2) return null;
-  const p = prog(t, t0, 0.45, easeOut);
-  const q = prog(t, t1, 0.16, easeIn);
-  const hl = prog(t, t0 + 0.75, 0.45, easeIO);
+// ---------- Marca de serie ----------
+const SeriesMark: React.FC<{t: number}> = ({t}) => {
+  const p = prog(t, 0.1, 0.6, easeOut) * (1 - dimAt(t));
   return (
-    <div
-      style={{
-        position: 'absolute',
-        left: 80,
-        top: 276,
-        width: 800,
-        background: K.cream,
-        borderRadius: 32,
-        padding: '30px 40px 36px',
-        fontFamily: FONT,
-        color: K.ink,
-        opacity: p * (1 - q),
-        transform: `translateY(${(1 - p) * 40}px) rotate(-1.5deg)`,
-      }}
-    >
-      <div style={{fontWeight: 800, fontSize: 26, letterSpacing: '0.08em', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 12}}>
-        <span style={{width: 22, height: 22, borderRadius: '50%', background: K.orange, display: 'inline-block'}} />
-        EQUIPO ADIP
+    <div style={{position: 'absolute', left: 84, top: 262, display: 'flex', alignItems: 'center', gap: 14, fontFamily: FONT, fontWeight: 700, fontSize: 28, letterSpacing: '0.14em', color: K.white, opacity: p, textShadow: SHADOW}}>
+      <span style={{width: 16, height: 16, borderRadius: '50%', background: K.orange}} />
+      HISTORIAS DEL CET
+      <span style={{fontWeight: 300}}>— EP. 02</span>
+    </div>
+  );
+};
+
+// ---------- Preguntas: escritas sobre el plano de Matias, sin cortar el video ----------
+const Question: React.FC<{t: number; q: (typeof QS)[number]}> = ({t, q}) => {
+  if (t < q.a || t > q.b + 0.2) return null;
+  const out = prog(t, q.b - 0.2, 0.22, easeIn);
+  const n = q.lines.length;
+  return (
+    <div style={{position: 'absolute', left: 84, right: 84, top: 760 - n * 50, fontFamily: FONT, color: K.white, opacity: 1 - out}}>
+      <div style={{fontWeight: 700, fontSize: 28, letterSpacing: '0.14em', marginBottom: 30, opacity: prog(t, q.a, 0.4) * 0.9, display: 'flex', alignItems: 'center', gap: 16}}>
+        <span style={{width: 56, height: 3, background: K.orange, transform: `scaleX(${prog(t, q.a, 0.5, easeOut)})`, transformOrigin: '0 50%'}} />
+        LE PREGUNTAMOS
       </div>
-      <div style={{fontWeight: 600, fontSize: 50, lineHeight: 1.18}}>
-        Uno de los primeros en formar parte de{' '}
-        <span style={{position: 'relative', whiteSpace: 'nowrap', fontWeight: 900}}>
-          <span style={{position: 'absolute', left: -8, right: -8, top: 6, bottom: 0, background: K.orange, transform: `scaleX(${hl})`, transformOrigin: '0 50%'}} />
-          <span style={{position: 'relative'}}>nuestra historia.</span>
-        </span>
+      {q.lines.map((l, i) => {
+        const p = prog(t, q.a + 0.08 + i * ((q.b - q.a) * 0.22), 0.55, easeOut);
+        return (
+          <div key={i} style={{overflow: 'hidden', padding: '0.06em 0.1em 0.2em', margin: '0 -0.1em -0.2em', whiteSpace: 'nowrap', fontSize: 86, lineHeight: 1.1, letterSpacing: '-0.025em'}}>
+            <div style={{transform: `translateY(${(1 - p) * 112}%)`}}>
+              {l.map(([txt, w], j) => (
+                <span key={j} style={{fontWeight: w}}>
+                  {txt}
+                </span>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+// ---------- Subtitulos ----------
+const Captions: React.FC<{t: number}> = ({t}) => {
+  const c = CAPS.find((x) => x.who === 'M' && t >= x.s - 0.04 && t < x.e + 0.12);
+  if (!c || t >= OUTRO) return null;
+  const words = c.text.split(' ');
+  const starts = c.w ?? words.map((_, i) => c.s + ((c.e - c.s) * i) / words.length);
+  const inP = prog(t, c.s - 0.04, 0.18, easeOut);
+  return (
+    <div style={{position: 'absolute', left: 84, right: 150, top: 1290, height: 200, display: 'flex', alignItems: 'flex-end', justifyContent: 'center'}}>
+      <div style={{fontFamily: FONT, fontWeight: 600, fontSize: 50, lineHeight: 1.22, letterSpacing: '-0.01em', textAlign: 'center', color: K.white, opacity: inP, textShadow: '0 2px 16px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.5)', textWrap: 'balance' as any}}>
+        {words.map((w, i) => (
+          <span key={i} style={{opacity: t >= starts[i] - 0.03 ? 1 : 0.5}}>
+            {w}
+            {i < words.length - 1 ? ' ' : ''}
+          </span>
+        ))}
       </div>
     </div>
   );
 };
 
-// ---------- Cierre ----------
+const L = 300;
+const B = 900;
+const O = K.orange;
+
+const Scenes: React.FC<{t: number}> = ({t}) => (
+  <>
+    {/* 1 · Apertura */}
+    <Type t={t} t0={1.26} t1={2.8} y={322} lines={[{segs: [['Matías', B]], size: 196, ls: -0.04}, {segs: [['24 años', L]], size: 60, at: 2.0, gap: -6}]} />
+
+    {/* 2 · Hace mucho */}
+    <Type t={t} t0={4.9} t1={6.78} y={330} lines={[{segs: [['Hace mucho.', B]], size: 138, ls: -0.04}, {segs: [['desde que era chiquito', L]], size: 60, at: 5.72}]} />
+
+    {/* 3 · Contexto (voz de ADIP) */}
+    <Type
+      t={t}
+      t0={6.9}
+      t1={8.74}
+      y={338}
+      lines={[
+        {segs: [['Uno de los primeros', L]], size: 62},
+        {segs: [['en formar parte de', L]], size: 62},
+        {segs: [['nuestra historia.', B]], size: 62},
+      ]}
+    />
+    <Trazo t={t} t0={7.5} t1={8.72} x={84} y={548} w={230} />
+
+    {/* 4 · Lo que hace (plano cerrado: el texto va abajo, sobre el velo) */}
+    <Type t={t} t0={9.0} t1={10.6} y={1040} lines={[{segs: [['me gusta mucho', L]], size: 52}, {segs: [['hacer música', B]], size: 112, at: 9.6, ls: -0.035}]} />
+    <Type t={t} t0={10.68} t1={11.84} y={1040} lines={[{segs: [['y también', L]], size: 52, at: 99}, {segs: [['vendo pulseras', B]], size: 112, ls: -0.035}]} />
+    <Type t={t} t0={12.1} t1={13.4} y={1108} lines={[{segs: [['Me divierto ', L], ['mucho.', B]], size: 96, ls: -0.035}]} />
+
+    {/* 5 · La meta */}
+    <Type t={t} t0={13.52} t1={16.12} y={330} lines={[{segs: [['el año que viene empiezo', L]], size: 54}, {segs: [['secundaria', B]], size: 142, at: 15.16, ls: -0.04}]} />
+    <Trazo t={t} t0={15.4} t1={16.1} x={84} y={550} w={260} />
+    <Type t={t} t0={16.2} t1={17.8} y={330} lines={[{segs: [['Una meta.', L]], size: 116, ls: -0.035}, {segs: [['Un objetivo.', B]], size: 116, at: 16.9, ls: -0.035}]} />
+    <Type t={t} t0={17.9} t1={20.66} y={336} lines={[{segs: [['vamos a ver', L]], size: 92, ls: -0.03}, {segs: [['qué onda.', B]], size: 92, at: 20.18, ls: -0.03}]} />
+    <Dots t={t} t0={18.5} t1={20.16} x={90} y={486} />
+
+    {/* 6 · Mascotas */}
+    <Type t={t} t0={23.32} t1={28.02} y={330} lines={[{segs: [['tengo mascotas', L]], size: 54}]} />
+    <Item t={t} t0={24.62} t1={28.02} x={84} y={396} word="peces">
+      <IcoPez t={t} />
+    </Item>
+    <Item t={t} t0={25.7} t1={28.04} x={400} y={396} word="tortugas">
+      <IcoTortuga t={t} />
+    </Item>
+    <Item t={t} t0={26.9} t1={28.06} x={720} y={396} word="un lorito">
+      <IcoLorito t={t} />
+    </Item>
+
+    {/* 7 · Lo que más le gusta */}
+    <Type t={t} t0={29.9} t1={31.5} y={330} lines={[{segs: [['me gusta mucho', L]], size: 54}, {segs: [['aprender', B]], size: 150, at: 30.4, ls: -0.04}]} />
+    <Type
+      t={t}
+      t0={31.7}
+      t1={35.44}
+      y={330}
+      lines={[
+        {segs: [['me gusta', L]], size: 54},
+        {segs: [['compartir', B]], size: 138, at: 32.04, ls: -0.04},
+        {segs: [['con todos los profesionales', L]], size: 50, at: 34.06, gap: 2},
+      ]}
+    />
+    <Type t={t} t0={35.96} t1={38.32} y={336} lines={[{segs: [['tomo mate', B]], size: 104, ls: -0.035}, {segs: [['con azúcar', L]], size: 76, at: 37.5, ls: -0.03}]} />
+    <Item t={t} t0={36.5} t1={38.32} x={800} y={320} word="">
+      <IcoMate t={t} sugarAt={37.6} />
+    </Item>
+
+    {/* 8 · Buena onda */}
+    <Type t={t} t0={38.44} t1={39.82} y={330} lines={[{segs: [['Buena onda.', B]], size: 138, ls: -0.04}]} />
+    <Type t={t} t0={39.9} t1={41.14} y={334} lines={[{segs: [['recomiendo mucho', L]], size: 70}, {segs: [['a ADIP.', B]], size: 130, at: 40.5, ls: -0.035}]} />
+    <Type t={t} t0={41.22} t1={42.02} y={330} lines={[{segs: [['Buena onda.', B]], size: 138, ls: -0.04}]} />
+    <Trazo t={t} t0={41.35} t1={42.0} x={84} y={486} w={300} />
+    <Type t={t} t0={42.4} t1={OUTRO - 0.08} y={330} lines={[{segs: [['¡Chau, chau!', B]], size: 132, ls: -0.04}]} />
+  </>
+);
+
+// ---------- Cierre: sobre el ultimo plano de Matias, atenuado ----------
 const Outro: React.FC<{t: number}> = ({t}) => {
   if (t < OUTRO) return null;
-  const a = (d: number) => prog(t, OUTRO + d, 0.5, easeOut);
+  const a = (d: number) => prog(t, OUTRO + d, 0.6, easeOut);
   return (
     <>
-      <Strip t={t} t0={OUTRO + 0.25} t1={99} cx={540} y={282} size={36} weight={800} bg={K.orange} ls={0.06} pad={[20, 12]}>
-        Historias del CET
-      </Strip>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 362, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 92, letterSpacing: '-0.01em', color: K.ink, opacity: a(0.4), transform: `translateY(${(1 - a(0.4)) * 30}px)`}}>
-        EP. 02 <span style={{fontWeight: 300}}>—</span> MATÍAS
-      </div>
-      <Trazo t={t} t0={OUTRO + 0.7} t1={99} x={390} y={452} w={300} />
-      <Img src={staticFile('brand/logo-color.png')} style={{position: 'absolute', left: 390, top: 1296, width: 300, opacity: a(0.7), transform: `translateY(${(1 - a(0.7)) * 24}px)`}} />
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1446, textAlign: 'center', fontFamily: FONT, fontWeight: 600, fontSize: 34, color: K.ink, opacity: a(1.0)}}>
-        Acompañar con amor hace la diferencia
-      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 690, textAlign: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 28, letterSpacing: '0.14em', color: K.white, opacity: a(0.25)}}>HISTORIAS DEL CET</div>
+      <Type t={t} t0={OUTRO + 0.35} t1={99} y={740} center lines={[{segs: [['Ep. 02 ', L], ['Matías', B]], size: 112, ls: -0.035}]} />
+      <Trazo t={t} t0={OUTRO + 0.8} t1={99} x={400} y={866} w={280} />
+      <Img src={staticFile('brand/logo-white.png')} style={{position: 'absolute', left: 400, top: 1040, width: 280, opacity: a(0.9), transform: `translateY(${(1 - a(0.9)) * 20}px)`}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1200, textAlign: 'center', fontFamily: FONT, fontWeight: 500, fontSize: 34, color: K.white, opacity: a(1.2)}}>Acompañar con amor hace la diferencia</div>
     </>
   );
 };
@@ -365,16 +270,15 @@ export const Matias: React.FC = () => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   return (
-    <AbsoluteFill style={{background: K.cream}}>
+    <AbsoluteFill style={{background: '#000'}}>
       <style>{fontCss}</style>
       <VideoLayer t={t} frame={frame} />
-      <SeriesTab t={t} />
+      <SeriesMark t={t} />
       <Scenes t={t} />
-      <Captions t={t} />
-      <Sweep t={t} at={13.467} color={K.orange} />
       {QS.map((q, i) => (
-        <QuestionCard key={i} t={t} n={i + 1} {...q} />
+        <Question key={i} t={t} q={q} />
       ))}
+      <Captions t={t} />
       <Outro t={t} />
     </AbsoluteFill>
   );

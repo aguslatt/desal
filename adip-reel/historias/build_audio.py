@@ -93,12 +93,12 @@ def tick():
     t=np.arange(int(0.03*SR))/SR; return (np.sin(2*np.pi*2400*t)*np.exp(-t*220)).astype(np.float32)
 SL=np.zeros(N,np.float32); SRr=np.zeros(N,np.float32)
 def fx(t,x,g,pan=0.0): add(SL,t,x,g*(1-max(0,pan))); add(SRr,t,x,g*(1+min(0,pan)))
-for t in (2.72,8.62,13.27,20.55,27.95,42.9): fx(t,whoosh(0.5),0.30)
-for t in (4.62,22.98,29.56): fx(t,whoosh(0.34,False),0.22)            # salida de las tarjetas de pregunta
-for t,f,p in ((2.0,640,-.4),(9.86,700,.4),(11.0,820,-.4),(24.62,620,.4),(25.7,700,0),(26.9,800,-.4),(36.5,660,-.4)): fx(t,popfx(f),0.30,p)
-for t in (1.26,4.9,9.6,10.68,12.86,15.16,16.2,16.9,20.18,30.4,32.04,35.96,37.56,38.44,38.68,40.5,41.22,42.4): fx(t,thump(),0.30)
+for t in (2.75,20.58,27.98,42.95): fx(t,whoosh(0.55),0.16)
+for t in (4.6,22.96,29.54): fx(t,whoosh(0.34,False),0.10)            # salida de las tarjetas de pregunta
+for t,f,p in ((24.62,620,.4),(25.7,700,0),(26.9,800,-.4),(36.5,660,-.4)): fx(t,popfx(f),0.16,p)
+for t in (1.26,4.9,9.6,10.68,15.16,16.9,30.4,32.04,38.44,41.22): fx(t,thump(),0.13)
 for t in (37.9,38.08): fx(t,tick(),0.18,-.4)                               # terrones de azucar
-for i in range(6): fx(33.3+i*0.11,popfx(520+i*60),0.12,.3)                 # cabezas
+                 # cabezas
 sfx=np.stack([SL,SRr],1)
 # ---- mezcla con ducking ----
 v=rd(os.path.join(H,'voice.wav')); v=np.pad(v,(0,max(0,N-len(v))))[:N]
