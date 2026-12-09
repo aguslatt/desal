@@ -82,7 +82,7 @@ const QuestionCard: React.FC<Q & {t: number; n: number}> = ({t, a, b, lines, hot
 
 // ---------- Subtitulos accesibles ----------
 const Captions: React.FC<{t: number}> = ({t}) => {
-  const c = CAPS.find((x) => t >= x.s - 0.04 && t < x.e + 0.12);
+  const c = CAPS.find((x) => x.who === 'M' && t >= x.s - 0.04 && t < x.e + 0.12);
   if (!c || t >= OUTRO || QS.some((q) => t >= q.a && t < q.b)) return null;
   const words = c.text.split(' ');
   const starts = c.w ?? words.map((_, i) => c.s + ((c.e - c.s) * i) / words.length);
