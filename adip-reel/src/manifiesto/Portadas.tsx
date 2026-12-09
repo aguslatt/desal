@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
-import {FONT, K, abs} from '../charla/kit';
+import {FONT, K, Trazo, abs} from '../charla/kit';
 
 // Portadas de los dos reels. Todo lo importante queda dentro del recorte
 // central que muestra la grilla del perfil (aprox. y 420–1500).
@@ -151,3 +151,20 @@ export const PortadaDiaC: React.FC = () => <Franja img="baile" tag="3 DE DICIEMB
 export const PortadaCulturaA: React.FC = () => <Tipo lines={['Acompañar', 'con amor hace']} hi="la diferencia." size={112} />;
 export const PortadaCulturaB: React.FC = () => <Pleno bg={K.pink} lines={['Acompañar', 'con amor hace', 'la diferencia.']} size={112} />;
 export const PortadaCulturaC: React.FC = () => <Franja img="n153" lines={['Acompañar', 'con amor hace']} hi="la diferencia." hiBg={K.yellow} hiFg={K.ink} size={84} pos="50% 30%" />;
+
+// ---------- Portada del reel "Mirame" (sin fecha) ----------
+const Mirame: React.FC<{bg: string; fg: string; logo: string; dot: string}> = ({bg, fg, logo, dot}) => (
+  <Shell bg={bg}>
+    <Img src={staticFile(`brand/${logo}.png`)} style={{position: 'absolute', left: (1080 - 240) / 2, top: 500, width: 240}} />
+    <div style={abs(0, 775, {...big, width: 1080, textAlign: 'center', fontSize: 186, color: fg})}>
+      Mirame<span style={{color: dot}}>.</span>
+    </div>
+    <Trazo t={10} t0={0} left={240} top={1040} w={600} gradient={bg === K.white} id="tzM" />
+    <div style={abs(0, 1250, {width: 1080, textAlign: 'center', fontSize: 44, fontWeight: 700, lineHeight: 1.3, color: fg})}>
+      <div>Acompañar con amor</div>
+      <div>hace la diferencia.</div>
+    </div>
+  </Shell>
+);
+export const PortadaMirameA: React.FC = () => <Mirame bg={K.white} fg={K.ink} logo="logo-color" dot={K.pink} />;
+export const PortadaMirameB: React.FC = () => <Mirame bg={K.violet} fg={K.white} logo="logo-white" dot={K.yellow} />;
