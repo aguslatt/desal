@@ -7,6 +7,7 @@ const path = require('path');
 const fs = require('fs');
 const FPS = 30;
 const OUT = path.join(__dirname, 'out');
+const PAGE = process.env.PAGE || 'index.html', PRE = process.env.PRE || '';
 
 (async () => {
   fs.mkdirSync(OUT, {recursive: true});
@@ -14,12 +15,12 @@ const OUT = path.join(__dirname, 'out');
   const browser = await chromium.launch();
   const page = await browser.newPage({viewport: {width: 1080, height: 1920}});
   page.on('console', m => m.type() === 'error' && console.error(m.text()));
-  await page.goto('file://' + path.join(__dirname, 'index.html'));
+  await page.goto('file://' + path.join(__dirname, PAGE));
   await page.waitForFunction('window.READY');
   const total = await page.evaluate('window.TOTAL');
   console.log('duracion', total);
 
-  fs.writeFileSync(path.join(OUT, 'info.json'), JSON.stringify(await page.evaluate('({total:window.TOTAL,ch:window.CH,close:window.CLOSE})')));
+  fs.writeFileSync(path.join(OUT, PRE + 'info.json'), JSON.stringify(await page.evaluate('({total:window.TOTAL,ch:window.CH,close:window.CLOSE})')));
   if (mode === 'info') {
   } else if (mode === 'still') {
     for (const t of args) {
@@ -31,7 +32,7 @@ const OUT = path.join(__dirname, 'out');
     const frames = Math.round(total * FPS);
     const a = Math.floor(frames * k / n), b = Math.floor(frames * (k + 1) / n);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', FPS, '-c:v', 'mjpeg', '-i', '-',
-      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', path.join(OUT, `seg_${k}.mp4`)], {stdio: ['pipe', 'inherit', 'inherit']});
+      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', path.join(OUT, `${PRE}seg_${k}.mp4`)], {stdio: ['pipe', 'inherit', 'inherit']});
     for (let i = a; i < b; i++) {
       await page.evaluate(x => window.seek(x), i / FPS);
       const buf = await page.screenshot({type: 'jpeg', quality: 94});
