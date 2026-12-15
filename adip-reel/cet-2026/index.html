@@ -25,10 +25,10 @@ html,body{margin:0;background:#000}
    Todo se anima con Web Animations y se recorre con window.seek(t) para renderizar cuadro a cuadro. */
 const OR='#FE801C', TI='#FFE6D2';
 const TH={
-  or:{bg:OR,fg:'#000',circ:'#fff',pillBg:'#fff',pillFg:'#000',stroke:'#fff',numFg:'#000'},
-  bk:{bg:'#000',fg:'#fff',circ:OR,pillBg:OR,pillFg:'#000',stroke:OR,numFg:'#000'},
-  ti:{bg:TI,fg:'#000',circ:OR,pillBg:'#000',pillFg:'#fff',stroke:OR,numFg:'#000'},
-  wh:{bg:'#fff',fg:'#000',circ:OR,pillBg:'#000',pillFg:'#fff',stroke:OR,numFg:'#000'},
+  or:{bg:OR,fg:'#fff',circ:'#fff',pillBg:'#fff',pillFg:OR,stroke:'#fff',numFg:OR},
+  bk:{bg:'#fff',fg:'#000',circ:OR,pillBg:OR,pillFg:'#fff',stroke:OR,numFg:'#fff'},
+  ti:{bg:TI,fg:'#000',circ:OR,pillBg:OR,pillFg:'#fff',stroke:OR,numFg:'#fff'},
+  wh:{bg:'#EFEFEF',fg:'#000',circ:OR,pillBg:OR,pillFg:'#fff',stroke:OR,numFg:'#fff'},
 };
 const TRAZO='M10 96 C 70 98, 120 92, 156 74 C 196 54, 204 16, 178 12 C 150 8, 146 54, 182 76 C 220 98, 300 98, 390 92';
 const OUT='cubic-bezier(.16,1,.3,1)', BACK='cubic-bezier(.34,1.56,.64,1)';
@@ -65,7 +65,7 @@ function scene(dur,build,enter='cut'){
   build(s,t0,dur);T+=dur}
 
 /* ---------- tipos de escena ---------- */
-function flash(ids,each){scene(ids.length*each,(s,t0)=>{s.style.background='#000';
+function flash(ids,each){scene(ids.length*each,(s,t0)=>{s.style.background=OR;
   ids.forEach((id,i)=>{const d=el('div','abs',s,{inset:0,visibility:'hidden',overflow:'hidden'});
     an(d,[{visibility:'visible'},{visibility:'visible'}],t0+i*each,i===ids.length-1?each+.7:each,'linear','none');
     const im=img(d,...[].concat(id));an(im,[{transform:'scale(1.22)'},{transform:'scale(1.06)'}],t0+i*each,each+.3,OUT)})})}
@@ -105,11 +105,11 @@ function build(){
   // Portada
   scene(3,(s,t0)=>{const th=TH.or;s.style.background=th.bg;
     circ(s,'#fff',1200,420,-560,t0+.05);circ(s,'#fff',340,-130,1520,t0+.3);
-    const lg=el('img','abs',s,{left:'440px',top:'150px',width:'200px',filter:'brightness(0)'});lg.src='../public/brand/logo-white.png';
+    const lg=el('img','abs',s,{left:'560px',top:'120px',width:'200px'});lg.src='../public/brand/logo-color.png';
     an(lg,[{transform:'translateY(-300px)'},{transform:'none'}],t0+.15,.6,BACK);
     pill(s,th,'CET · Equipo ADIP',560,t0+.3);
-    line(s,'Así fue',690,112,300,'#000',t0+.4);line(s,'nuestro',810,128,900,'#000',t0+.5);
-    line(s,'2026',930,330,900,'#000',t0+.62);
+    line(s,'Así fue',690,112,300,'#fff',t0+.4);line(s,'nuestro',810,128,900,'#fff',t0+.5);
+    line(s,'2026',930,330,900,'#fff',t0+.62);
     trazo(s,'#fff',70,1290,640,t0+1)},'circle');
 
   chapter(1,'bk','Pintamos','y creamos');
