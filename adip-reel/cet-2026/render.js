@@ -19,7 +19,9 @@ const OUT = path.join(__dirname, 'out');
   const total = await page.evaluate('window.TOTAL');
   console.log('duracion', total);
 
-  if (mode === 'still') {
+  fs.writeFileSync(path.join(OUT, 'info.json'), JSON.stringify(await page.evaluate('({total:window.TOTAL,ch:window.CH,close:window.CLOSE})')));
+  if (mode === 'info') {
+  } else if (mode === 'still') {
     for (const t of args) {
       await page.evaluate(x => window.seek(x), +t);
       await page.screenshot({path: path.join(OUT, `still_${t}.jpg`), type: 'jpeg', quality: 80});
