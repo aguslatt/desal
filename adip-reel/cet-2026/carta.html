@@ -1,0 +1,73 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>CET 2026 · Carta · Equipo ADIP</title>
+<style>
+@font-face{font-family:Montserrat;font-weight:300;src:url(../public/fonts/montserrat-latin-300-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:500;src:url(../public/fonts/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:900;src:url(../public/fonts/montserrat-latin-900-normal.woff2)}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif;background:#FE801C}
+.abs{position:absolute}
+.layer{position:absolute;inset:0;overflow:hidden;opacity:0}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.txt{position:absolute;left:90px;width:900px;top:700px;text-align:center;color:#fff}
+.txt .a{font-weight:300;font-size:68px;line-height:1.2;text-wrap:balance}
+.txt .b{font-weight:900;font-size:86px;line-height:1.1;margin-top:10px;text-wrap:balance}
+.txt span{display:inline-block;white-space:pre}
+</style>
+<div id="stage"></div>
+<script>
+/* "Carta" del equipo a los chicos y chicas del CET. Solo fotos a pantalla completa y frases; 50 BPM (tiempo = 1,2 s). */
+const OR='#FE801C';const TRAZO='M10 96 C 70 98, 120 92, 156 74 C 196 54, 204 16, 178 12 C 150 8, 146 54, 182 76 C 220 98, 300 98, 390 92';
+const OUT='cubic-bezier(.16,1,.3,1)',SOFT='cubic-bezier(.4,0,.2,1)';
+const stage=document.getElementById('stage');const ANIMS=[];let T=0,Z=1;const XF=1.0;
+function el(tag,cls,parent,css){const e=document.createElement(tag);if(cls)e.className=cls;if(css)Object.assign(e.style,css);if(parent)parent.append(e);return e}
+function an(e,kf,at,dur,ease=SOFT,fill='both'){const a=e.animate(kf,{delay:at*1000,duration:dur*1000,fill,easing:ease});ANIMS.push(a);return a}
+function trazoSvg(color,grad){const ns='http://www.w3.org/2000/svg';const sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox','0 0 400 120');sv.style.overflow='visible';
+  if(grad){sv.innerHTML='<defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8A00B7"/><stop offset=".3" stop-color="#ED2995"/><stop offset=".55" stop-color="#FE801C"/><stop offset=".78" stop-color="#FFCB01"/><stop offset="1" stop-color="#94C920"/></linearGradient></defs>';color='url(#g)'}
+  const p=document.createElementNS(ns,'path');p.setAttribute('d',TRAZO);p.setAttribute('pathLength','1');
+  Object.assign(p.style,{fill:'none',stroke:color,strokeWidth:11,strokeLinecap:'round',strokeDasharray:'1 1'});sv.append(p);sv.path=p;return sv}
+function layer(dur){const t0=T,d=el('div','layer',stage,{zIndex:Z++});
+  an(d,[{opacity:0},{opacity:1}],t0,t0?XF:.01);an(d,[{visibility:'visible'},{visibility:'hidden'}],t0+dur+XF+.1,.01,'step-end');T+=dur;return [d,t0]}
+function words(parent,cls,text,t0){const d=el('div',cls,parent);let i=0;
+  text.split(' ').forEach((w,k,arr)=>{const s=el('span','',d);s.textContent=w+(k<arr.length-1?' ':'');
+    an(s,[{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],t0+k*.2,.9,OUT)});return text.split(' ').length*.2}
+function frase(a,b,dur=3.6){const [d,t0]=layer(dur);d.style.background=OR;
+  const x=el('div','txt',d);const used=words(x,'a',a,t0+.5);words(x,'b',b,t0+.6+used);
+  x.style.top=(830-x.offsetHeight/2)+'px';
+  const sv=trazoSvg('#fff');Object.assign(sv.style,{position:'absolute',left:'390px',top:(830+x.offsetHeight/2+10)+'px',width:'300px'});d.append(sv);
+  an(sv.path,[{strokeDashoffset:1},{strokeDashoffset:0}],t0+1.3,1.6)}
+function foto(id,pos='50% 50%',dur=2.4,pan){const [d,t0]=layer(dur);const i=el('img','ph',d);i.src='fotos/'+id+'.jpg';i.style.objectPosition=pos;
+  if(pan)an(i,[{objectPosition:pan[0],transform:'scale(1.06)'},{objectPosition:pan[1],transform:'scale(1.06)'}],t0,dur+XF+.2,'cubic-bezier(.4,0,.6,1)');
+  else an(i,[{transform:'scale(1.02)'},{transform:'scale(1.14)'}],t0,dur+XF+.2,'linear')}
+
+function build(){
+  frase('Este año','nos enseñaron algo.');
+  foto('b44','50% 30%');foto('a23','50% 30%');foto('a03','50% 30%');
+  frase('Que un logro puede ser chiquito','y enorme a la vez.');
+  foto('b72','50% 40%');foto('b85','50% 20%');foto('b40','50% 30%');
+  frase('Que reírse','también es aprender.');
+  foto('b77','50% 40%');foto('b41','50% 20%');foto('a06','50% 60%');
+  frase('Que nadie','llega solo.');
+  foto('a05','50% 40%');foto('b81','48% 40%');foto('b61','38% 50%');
+  frase('Gracias por dejarnos','acompañarlos.');
+  foto('a16','50% 50%',4.8,['12% 50%','88% 50%']);
+  window.CLOSE=T;
+  {const [d,t0]=layer(6);d.style.background='#fff';
+   const lg=el('img','abs',d,{left:'310px',top:'560px',width:'460px'});lg.src='../public/brand/logo-color.png';an(lg,[{opacity:0,translate:'0 40px'},{opacity:1,translate:'0 0'}],t0+.8,1.2,OUT);
+   const sv=trazoSvg('',true);Object.assign(sv.style,{position:'absolute',left:'340px',top:'800px',width:'400px'});d.append(sv);an(sv.path,[{strokeDashoffset:1},{strokeDashoffset:0}],t0+1.6,1.6);
+   const f=el('div','abs',d,{left:'140px',top:'980px',width:'800px',textAlign:'center',fontSize:'48px',fontWeight:500,lineHeight:1.3,color:'#000'});f.textContent='Acompañar con amor hace la diferencia.';
+   an(f,[{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],t0+2.4,1.2,OUT);
+   const c=el('div','abs',d,{left:'140px',top:'1150px',width:'800px',textAlign:'center',fontSize:'34px',fontWeight:300,letterSpacing:'.12em',color:'#000'});c.textContent='CET · 2026';
+   an(c,[{opacity:0},{opacity:1}],t0+3.2,1.2)}
+}
+window.seek=t=>{for(const a of ANIMS)a.currentTime=t*1000};
+(async()=>{
+  for(const w of [300,500,900])await document.fonts.load(w+' 60px Montserrat');
+  build();await Promise.all([...document.images].map(i=>i.decode().catch(()=>console.error('falta',i.src))));
+  ANIMS.forEach(a=>a.pause());window.TOTAL=T;window.CH=[];
+  const q=new URLSearchParams(location.search);
+  if(q.has('play')){const st=performance.now();(function f(){seek(((performance.now()-st)/1000)%T);requestAnimationFrame(f)})()}else seek(+q.get('t')||0);
+  window.READY=true;
+})();
+</script>
